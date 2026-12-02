@@ -1,0 +1,89 @@
+{
+  "method": "crossencoder_hardneg_bal",
+  "argv": [
+    "crossencoder/train.py",
+    "--data_dir",
+    "data/bq_corpus_hard",
+    "--epochs",
+    "3",
+    "--num_hidden_layers",
+    "4",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42",
+    "--balance_train",
+    "10000",
+    "--select_metric",
+    "pos_f1",
+    "--tag",
+    "hardneg_bal"
+  ],
+  "args": {
+    "bert_path": "F:\\flm\\hub-fCYf\\樊黎明\\week08\\roberta",
+    "data_dir": "data/bq_corpus_hard",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 10000,
+    "tag": "hardneg_bal",
+    "select_metric": "pos_f1",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-12-02 20:39:23",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "transformers": "4.57.6"
+  },
+  "params": 73600002,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.696778,
+      "epoch_time_s": 2503.2,
+      "val_acc": 0.522854,
+      "val_f1_weighted": 0.491355,
+      "val_f1_pos": 0.618566,
+      "train_acc": 0.522864,
+      "lr": 1.4804270462633452e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.672896,
+      "epoch_time_s": 2405.4,
+      "val_acc": 0.507889,
+      "val_f1_weighted": 0.469945,
+      "val_f1_pos": 0.61239,
+      "train_acc": 0.579924,
+      "lr": 7.402135231316726e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.644998,
+      "epoch_time_s": 2394.6,
+      "val_acc": 0.50058,
+      "val_f1_weighted": 0.471653,
+      "val_f1_pos": 0.595964,
+      "train_acc": 0.623145,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 7304.6,
+  "finished": true,
+  "train_elapsed_s": 7303.2,
+  "best_epoch": 1,
+  "best_select_metric": "pos_f1",
+  "best_value": 0.6186,
+  "ckpt": "F:\\flm\\hub-fCYf\\樊黎明\\week08\\outputs\\checkpoints\\crossencoder_hardneg_bal_best.pt",
+  "peak_gpu_mb": 0.0
+}
