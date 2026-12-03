@@ -1,0 +1,40 @@
+{
+  "method": "biencoder_triplet",
+  "argv": [
+    ".\\biencoder\\evaluate.py",
+    "--ckpt",
+    ".\\outputs\\checkpoints\\biencoder_triplet_best.pt"
+  ],
+  "args": {
+    "ckpt": ".\\outputs\\checkpoints\\biencoder_triplet_best.pt",
+    "data_dir": "E:\\some-prj\\badou-ai\\hub-fCYf\\索海铖\\week08\\data\\lcqmc",
+    "bert_path": "E:\\some-prj\\badou-ai\\pretrained-models\\bert-base-chinese",
+    "batch_size": 64,
+    "max_length": 64,
+    "split": "validation",
+    "search_threshold": false,
+    "tag": ""
+  },
+  "env": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "time": "2026-12-03 20:17:44",
+    "torch": "2.13.0+cu132",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "transformers": "4.54.1"
+  },
+  "runtime_s": 29.01,
+  "metrics": {
+    "accuracy": 0.690525,
+    "f1_weighted": 0.689567,
+    "f1_pos": 0.67236,
+    "auc": 0.765641,
+    "threshold": 0.97,
+    "n_samples": 8802
+  },
+  "split": "validation",
+  "ckpt": "E:\\some-prj\\badou-ai\\hub-fCYf\\索海铖\\week08\\outputs\\checkpoints\\biencoder_triplet_best.pt",
+  "loss": "triplet",
+  "threshold_source": "checkpoint"
+}
