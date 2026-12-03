@@ -1,0 +1,19 @@
+{
+  "run_id": "bi_bert4L_10k",
+  "arch": "bi",
+  "backbone": "bert-base-chinese",
+  "backbone_path": "/Users/fvictory/Desktop/八斗学院/八斗精品班/第四周 语言模型/bert-base-chinese",
+  "layers": 4,
+  "train_size": 10000,
+  "epochs": 3,
+  "bs": 32,
+  "lr": 2e-05,
+  "max_len": 32,
+  "seed": 42,
+  "margin": 0.3,
+  "device": "cpu",
+  "params_m": 45.56,
+  "threads": 5,
+  "train_pos": 3079,
+  "data": "AFQMC"
+}

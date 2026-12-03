@@ -1,0 +1,86 @@
+{
+  "files": {
+    "train": {
+      "n": 34334,
+      "labels": {
+        "0": 23761,
+        "1": 10573
+      },
+      "pos_rate_pct": 30.79,
+      "len_s1": {
+        "mean": 13.3,
+        "p50": 12.0,
+        "p95": 24,
+        "max": 84
+      },
+      "len_s2": {
+        "mean": 13.4,
+        "p50": 12.0,
+        "p95": 24,
+        "max": 112
+      },
+      "len_pair": {
+        "mean": 26.7,
+        "p95": 46
+      }
+    },
+    "validation": {
+      "n": 4316,
+      "labels": {
+        "0": 2978,
+        "1": 1338
+      },
+      "pos_rate_pct": 31.0,
+      "len_s1": {
+        "mean": 13.4,
+        "p50": 12.0,
+        "p95": 24,
+        "max": 76
+      },
+      "len_s2": {
+        "mean": 13.3,
+        "p50": 12.0,
+        "p95": 25,
+        "max": 82
+      },
+      "len_pair": {
+        "mean": 26.7,
+        "p95": 46
+      }
+    },
+    "test": {
+      "n": 3861,
+      "labels": {
+        "-1": 3861
+      },
+      "pos_rate_pct": 0.0,
+      "len_s1": {
+        "mean": 13.3,
+        "p50": 12,
+        "p95": 24,
+        "max": 65
+      },
+      "len_s2": {
+        "mean": 13.1,
+        "p50": 12,
+        "p95": 23,
+        "max": 57
+      },
+      "len_pair": {
+        "mean": 26.5,
+        "p95": 45
+      }
+    }
+  },
+  "checks": {
+    "empty_text": 0,
+    "exact_dup_pairs_train": 0,
+    "label_missing": 0,
+    "test_label_value": [
+      -1
+    ],
+    "train_val_s1_overlap_pct": 1.23,
+    "note": "test.jsonl 无标签（label=-1），仅用于产出预测文件，不参与任何评测",
+    "pair_overlap_train_val": 0
+  }
+}

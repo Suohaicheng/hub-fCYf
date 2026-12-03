@@ -1,0 +1,11 @@
+[21:32:08] run=cross_rbt3_10k arch=cross backbone=hfl-rbt3 layers=3
+[21:32:08] train 34334 → 子集 10000 (正例 3079) ; val 4316 ; test 3861
+[21:32:13] tokenize 完成 4.4s
+[21:32:13] 参数量 38.5M
+[21:48:25] epoch 1/3 loss=0.6278 acc@bestT=0.6511 F1w=0.6401 F1pos=0.3792 T=0.41 (acc@0.5=0.6807 F1pos@0.5=0.1689) train 872s eval 99s
+[21:48:26]   ↳ 新最优 epoch=1 F1w=0.6401
+[22:35:46] epoch 2/3 loss=0.5743 acc@bestT=0.6569 F1w=0.6597 F1pos=0.4640 T=0.41 (acc@0.5=0.6777 F1pos@0.5=0.2751) train 2751s eval 89s
+[22:35:46]   ↳ 新最优 epoch=2 F1w=0.6597
+[22:50:31] epoch 3/3 loss=0.5369 acc@bestT=0.6587 F1w=0.6611 F1pos=0.4642 T=0.39 (acc@0.5=0.6761 F1pos@0.5=0.3079) train 828s eval 57s
+[22:50:31]   ↳ 新最优 epoch=3 F1w=0.6611
+[22:52:22] 完成 best_epoch=3 T=0.39 Acc=0.6587 F1w=0.6611 F1pos=0.4642 总训练 78.3min

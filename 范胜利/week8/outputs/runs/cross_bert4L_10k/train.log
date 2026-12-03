@@ -1,0 +1,10 @@
+[21:32:05] run=cross_bert4L_10k arch=cross backbone=bert-base-chinese layers=4
+[21:32:05] train 34334 → 子集 10000 (正例 3079) ; val 4316 ; test 3861
+[21:32:08] tokenize 完成 3.3s
+[21:32:09] 参数量 45.6M
+[21:46:29] epoch 1/3 loss=0.6179 acc@bestT=0.6494 F1w=0.6246 F1pos=0.3126 T=0.39 (acc@0.5=0.6886 F1pos@0.5=0.0204) train 771s eval 88s
+[21:46:30]   ↳ 新最优 epoch=1 F1w=0.6246
+[22:17:10] epoch 2/3 loss=0.5974 acc@bestT=0.6481 F1w=0.6324 F1pos=0.3517 T=0.42 (acc@0.5=0.6837 F1pos@0.5=0.1244) train 784s eval 1056s
+[22:17:12]   ↳ 新最优 epoch=2 F1w=0.6324
+[22:46:13] epoch 3/3 loss=0.5689 acc@bestT=0.6545 F1w=0.6311 F1pos=0.3275 T=0.43 (acc@0.5=0.6759 F1pos@0.5=0.1992) train 1658s eval 84s
+[22:48:53] 完成 best_epoch=2 T=0.42 Acc=0.6481 F1w=0.6324 F1pos=0.3517 总训练 74.1min
