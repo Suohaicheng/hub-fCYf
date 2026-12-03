@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-11-27T18:00:00Z",
+  "note": "本轮实验开始时的源码指纹；之后任何脚本 sha 变化都会在 MANIFEST 里标 drift",
+  "changes": [],
+  "files": {
+    "experiments/v2/analyze.py": {
+      "exists": true,
+      "bytes": 21032,
+      "sha256": "70486a27744fd9e5943d4d42c0e5f8731f5910e935bb416eb9f6b04ea0c38aaa"
+    },
+    "experiments/v2/bench.py": {
+      "exists": true,
+      "bytes": 18377,
+      "sha256": "add617e8e1410fda6d3b5aad98b2beb3324c6aa786ca7f54faa1c545bf479ecd"
+    },
+    "experiments/v2/eval_transfer.py": {
+      "exists": true,
+      "bytes": 5415,
+      "sha256": "29e3da52bab52c3c43955232a32bb7fdf8c713c6780be952e65f33b9ab38ce7b"
+    },
+    "experiments/v2/train_v2.py": {
+      "exists": true,
+      "bytes": 16824,
+      "sha256": "787618ff3aa6565b62c2807383237191f91c8100db901f18b3e3d95b09427ba9"
+    },
+    "src/train_biencoder.py": {
+      "exists": true,
+      "bytes": 18700,
+      "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+    },
+    "src/train_crossencoder.py": {
+      "exists": true,
+      "bytes": 16077,
+      "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+    },
+    "src_llm/evaluate_sft.py": {
+      "exists": true,
+      "bytes": 19254,
+      "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+    },
+    "src_llm/train_sft.py": {
+      "exists": true,
+      "bytes": 21229,
+      "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+    }
+  }
+}

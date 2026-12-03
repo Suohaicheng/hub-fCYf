@@ -1,0 +1,112 @@
+{
+  "run_id": "sft-lora-1k-e3",
+  "status": "failed",
+  "baseline_ref": "sft-lora-1k",
+  "group": "sft",
+  "dim": "epochs",
+  "before": 1,
+  "after": 3,
+  "note": "ARCHITECTURE.md:231 声明 SFT 1/3/5，并断言「3 epoch 已轻微过拟合」——这条用来验证该断言：1 epoch 38% 若 3 epoch 明显上升，说明是预算不够而不是架构不行",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src_llm/train_sft.py --num_train 1000 --epochs 3 --batch_size 4 --grad_accum 4 --max_length 128 --model_path D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct --seed 42 --output_dir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\sft-lora-1k-e3",
+  "script": "src_llm/train_sft.py",
+  "args": [
+    "--num_train",
+    "1000",
+    "--epochs",
+    "3",
+    "--batch_size",
+    "4",
+    "--grad_accum",
+    "4",
+    "--max_length",
+    "128",
+    "--model_path",
+    "D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v1/runs/sft-lora-1k-e3",
+  "exit_code": 1,
+  "elapsed_s": 1492.4,
+  "started_at": "2026-11-24T17:32:59Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/sft-lora-1k-e3/cmd.txt",
+      "kind": "log",
+      "bytes": 330,
+      "sha256": "71023e15f24d295a939b0cc075a899b46c9ac229f255f099ee490e78f708c472",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k-e3/stdout.txt",
+      "kind": "log",
+      "bytes": 50393,
+      "sha256": "601e895753fd135caf6863cfd509b351f75bc4bd504601bb0f822183f040898a",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 20725,
+        "sha256": "2fb158a5b481d97297b76fc8643afc3bc46f802c38bb8c3525a7e13b5fa85c5e"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "14:09, 29.29s/it]\nVal:  56%|█████▌    | 35/63 [13:48<11:52, 25.46s/it]\nVal:  57%|█████▋    | 36/63 [14:04<10:09, 22.56s/it]\nVal:  59%|█████▊    | 37/63 [14:24<09:26, 21.80s/it]\nVal:  60%|██████    | 38/63 [14:49<09:34, 23.00s/it]\nVal:  62%|██████▏   | 39/63 [15:33<11:43, 29.31s/it]\nVal:  63%|██████▎   | 40/63 [15:54<10:15, 26.76s/it]\nVal:  65%|██████▌   | 41/63 [16:11<08:44, 23.85s/it]\nVal:  67%|██████▋   | 42/63 [16:51<09:59, 28.54s/it]\nVal:  68%|██████▊   | 43/63 [17:12<08:45, 26.25s/it]\nVal:  70%|██████▉   | 44/63 [17:32<07:46, 24.57s/it]\nVal:  71%|███████▏  | 45/63 [17:54<07:06, 23.68s/it]"
+}

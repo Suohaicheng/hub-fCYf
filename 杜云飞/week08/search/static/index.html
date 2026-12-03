@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>语义匹配搜索 · 多路召回</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a2029; --line:#2a3340; --fg:#e6edf3; --dim:#8b98a5; --acc:#3b82f6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif; }
+  header { padding:18px 26px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; }
+  h1 { font-size:18px; margin:0; font-weight:600; }
+  .sub { color:var(--dim); font-size:12px; }
+  a { color:var(--acc); text-decoration:none; }
+  main { max-width:1080px; margin:0 auto; padding:22px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  input[type=text] { width:100%; padding:12px 14px; font-size:15px; background:#0b1016; color:var(--fg); border:1px solid var(--line); border-radius:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:12px; }
+  label { color:var(--dim); font-size:13px; }
+  select, input[type=number] { background:#0b1016; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  button { background:var(--acc); color:#fff; border:0; border-radius:8px; padding:10px 20px; font-size:14px; cursor:pointer; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--dim); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { padding:5px 10px; border:1px solid var(--line); border-radius:999px; cursor:pointer; color:var(--dim); font-size:12px; }
+  .chip.on { border-color:var(--acc); color:var(--acc); background:#12233b; }
+  .banner { padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:13px; }
+  .b-match { background:#0d2b1a; border:1px solid #1f6f43; color:#7ee2a8; }
+  .b-gray  { background:#2b230d; border:1px solid #6f5a1f; color:#f2cd7a; }
+  .b-none  { background:#2b0d0d; border:1px solid #6f1f1f; color:#f29a9a; }
+  .res { border-top:1px solid var(--line); padding:12px 0; }
+  .res:first-child { border-top:0; }
+  .res .txt { font-size:15px; }
+  .res .meta { color:var(--dim); font-size:12px; margin-top:4px; }
+  .score { float:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  .bar { height:4px; background:#0b1016; border-radius:2px; margin-top:6px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--acc); }
+  .lat { display:flex; gap:14px; flex-wrap:wrap; color:var(--dim); font-size:12px; margin-top:10px; }
+  .lat b { color:var(--fg); font-weight:600; }
+  .hint { color:var(--dim); font-size:12px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>语义匹配搜索</h1>
+  <span class="sub">多路召回（BM25 / TF-IDF / Bi-4L / Bi-12L / Qwen3-0.6B）+ CrossEncoder 精排 + 双阈值兜底</span>
+  <span style="margin-left:auto"><a href="/admin">管理后台 →</a></span>
+</header>
+<main>
+  <div class="panel">
+    <input id="q" type="text" placeholder="输入要搜索的句子，例如：花呗怎么提额 / 蚂蚁借呗逾期了怎么办 / 今天天气怎么样" autofocus>
+    <div class="row">
+      <label>召回通道</label>
+      <div class="chips" id="routes"></div>
+    </div>
+    <div class="row">
+      <label>融合方式</label>
+      <select id="fusion">
+        <option value="rrf">RRF（秩融合）</option>
+        <option value="weighted">加权分数</option>
+        <option value="cascade">级联（单路召回）</option>
+      </select>
+      <label>TopK</label><input id="topk" type="number" value="5" min="1" max="20" style="width:70px">
+      <label>精排</label><select id="rerank"><option value="1">开</option><option value="0">关</option></select>
+      <label>高阈值 <b id="hiV">0.75</b></label><input id="hi" type="range" min="0" max="1" step="0.01" value="0.75">
+      <label>低阈值 <b id="loV">0.45</b></label><input id="lo" type="range" min="0" max="1" step="0.01" value="0.45">
+      <button onclick="go()">搜索</button>
+      <button class="ghost" onclick="demo('今天天气怎么样')">库外兜底演示</button>
+    </div>
+    <div class="hint">勾选多路 + RRF 就是"多路召回"；关掉精排可以看纯召回分数；把低阈值调高更容易触发"无结果"。</div>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+var CFG = null;
+var ROUTES = [['bm25','BM25'],['tfidf','TF-IDF'],['bi4','Bi-4L'],['bi12','Bi-12L'],['qwen3emb','Qwen3-Emb'],['qwen3','Qwen3-0.6B']];
+function boot(){
+  fetch('/admin/config').then(function(r){return r.json();}).then(function(cfg){
+    CFG = cfg;
+    var box = document.getElementById('routes');
+    box.innerHTML = ROUTES.map(function(p){
+      var k=p[0], n=p[1];
+      return '<span class="chip ' + (cfg.routes[k]?'on':'') + '" data-k="' + k + '">' + n + '</span>';
+    }).join('');
+    box.querySelectorAll('.chip').forEach(function(el){ el.onclick=function(){ el.classList.toggle('on'); }; });
+    document.getElementById('fusion').value = cfg.fusion;
+    document.getElementById('topk').value = cfg.topk;
+    document.getElementById('rerank').value = cfg.rerank ? '1':'0';
+    document.getElementById('hi').value = cfg.high;
+    document.getElementById('lo').value = cfg.low;
+    syncLabels();
+    var qp = new URLSearchParams(location.search).get('q');
+    if (qp) { document.getElementById('q').value = qp; doSearch(qp); }
+  });
+}
+function syncLabels(){
+  document.getElementById('hiV').textContent = (+document.getElementById('hi').value).toFixed(2);
+  document.getElementById('loV').textContent = (+document.getElementById('lo').value).toFixed(2);
+}
+document.addEventListener('input', function(e){ if(e.target.id==='hi'||e.target.id==='lo') syncLabels(); });
+function overrides(){
+  var routes={};
+  document.querySelectorAll('#routes .chip').forEach(function(el){ routes[el.dataset.k]=el.classList.contains('on'); });
+  return { routes:routes, fusion:document.getElementById('fusion').value,
+           topk:+document.getElementById('topk').value,
+           rerank:document.getElementById('rerank').value==='1',
+           high:+document.getElementById('hi').value, low:+document.getElementById('lo').value };
+}
+function go(){ var q=document.getElementById('q').value.trim(); if(!q) return; doSearch(q); }
+function demo(t){ document.getElementById('q').value=t; doSearch(t); }
+function doSearch(q){
+  document.getElementById('out').innerHTML = '<div class="panel">检索中…</div>';
+  var t0 = performance.now();
+  fetch('/search', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({query:q, overrides:overrides()})})
+  .then(function(r){return r.json();})
+  .then(function(d){ render(d, Math.round(performance.now()-t0)); });
+}
+function esc(s){ return s.replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+function render(d, clientTotal){
+  var h = '';
+  if(d.decision==='no_match') h += '<div class="banner b-none">⚠️ ' + (d.message||'未找到匹配结果') + '</div>';
+  else if(d.decision==='gray') h += '<div class="banner b-gray">🟡 ' + (d.message||'灰区') + '</div>';
+  else h += '<div class="banner b-match">✅ 找到 ' + d.results.length + ' 条结果</div>';
+  h += '<div class="panel"><div class="lat">';
+  h += '<span>总耗时 <b>' + d.latency_ms.total + ' ms</b></span>';
+  h += '<span>召回 <b>' + d.latency_ms.recall + ' ms</b></span>';
+  h += '<span>融合 <b>' + d.latency_ms.fusion + ' ms</b></span>';
+  h += '<span>精排 <b>' + d.latency_ms.rerank + ' ms</b></span>';
+  h += '<span>端到端 <b>' + clientTotal + ' ms</b></span></div><div class="lat"><span>各路耗时</span>';
+  Object.keys(d.per_route_ms).forEach(function(k){ h += '<span>' + k + ' <b>' + d.per_route_ms[k] + ' ms</b></span>'; });
+  h += '</div></div><div class="panel">';
+  if(!d.results.length) h += '<div class="sub">没有结果</div>';
+  d.results.forEach(function(x,i){
+    var col = x.score>=0.75 ? 'var(--ok)' : (x.score>=0.45 ? 'var(--warn)' : 'var(--bad)');
+    h += '<div class="res"><span class="score" style="color:' + col + '">' + x.score.toFixed(3) + '</span>';
+    h += '<div class="txt">' + (i+1) + '. ' + esc(x.text) + '</div>';
+    h += '<div class="bar"><i style="width:' + Math.min(100, x.score*100) + '%;background:' + col + '"></i></div>';
+    h += '<div class="meta">字面重合 ' + x.overlap + ' · 来源 ' + x.src + ' · 原句对标签 ' + x.pair_label;
+    h += ' · 对方：' + esc(x.pair_other.slice(0,40)) + '</div></div>';
+  });
+  h += '</div>';
+  if(d.decision==='no_match' && d.near_misses && d.near_misses.length){
+    h += '<div class="panel"><div class="sub">最接近的候选（被兜底拒绝）</div>';
+    d.near_misses.forEach(function(x){
+      h += '<div class="res"><span class="score">' + x.score.toFixed(3) + '</span><div class="txt">' + esc(x.text) + '</div></div>';
+    });
+    h += '</div>';
+  }
+  document.getElementById('out').innerHTML = h;
+}
+document.getElementById('q').addEventListener('keydown', function(e){ if(e.key==='Enter') go(); });
+boot();
+</script>
+</body>
+</html>

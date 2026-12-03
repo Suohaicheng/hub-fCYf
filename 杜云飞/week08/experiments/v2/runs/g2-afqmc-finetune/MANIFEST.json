@@ -1,0 +1,166 @@
+{
+  "run_id": "g2-afqmc-finetune",
+  "status": "ok",
+  "baseline_ref": "ablation-epochs-3",
+  "group": "transfer",
+  "dim": "pretrain",
+  "before": "BERT 直接微调 AFQMC",
+  "after": "LCQMC 预热→AFQMC 微调",
+  "note": "G2 后半：预热后到 AFQMC 再训 2ep（总训练量 1ep LCQMC + 2ep AFQMC，与 3ep AFQMC 对照，需在报告里说明 epoch 不完全等价）",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe experiments/v2/train_v2.py --loss cosine --pool mean --num_hidden_layers 4 --epochs 2 --batch_size 32 --max_length 64 --init_ckpt experiments/v2/runs/g2-lcqmc-pretrain/ckpt/biencoder_cosine_best.pt --bert_path D:/AI_learn/Model/bert-base-chinese --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\g2-afqmc-finetune",
+  "script": "experiments/v2/train_v2.py",
+  "args": [
+    "--loss",
+    "cosine",
+    "--pool",
+    "mean",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "2",
+    "--batch_size",
+    "32",
+    "--max_length",
+    "64",
+    "--init_ckpt",
+    "experiments/v2/runs/g2-lcqmc-pretrain/ckpt/biencoder_cosine_best.pt",
+    "--bert_path",
+    "D:/AI_learn/Model/bert-base-chinese",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v2/runs/g2-afqmc-finetune",
+  "exit_code": 0,
+  "elapsed_s": 375.9,
+  "started_at": "2026-11-27T21:18:13Z",
+  "metrics": {
+    "key": "best_val_f1",
+    "value": 0.6719083747954145
+  },
+  "metrics_all": {
+    "best_val_acc": 0.669601482854495,
+    "last_val_acc": 0.669601482854495,
+    "best_val_f1": 0.6719083747954145,
+    "last_val_f1": 0.6719083747954145,
+    "last_train_loss": 0.22176304967706034,
+    "epochs_ran": 2,
+    "elapsed_s": 368.1230344772339
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.23735194967709958,
+      "val_acc": 0.664967562557924,
+      "val_f1": 0.6523849812742961,
+      "threshold": 0.55,
+      "elapsed_s": 185.82416820526123,
+      "val_auc": 0.6576255269083392
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.22176304967706034,
+      "val_acc": 0.669601482854495,
+      "val_f1": 0.6719083747954145,
+      "threshold": 0.51,
+      "elapsed_s": 182.29886627197266,
+      "val_auc": 0.6840492460404702
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/v2/runs/g2-afqmc-finetune/biencoder_cosine_log.json",
+      "kind": "metrics",
+      "bytes": 473,
+      "sha256": "51a51ac4fb626ae1b198d4c96e35192e44eee69be9dc23fcff4b9bba5573316c",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/g2-afqmc-finetune/ckpt/biencoder_cosine_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288590,
+      "sha256": "a6ed39a6628d214e782702aa15e2291905a56575531add75e0271f055a1d44a9",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/g2-afqmc-finetune/cmd.txt",
+      "kind": "log",
+      "bytes": 403,
+      "sha256": "2f6328a66b72709cd6b1943cac93a91a0ec64b0f674caa6b41d2c66931efd32c",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/g2-afqmc-finetune/stdout.txt",
+      "kind": "log",
+      "bytes": 196424,
+      "sha256": "7ce3fc6e1c1c538dde00b74c9e0f1e785281355931fdc174e1e17ad2af55518b",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/g2-afqmc-finetune/train_summary.json",
+      "kind": "metrics",
+      "bytes": 1321,
+      "sha256": "4f906e486902c299db01fcd32ab2832037e100191a464b4b9197ffa7ad48de85",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "experiments/v2/analyze.py"
+    ],
+    "files": {
+      "experiments/v2/analyze.py": {
+        "exists": true,
+        "bytes": 21676,
+        "sha256": "e2243a3e5962f8841108aa2c7b821404a9ccf2eca5fecbdfa0422c1d757395b9"
+      },
+      "experiments/v2/bench.py": {
+        "exists": true,
+        "bytes": 18377,
+        "sha256": "add617e8e1410fda6d3b5aad98b2beb3324c6aa786ca7f54faa1c545bf479ecd"
+      },
+      "experiments/v2/eval_transfer.py": {
+        "exists": true,
+        "bytes": 5415,
+        "sha256": "29e3da52bab52c3c43955232a32bb7fdf8c713c6780be952e65f33b9ab38ce7b"
+      },
+      "experiments/v2/train_v2.py": {
+        "exists": true,
+        "bytes": 16824,
+        "sha256": "787618ff3aa6565b62c2807383237191f91c8100db901f18b3e3d95b09427ba9"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "stdout_tail": "=0.2210\n  step 820/1073 loss=0.2212\n  step 840/1073 loss=0.2212\n  step 860/1073 loss=0.2219\n  step 880/1073 loss=0.2217\n  step 900/1073 loss=0.2218\n  step 920/1073 loss=0.2216\n  step 940/1073 loss=0.2217\n  step 960/1073 loss=0.2213\n  step 980/1073 loss=0.2213\n  step 1000/1073 loss=0.2213\n  step 1020/1073 loss=0.2213\n  step 1040/1073 loss=0.2217\n  step 1060/1073 loss=0.2219\nEpoch 2/2 | loss=0.2218 | val_acc=0.6696 val_f1=0.6719 thr=0.51 | 182s\n  ✓ 保存最优 ckpt (val_f1=0.6719)\n\n完成：best_val_f1=0.6719  ckpt=D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\g2-afqmc-finetune\\ckpt\\biencoder_cosine_best.pt\n"
+}

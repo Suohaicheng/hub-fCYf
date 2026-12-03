@@ -1,0 +1,235 @@
+[
+  {
+    "id": "smoke",
+    "stage": 1,
+    "group": "smoke",
+    "cmd": "src/train_biencoder.py --loss cosine --epochs 1 --num_hidden_layers 2 --max_length 32 --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/smoke",
+    "note": "冒烟：2 层 / max_length 32 / 1 epoch，只验证数据-模型-loss 链路",
+    "exit_code": 0,
+    "elapsed_s": 74.9,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.24814217592109275,
+        "val_acc": 0.6580166821130676,
+        "val_f1": 0.6503282571682352,
+        "threshold": 0.53,
+        "elapsed_s": 60.80284643173218
+      }
+    ],
+    "best_val_acc": 0.6580166821130676
+  },
+  {
+    "id": "baseline-e1",
+    "stage": 2,
+    "group": "baseline",
+    "cmd": "src/train_biencoder.py --loss cosine --epochs 1 --batch_size 32 --max_length 64 --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/baseline-e1",
+    "note": "1-epoch 基准（4 层 / mean 池化），后面所有单变量对照都以它为分母",
+    "exit_code": 0,
+    "elapsed_s": 168.9,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.24249115570309404,
+        "val_acc": 0.6605653382761817,
+        "val_f1": 0.6502674295784259,
+        "threshold": 0.54,
+        "elapsed_s": 158.01273036003113
+      }
+    ],
+    "best_val_acc": 0.6605653382761817
+  },
+  {
+    "id": "ablation-pool-cls",
+    "stage": 2,
+    "group": "ablation-pool",
+    "cmd": "src/train_biencoder.py --loss cosine --epochs 1 --batch_size 32 --max_length 64 --pool cls --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/ablation-pool-cls",
+    "note": "只改池化：mean → cls",
+    "exit_code": 0,
+    "elapsed_s": 168.6,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.24458257953024998,
+        "val_acc": 0.6506024096385542,
+        "val_f1": 0.6402608141056101,
+        "threshold": 0.73,
+        "elapsed_s": 157.6871178150177
+      }
+    ],
+    "best_val_acc": 0.6506024096385542
+  },
+  {
+    "id": "ablation-pool-max",
+    "stage": 2,
+    "group": "ablation-pool",
+    "cmd": "src/train_biencoder.py --loss cosine --epochs 1 --batch_size 32 --max_length 64 --pool max --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/ablation-pool-max",
+    "note": "只改池化：mean → max",
+    "exit_code": 0,
+    "elapsed_s": 169.3,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.3011324492280399,
+        "val_acc": 0.6387859128822985,
+        "val_f1": 0.6017965473377527,
+        "threshold": 0.67,
+        "elapsed_s": 158.41857481002808
+      }
+    ],
+    "best_val_acc": 0.6387859128822985
+  },
+  {
+    "id": "ablation-num_hidden_layers-2",
+    "stage": 2,
+    "group": "ablation-layers",
+    "cmd": "src/train_biencoder.py --loss cosine --epochs 1 --batch_size 32 --max_length 64 --num_hidden_layers 2 --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/ablation-num_hidden_layers-2",
+    "note": "只改层数：4 → 2",
+    "exit_code": 0,
+    "elapsed_s": 99.9,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.24863261676226303,
+        "val_acc": 0.6594068582020389,
+        "val_f1": 0.6533891778784308,
+        "threshold": 0.53,
+        "elapsed_s": 89.16208624839783
+      }
+    ],
+    "best_val_acc": 0.6594068582020389
+  },
+  {
+    "id": "ablation-margin-0.5",
+    "stage": 2,
+    "group": "ablation-margin",
+    "cmd": "src/train_biencoder.py --loss cosine --epochs 1 --batch_size 32 --max_length 64 --margin 0.5 --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/ablation-margin-0.5",
+    "note": "只改 margin：0.3 → 0.5",
+    "exit_code": 0,
+    "elapsed_s": 204.6,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.1697163953461422,
+        "val_acc": 0.6672845227062094,
+        "val_f1": 0.6579239196634812,
+        "threshold": 0.7000000000000001,
+        "elapsed_s": 157.92783498764038
+      }
+    ],
+    "best_val_acc": 0.6672845227062094
+  },
+  {
+    "id": "triplet-e1",
+    "stage": 2,
+    "group": "method-triplet",
+    "cmd": "src/train_biencoder.py --loss triplet --epochs 1 --batch_size 32 --max_length 64 --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/triplet-e1",
+    "note": "换损失：CosineEmbeddingLoss → TripletLoss（其余同基准）",
+    "exit_code": 0,
+    "elapsed_s": 85.5,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.056877480261230406,
+        "val_acc": 0.633920296570899,
+        "val_f1": 0.6370029300880848,
+        "threshold": 0.78,
+        "elapsed_s": 74.6620614528656
+      }
+    ],
+    "best_val_acc": 0.633920296570899
+  },
+  {
+    "id": "crossencoder-e1",
+    "stage": 2,
+    "group": "method-cross",
+    "cmd": "src/train_crossencoder.py --epochs 1 --batch_size 32 --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/crossencoder-e1",
+    "note": "换架构：表示型 → 交互型（CrossEncoder）",
+    "exit_code": 0,
+    "elapsed_s": 166.1,
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.616482720246873,
+        "train_acc": 0.6871322886934235,
+        "val_acc": 0.6906858202038925,
+        "val_f1": 0.5654637367270317,
+        "elapsed_s": 155.18896532058716
+      }
+    ],
+    "best_val_acc": 0.6906858202038925
+  },
+  {
+    "id": "evaluate-biencoder",
+    "stage": 3,
+    "group": "evaluate",
+    "cmd": "src/evaluate.py --model_type biencoder --ckpt outputs/checkpoints/biencoder_cosine_best.pt --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese",
+    "outdir": "runs/evaluate-biencoder",
+    "note": "加载 cosine checkpoint 在 validation 上复评，核对训练日志里的 val_acc",
+    "exit_code": 0,
+    "elapsed_s": 18.1,
+    "epochs": [],
+    "best_val_acc": null
+  },
+  {
+    "id": "compare-methods",
+    "stage": 3,
+    "group": "compare",
+    "cmd": "src/compare_methods.py",
+    "outdir": "runs/compare-methods",
+    "note": "三方法同口径对比（cosine / triplet / crossencoder 的 checkpoint 都在时装）；失败尾部：NOTE: Redirects are currently not supported in Windows or MacOs.\nusage: compare_methods.py [-h] [--split {validation,test}]\n                          [--batch_size BATCH_SIZE]\ncompare_methods.py: error: unrecognized arguments: --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese\n；失败尾部：kages\\transformers\\utils\\hub.py\", line 595, in cached_files     raise OSError(f\"{e}\") from e OSError: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'D:\\AI_learn\\pretrain_models\\bert-base-chinese'. ",
+    "exit_code": 0,
+    "elapsed_s": 32.4,
+    "epochs": [
+      {
+        "accuracy": 0.6735403151065802,
+        "f1": 0.6764906641527731,
+        "threshold": 0.51,
+        "auc": 0.6974776914111556,
+        "label": "BiEncoder\n(CosineEmbeddingLoss)",
+        "color": "#2196F3",
+        "key": "biencoder_cosine",
+        "type": "biencoder"
+      },
+      {
+        "accuracy": 0.6663577386468953,
+        "f1": 0.6599369203476152,
+        "threshold": 0.81,
+        "auc": 0.6743623643640809,
+        "label": "BiEncoder\n(TripletLoss)",
+        "color": "#4CAF50",
+        "key": "biencoder_triplet",
+        "type": "biencoder"
+      },
+      {
+        "accuracy": 0.6904541241890639,
+        "f1": 0.6750008960955766,
+        "label": "CrossEncoder\n(CrossEntropyLoss)",
+        "color": "#FF9800",
+        "key": "crossencoder",
+        "type": "crossencoder"
+      }
+    ],
+    "best_val_acc": null
+  },
+  {
+    "id": "badcases-biencoder",
+    "stage": 4,
+    "group": "diagnose",
+    "cmd": "src/analyze_badcases.py",
+    "outdir": "runs/badcases-biencoder",
+    "note": "FP/FN 分布与语言特征，验证文档「FP 词汇重叠高、FN 换说法」的结论；失败尾部：l_type {biencoder,crossencoder}]\n                           [--ckpt CKPT] [--split {validation,test}]\n                           [--batch_size BATCH_SIZE] [--n_cases N_CASES]\nanalyze_badcases.py: error: unrecognized arguments: --bert_path D:\\AI_learn\\course-related\\pretrain_models\\bert-base-chinese\n；失败尾部：kages\\transformers\\utils\\hub.py\", line 595, in cached_files     raise OSError(f\"{e}\") from e OSError: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'D:\\AI_learn\\pretrain_models\\bert-base-chinese'. ",
+    "exit_code": 0,
+    "elapsed_s": 16.8,
+    "epochs": [],
+    "best_val_acc": null
+  }
+]

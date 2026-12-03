@@ -1,0 +1,108 @@
+{
+  "run_id": "eval-sft",
+  "status": "failed",
+  "baseline_ref": "sft-lora-1k",
+  "group": "sft",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "评估 LoRA adapter，产出 Accuracy/F1/parse_fail；与 llm-compare 的 zero-shot 同口径可对比微调增益",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src_llm/evaluate_sft.py --ckpt_dir experiments/v1/runs/sft-lora-1k/sft_adapter --num_samples 100 --split validation --model_path D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-sft",
+  "script": "src_llm/evaluate_sft.py",
+  "args": [
+    "--ckpt_dir",
+    "experiments/v1/runs/sft-lora-1k/sft_adapter",
+    "--num_samples",
+    "100",
+    "--split",
+    "validation",
+    "--model_path",
+    "D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct"
+  ],
+  "outdir": "experiments/v1/runs/eval-sft",
+  "exit_code": 2,
+  "elapsed_s": 9.6,
+  "started_at": "2026-11-24T16:04:08Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/eval-sft/cmd.txt",
+      "kind": "log",
+      "bytes": 330,
+      "sha256": "8fc5d3676d424bd1bc956d86e6f575b001e75097fd6a310d0397d015d9943a92",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-sft/stdout.txt",
+      "kind": "log",
+      "bytes": 451,
+      "sha256": "d33b26cf4130bcaaed02e7d299d0172f21b63c16fc332921e43687706bcd39e6",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "src_llm/llm_compare.py"
+    ],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19526,
+        "sha256": "e4239fed316e0b7df781a833525aae7150a2baa66ba872bdf337286da41f1fe4"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "W1125 00:04:06.622000 28100 site-packages\\torch\\distributed\\elastic\\multiprocessing\\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.\nusage: evaluate_sft.py [-h] [--model_path MODEL_PATH] [--ckpt_dir CKPT_DIR]\n                       [--data_dir DATA_DIR] [--num_samples NUM_SAMPLES]\n                       [--seed SEED] [--outdir OUTDIR] [--demo]\nevaluate_sft.py: error: unrecognized arguments: --split validation\n"
+}

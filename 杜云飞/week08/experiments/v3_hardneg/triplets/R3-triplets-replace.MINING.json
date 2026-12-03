@@ -1,0 +1,23 @@
+{
+  "ckpt": "D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v3_hardneg\\runs\\R2-replace\\ckpt\\biencoder_triplet_best.pt",
+  "threshold": 0.8250000000000001,
+  "mode": "replace_all",
+  "fp_ratio": 1.0,
+  "fn_ratio": 0.0,
+  "seed": 42,
+  "n_triplets": 10573,
+  "n_fp_available": 5321,
+  "n_fn_available": 5612,
+  "n_hard_neg_used": 10573,
+  "n_hard_pos_used": 0,
+  "fallback_fp": 0,
+  "distinct_hard_neg": 2614,
+  "max_reuse_single_neg": 13,
+  "neg_pool_size": 2660,
+  "hard_neg_sim_mean": 0.9128,
+  "hard_neg_sim_max": 1.0,
+  "hard_neg_sim_min": 0.8272,
+  "hard_pos_sim_mean": null,
+  "triplets_path": "D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v3_hardneg\\triplets\\R3-triplets-replace.jsonl",
+  "note": "replace_all=100% 负例换成 FP；mixed=45% FP + 15% FN(难正例) + 其余随机"
+}

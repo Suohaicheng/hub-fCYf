@@ -1,0 +1,1 @@
+D:\Programs\Dev\Miniconda3\envs\py312\python.exe src_llm/train_sft.py --num_train 500 --epochs 1 --batch_size 4 --grad_accum 4 --max_length 128 --model_path D:/AI_learn/Model/Qwen2-0.5B-Instruct --seed 42 --output_dir D:\AI_learn\录播课\第八周文本匹配项目\experiments\v2\runs\e4-sft500

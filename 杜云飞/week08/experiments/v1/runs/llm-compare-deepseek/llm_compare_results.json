@@ -1,0 +1,225 @@
+{
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com/v1",
+  "n_samples": 30,
+  "metrics": {
+    "accuracy": 0.8666666666666667,
+    "precision_pos": 1.0,
+    "recall_pos": 0.6,
+    "f1_pos": 0.7499999999999999,
+    "n_valid": 30,
+    "n_fail": 0
+  },
+  "results": [
+    {
+      "sentence1": "花呗可以在 饿了么 上面用吗",
+      "sentence2": "可以用花呗去加油吗",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "蚂蚁花呗可以一个月使用多少次",
+      "sentence2": "蚂蚁花呗一天消费几次",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "花呗逾期一天产生多少逾期费",
+      "sentence2": "蚂蚁花呗逾期一天怎么办",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "花呗不提额",
+      "sentence2": "还有一个花呗的",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "花呗设计分期还款，在分期中还可以继续使用吗",
+      "sentence2": "花呗***块可以分几期还",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "我的收钱码怎么不能用花呗",
+      "sentence2": "收钱码不能用花呗跟信用卡怎么弄",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "怎么算是花呗逾期",
+      "sentence2": "蚂蚁花呗逾期几天回怎样",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "无法使用花呗购物",
+      "sentence2": "在永和大王无法用花呗",
+      "label": 1,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "借呗的钱能不能转到银行卡",
+      "sentence2": "借呗借的钱转到哪",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "蚂蚁借呗具体时间怎么算",
+      "sentence2": "借呗的利息是怎么算的",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "***号用的花呗几时还款",
+      "sentence2": "我今天用花呗消费的什么时候还款",
+      "label": 1,
+      "pred": 1,
+      "raw": "相似"
+    },
+    {
+      "sentence1": "我的蚂蚁花呗账户怎么被冻结",
+      "sentence2": "怎样把开通的花呗冻结",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "蚂蚁借呗借款后中途还可以再借款吗",
+      "sentence2": "借呗可以申请晚还款两天吗",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "蚂蚁借呗需要芝麻信用多少分能借",
+      "sentence2": "蚂蚁借呗开通需要多少信誉额度",
+      "label": 1,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "花呗可以改还款日嘛",
+      "sentence2": "花呗分期还款怎样修改时间",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "可以用自己的支付宝为别人的花呗还款吗",
+      "sentence2": "花呗的钱可以让其他人代还吗",
+      "label": 1,
+      "pred": 1,
+      "raw": "相似"
+    },
+    {
+      "sentence1": "花呗的钱，我已经还了，为什么还会显示下月应还",
+      "sentence2": "我的蚂蚁花呗钱都还完了 怎么还让我还",
+      "label": 1,
+      "pred": 1,
+      "raw": "相似"
+    },
+    {
+      "sentence1": "花呗的实名验证可改吗",
+      "sentence2": "如何更改花呗实名认证",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "我什么时候用了花呗钱",
+      "sentence2": "我什么时候用花呗了我都不知道",
+      "label": 1,
+      "pred": 1,
+      "raw": "相似"
+    },
+    {
+      "sentence1": "如果开通花呗，不使用，会扣款吗",
+      "sentence2": "开通花呗不用扣钱么",
+      "label": 1,
+      "pred": 1,
+      "raw": "相似"
+    },
+    {
+      "sentence1": "蚂蚁借呗逾期还款，会自动扣钱吗",
+      "sentence2": "我要自动还款，蚂蚁借呗",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "不会用花呗",
+      "sentence2": "今天用的花呗能不能今天还",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "本月花呗还不上怎么办",
+      "sentence2": "花呗超时怎么办",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "花呗零时额度失效",
+      "sentence2": "我有零时借呗 或花呗额度吗",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "可以用蚂蚁花呗加油么",
+      "sentence2": "花呗可以在合计哪个加油站，加油",
+      "label": 1,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "我花呗还有蚂蚁借呗都已经还清了，为什么还用不了蚂蚁借呗",
+      "sentence2": "我想知道我的花呗，为什么还不是排不上着，还是五百，这都两个月了",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "我的借呗如何变为网商贷",
+      "sentence2": "怎样从借呗升级网商贷",
+      "label": 1,
+      "pred": 1,
+      "raw": "相似"
+    },
+    {
+      "sentence1": "怎么查看全部的花呗额度",
+      "sentence2": "怎样查询是用花呗还是余额购买的",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "蚂蚁借呗可以晚一天还吗",
+      "sentence2": "在蚂蚁借呗里借的钱可以提一起还嘛",
+      "label": 0,
+      "pred": 0,
+      "raw": "不相似"
+    },
+    {
+      "sentence1": "换手机号了，可以开花呗吗",
+      "sentence2": "我的帐号换了，手机号不用了，这个帐号能否申请开通花呗",
+      "label": 1,
+      "pred": 0,
+      "raw": "不相似"
+    }
+  ]
+}

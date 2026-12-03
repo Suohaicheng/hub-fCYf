@@ -1,0 +1,115 @@
+{
+  "run_id": "badcases-biencoder",
+  "status": "ok",
+  "baseline_ref": "baseline-e1",
+  "group": "diagnostic",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "ARCHITECTURE.md:337 把 FN 归因到「深层语义理解不足」，需要坏案例支撑",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/analyze_badcases.py --model_type biencoder --ckpt experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt --split validation --n_cases 5 --bert_path D:/AI_learn/course-related/pretrain_models/bert-base-chinese --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\badcases-biencoder",
+  "script": "src/analyze_badcases.py",
+  "args": [
+    "--model_type",
+    "biencoder",
+    "--ckpt",
+    "experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt",
+    "--split",
+    "validation",
+    "--n_cases",
+    "5",
+    "--bert_path",
+    "D:/AI_learn/course-related/pretrain_models/bert-base-chinese"
+  ],
+  "outdir": "experiments/v1/runs/badcases-biencoder",
+  "exit_code": 0,
+  "elapsed_s": 16.6,
+  "started_at": "2026-11-24T14:17:11Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/badcases-biencoder/cmd.txt",
+      "kind": "log",
+      "bytes": 368,
+      "sha256": "675b6b8845c8ce001e818236e7c718820405324027e7803f43589a11148c079e",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/badcases-biencoder/fig/biencoder_badcase_dist.png",
+      "kind": "figure",
+      "bytes": 58293,
+      "sha256": "de2bcc3c0a970a7c26a0c1baa00d96aa489b0f898af95e8010d713f28aadef10",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/badcases-biencoder/stdout.txt",
+      "kind": "log",
+      "bytes": 7829,
+      "sha256": "b0046afe327eaff531f361ae4bd21fb806077dbba9f807bd69daaa58d26593ac",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19003,
+        "sha256": "b3334a3a47ead0c2c21b3eb867fae9329e71f5d81a3c2a988cf438bb59cdf84a"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "弦相似度 < margin，\n  │    而是要推得更远，减少高词汇重叠带来的假阳性。\n  │\n  └─ 引入 Interaction 特征辅助\n       BiEncoder 看不到词序交互，而这类 FP 往往需要理解\"借呗还款\"vs\"借呗账单\"\n       的细粒度区别。可在顶层加一个轻量级 Cross-Attention（保留向量化能力）。\n\n【4】评估与部署层面\n  ├─ 阈值校准\n  │    当前阈值在 val 集上网格搜索，但 val 正负比（31:69）和线上分布可能不同。\n  │    → 收集真实线上日志，按实际分布重新校准阈值（Platt scaling 等）。\n  │\n  ├─ 两阶段级联（最实用的工程改进）\n  │    BiEncoder（召回 Top-K）→ CrossEncoder（精排 Top-1）\n  │    这是 rag_annual_report Reranker 的完整版。\n  │    → 可用当前两个 checkpoint 直接组合，无需重新训练。\n  │\n  └─ 训练更多 epoch + 全量 12 层\n       本次演示用 4 层 × 1 epoch 快速验证，完整训练预计提升 5~10 个 F1 点。\n       → 建议学生实验：4 层 vs 12 层，1 epoch vs 5 epoch 的 2×2 消融。\n\n"
+}

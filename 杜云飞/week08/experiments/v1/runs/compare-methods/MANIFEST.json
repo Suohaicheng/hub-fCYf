@@ -1,0 +1,152 @@
+{
+  "run_id": "compare-methods",
+  "status": "ok",
+  "baseline_ref": "",
+  "group": "compare",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "三方法同口径对比。用硬链接把三条 run 的 ckpt 汇到本目录，避免读被覆盖的 outputs/",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/compare_methods.py --split validation --batch_size 32 --ckpt_dir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\compare-methods/bundle/ckpt --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\compare-methods",
+  "script": "src/compare_methods.py",
+  "args": [
+    "--split",
+    "validation",
+    "--batch_size",
+    "32",
+    "--ckpt_dir",
+    "{run_dir}/bundle/ckpt"
+  ],
+  "outdir": "experiments/v1/runs/compare-methods",
+  "exit_code": 0,
+  "elapsed_s": 31.2,
+  "started_at": "2026-11-24T15:34:34Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/compare-methods/bundle/ckpt/biencoder_cosine_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288398,
+      "sha256": "bea4e1d55e730de9a1648f52be1287c2cd096e9e2e3dbe449ef59e94e59c52cf",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/compare-methods/bundle/ckpt/biencoder_triplet_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288398,
+      "sha256": "c9925516aaa8739b2132cb61dd2d029a21df77b3f0608cf3bcc65c816d9f3038",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/compare-methods/bundle/ckpt/crossencoder_best.pt",
+      "kind": "ckpt",
+      "bytes": 182295048,
+      "sha256": "1f7e5430794577aee0e26f4e7dde204799da4a0b2963dfd7ae6bbeb613004aab",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/compare-methods/cmd.txt",
+      "kind": "log",
+      "bytes": 312,
+      "sha256": "193536634f90acda8bcd56abfdd0fdb3c71a2ca1ad6b21f7b292ea8e175500af",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/compare-methods/fig/biencoder_sim_distributions.png",
+      "kind": "figure",
+      "bytes": 54124,
+      "sha256": "d6600feab0830ec0eeb7a670eccb8a62a405c2c82d708f249c951774b359118a",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/compare-methods/fig/method_comparison_bar.png",
+      "kind": "figure",
+      "bytes": 67255,
+      "sha256": "bb3b9102186fbcf332acacfbf9701b359a4641e2891d0dc1f555f2c2ac90cd09",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/compare-methods/method_comparison.json",
+      "kind": "metrics",
+      "bytes": 750,
+      "sha256": "2fa1a372f378a4514eb64b477a283fb8a1d38c7551f9dede5a389fdf04e8256a",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/compare-methods/stdout.txt",
+      "kind": "log",
+      "bytes": 2442,
+      "sha256": "f308deb53631c7ecebf853629881823b175f4ccc1980310fe99c55a03dbb08d4",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "src_llm/llm_compare.py"
+    ],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19526,
+        "sha256": "e4239fed316e0b7df781a833525aae7150a2baa66ba872bdf337286da41f1fe4"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [
+    "bundle/ckpt/biencoder_cosine_best.pt",
+    "bundle/ckpt/biencoder_triplet_best.pt",
+    "bundle/ckpt/crossencoder_best.pt"
+  ],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "1        0.5805          argmax\n\n─────────────────────────────────────────────────────────────────\n结论速览：\n  最高 Accuracy : crossencoder (0.6911)\n  最高 F1       : biencoder_cosine  (0.6515)\n\n  Cosine vs Triplet (Δ):\n    Accuracy: -0.0222  F1: -0.0108\n    → CosineEmbeddingLoss 更优，AFQMC 数据量下直接对标签优化更稳定\n\n对比日志 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\compare-methods\\method_comparison.json\n  图表已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\compare-methods\\fig\\method_comparison_bar.png\n  图表已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\compare-methods\\fig\\biencoder_sim_distributions.png\n"
+}

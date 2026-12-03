@@ -1,0 +1,122 @@
+{
+  "run_id": "llm-compare-deepseek",
+  "status": "ok",
+  "baseline_ref": "",
+  "group": "llm",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "zero-shot 对照，30 条样本控制 token。DeepSeek 兼容端点：有效模型名是 deepseek-flash（deepseek-v4.1-flash 会 400）",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src_llm/llm_compare.py --num_samples 30 --model deepseek-flash --split validation --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\llm-compare-deepseek",
+  "script": "src_llm/llm_compare.py",
+  "args": [
+    "--num_samples",
+    "30",
+    "--model",
+    "deepseek-flash",
+    "--split",
+    "validation"
+  ],
+  "outdir": "experiments/v1/runs/llm-compare-deepseek",
+  "exit_code": 0,
+  "elapsed_s": 49.1,
+  "started_at": "2026-11-24T16:48:38Z",
+  "metrics": {
+    "key": "accuracy",
+    "value": 0.8666666666666667
+  },
+  "metrics_all": {
+    "accuracy": 0.8666666666666667,
+    "f1_pos": 0.7499999999999999,
+    "precision_pos": 1.0,
+    "recall_pos": 0.6,
+    "n_fail": 0,
+    "model": "deepseek-flash",
+    "n_samples": 30
+  },
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/llm-compare-deepseek/cmd.txt",
+      "kind": "log",
+      "bytes": 232,
+      "sha256": "4f638aaea82dc2cc6933548564836b09b70c8db1ce4e35345d6a0b1b624d15de",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/llm-compare-deepseek/llm_compare_results.json",
+      "kind": "metrics",
+      "bytes": 6336,
+      "sha256": "9de9943805e9257ab38438adfa6287b52cdbb366af44cd8786d650b329acd24c",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/llm-compare-deepseek/stdout.txt",
+      "kind": "log",
+      "bytes": 2395,
+      "sha256": "11d15b1f203c6148d1b71457ff356b34c722bd416cebfbf2dea584b1c30f3e66",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "src_llm/evaluate_sft.py",
+      "src_llm/llm_compare.py"
+    ],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 20725,
+        "sha256": "2fb158a5b481d97297b76fc8643afc3bc46f802c38bb8c3525a7e13b5fa85c5e"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "CrossEncoder | LLM zero-shot\n  Accuracy        |  (见训练日志)  |  (见训练日志)  | 0.8667 (30 样本)\n  推理速度        |   毫秒级       |   秒级         |  秒级+网络延迟\n  可检索（向量）  |    ✓           |    ✗           |   ✗\n  需要训练        |    ✓           |    ✓           |   ✗\n\n前 4 条预测错误样本：\n  [真:相似 | 预:不相似]\n    '无法使用花呗购物'  ||  '在永和大王无法用花呗'\n  [真:相似 | 预:不相似]\n    '蚂蚁借呗需要芝麻信用多少分能借'  ||  '蚂蚁借呗开通需要多少信誉额度'\n  [真:相似 | 预:不相似]\n    '可以用蚂蚁花呗加油么'  ||  '花呗可以在合计哪个加油站，加油'\n  [真:相似 | 预:不相似]\n    '换手机号了，可以开花呗吗'  ||  '我的帐号换了，手机号不用了，这个帐号能否申请开通花呗'\n\n结果已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\llm-compare-deepseek\\llm_compare_results.json\n"
+}

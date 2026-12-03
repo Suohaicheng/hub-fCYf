@@ -1,0 +1,32 @@
+{
+  "ckpt": "experiments/v1/runs/ablation-epochs-3/ckpt/biencoder_cosine_best.pt",
+  "source_epoch": 3,
+  "source_threshold": 0.5,
+  "target_data": "data/lcqmc",
+  "label": "AFQMC-3ep-to-LCQMC",
+  "retuned": {
+    "threshold": 0.81,
+    "n": 8802,
+    "majority_base": 0.5001136105430584,
+    "accuracy": 0.6862076800727107,
+    "balanced_acc": 0.6862011069348644,
+    "f1_weighted": 0.6859440950149508,
+    "f1_pos": 0.6950761757562376,
+    "auc": 0.7553873497583743,
+    "acc_minus_majority": 0.18609406952965235
+  },
+  "source_threshold_kept": {
+    "threshold": 0.5,
+    "n": 8802,
+    "majority_base": 0.5001136105430584,
+    "accuracy": 0.5318109520563509,
+    "balanced_acc": 0.5317048552310933,
+    "f1_weighted": 0.40125030782729193,
+    "f1_pos": 0.6808642453341593,
+    "auc": 0.7553873497583743,
+    "acc_minus_majority": 0.03169734151329251
+  },
+  "sim_mean": 0.7931868271016378,
+  "sim_pos_mean": 0.8492699694777012,
+  "sim_neg_mean": 0.7370781923881309
+}

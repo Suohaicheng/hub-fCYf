@@ -1,0 +1,7 @@
+{
+  "orig_rows": 34334,
+  "duplicated": 3171,
+  "final_rows": 37505,
+  "final_pos_rate": 36.65,
+  "note": "只重复原始正例，不生成新文本；与 afqmc_aug 同比例，用来分离'先验变化'与'增强多样性'"
+}

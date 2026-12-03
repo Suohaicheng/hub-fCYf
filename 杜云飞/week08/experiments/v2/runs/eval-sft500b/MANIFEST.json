@@ -1,0 +1,86 @@
+{
+  "run_id": "eval-sft500b",
+  "status": "ok",
+  "baseline_ref": "e4-sft500",
+  "group": "sft",
+  "dim": "",
+  "before": "",
+  "after": "",
+  "note": "E4：500 条 LoRA 的评估",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src_llm/evaluate_sft.py --model_path D:/AI_learn/Model/Qwen2-0.5B-Instruct --ckpt_dir experiments/v2/runs/e4-sft500/sft_adapter --num_samples 200 --split validation --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\eval-sft500b",
+  "script": "src_llm/evaluate_sft.py",
+  "args": [
+    "--model_path",
+    "D:/AI_learn/Model/Qwen2-0.5B-Instruct",
+    "--ckpt_dir",
+    "experiments/v2/runs/e4-sft500/sft_adapter",
+    "--num_samples",
+    "200",
+    "--split",
+    "validation",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v2/runs/eval-sft500b",
+  "exit_code": 0,
+  "elapsed_s": 54.2,
+  "started_at": "2026-11-27T21:18:52Z",
+  "metrics": {
+    "key": "accuracy",
+    "value": 0.685
+  },
+  "metrics_all": {
+    "accuracy": 0.685,
+    "f1_weighted": 0.5610089020771514,
+    "f1_pos": 0.0,
+    "parse_fail": 0,
+    "n_samples": 200
+  },
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v2/runs/eval-sft500b/cmd.txt",
+      "kind": "log",
+      "bytes": 317,
+      "sha256": "8481cacf2ba539a13490fb48be17a7e3e25cc95202736ce8305a3c06e0a95ccc",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/eval-sft500b/sft_results.json",
+      "kind": "metrics",
+      "bytes": 43918,
+      "sha256": "ac18d2c4943ad1d8f4f4b69a19fc118fa8a2ec3547144c088491926eb4474616",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/eval-sft500b/stdout.txt",
+      "kind": "log",
+      "bytes": 29827,
+      "sha256": "ce385a3edbf8cd4eaedfc20519358373b6a9cf13048c99f56215f885db62218e",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "stdout_tail": "                │ （见日志）│ ?        │\n  │ CrossEncoder + CrossEntropyLoss          │ （见日志）│ ?        │\n  │ Qwen API zero-shot                       │ ?        │ ?        │\n  │ Qwen2-0.5B SFT（LoRA）                   │ 0.6850   │ 0.0000   │\n  └──────────────────────────────────────────┴──────────┴──────────┘\n\n思考题：\n  1. SFT 的 Accuracy 与 BERT 方案相比如何？用了多少训练数据？\n  2. 生成式方法 parse_fail 率有多高？与 NER 任务相比为什么更低？\n  3. BERT BiEncoder 可以做向量检索，SFT 方法可以吗？各自适合什么场景？\n  4. 文本匹配的 SFT TARGET 只有 2~3 个 token，与 NER（20~150 token）相比训练有什么不同？\n\n结果已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\eval-sft500b\\sft_results.json\n"
+}

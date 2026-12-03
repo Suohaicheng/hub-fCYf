@@ -1,0 +1,23 @@
+# 作业版：不提交模型、缓存和运行产物
+.codelab/
+__pycache__/
+*.pyc
+*.pt
+*.safetensors
+*.npy
+*.npz
+*.pkl
+*.db
+*.log
+*.pid
+*.err
+tokenizer.json
+tokenizer_config.json
+chat_template.jinja
+stdout.txt
+stderr.txt
+run_logs/
+search/index/
+data/**/*.jsonl
+data/**/*.txt
+experiments/**/triplets/*.jsonl

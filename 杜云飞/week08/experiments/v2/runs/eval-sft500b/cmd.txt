@@ -1,0 +1,1 @@
+D:\Programs\Dev\Miniconda3\envs\py312\python.exe src_llm/evaluate_sft.py --model_path D:/AI_learn/Model/Qwen2-0.5B-Instruct --ckpt_dir experiments/v2/runs/e4-sft500/sft_adapter --num_samples 200 --split validation --seed 42 --outdir D:\AI_learn\录播课\第八周文本匹配项目\experiments\v2\runs\eval-sft500b

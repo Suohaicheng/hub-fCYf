@@ -1,0 +1,147 @@
+{
+  "run_id": "ablation-margin-0.1",
+  "status": "ok",
+  "baseline_ref": "baseline-e1",
+  "group": "margin",
+  "dim": "margin",
+  "before": 0.3,
+  "after": 0.1,
+  "note": "ARCHITECTURE.md:229 声明 0.1/0.3/0.5；补齐后 margin 轴三点齐全，可判断单调性",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/train_biencoder.py --loss cosine --pool mean --num_hidden_layers 4 --epochs 1 --batch_size 32 --max_length 64 --margin 0.1 --bert_path D:/AI_learn/course-related/pretrain_models/bert-base-chinese --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-margin-0.1",
+  "script": "src/train_biencoder.py",
+  "args": [
+    "--loss",
+    "cosine",
+    "--pool",
+    "mean",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "1",
+    "--batch_size",
+    "32",
+    "--max_length",
+    "64",
+    "--margin",
+    "0.1",
+    "--bert_path",
+    "D:/AI_learn/course-related/pretrain_models/bert-base-chinese",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v1/runs/ablation-margin-0.1",
+  "exit_code": 0,
+  "elapsed_s": 167.3,
+  "started_at": "2026-11-24T17:08:06Z",
+  "metrics": {
+    "key": "best_val_acc",
+    "value": 0.6603336422613532
+  },
+  "metrics_all": {
+    "best_val_acc": 0.6603336422613532,
+    "last_val_acc": 0.6603336422613532,
+    "best_val_f1": 0.6246248605051966,
+    "last_val_f1": 0.6246248605051966,
+    "last_train_loss": 0.3235470360641801,
+    "epochs_ran": 1,
+    "elapsed_s": 157.04241037368774
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3235470360641801,
+      "val_acc": 0.6603336422613532,
+      "val_f1": 0.6246248605051966,
+      "threshold": 0.49,
+      "elapsed_s": 157.04241037368774
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/ablation-margin-0.1/biencoder_cosine_log.json",
+      "kind": "metrics",
+      "bytes": 202,
+      "sha256": "94325cb108e677a5c9d26eb530e5b6f83d7598d93a1beaa65b1c7f06bdb7e6ae",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/ablation-margin-0.1/ckpt/biencoder_cosine_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288398,
+      "sha256": "a12a144159be5c637b43a28b8eaa7514fd3f00fb9a8245f66085aa85020aedb1",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/ablation-margin-0.1/cmd.txt",
+      "kind": "log",
+      "bytes": 359,
+      "sha256": "b34221e8b86b35ee25ed003ccbac3e5ff4905021bd19aadbbd08381dcd0a6e3d",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/ablation-margin-0.1/stdout.txt",
+      "kind": "log",
+      "bytes": 204874,
+      "sha256": "cf35f370a1705105ab90ee84b1560e999c841484ac48c45b26c0ee1836113ca5",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 20725,
+        "sha256": "2fb158a5b481d97297b76fc8643afc3bc46f802c38bb8c3525a7e13b5fa85c5e"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "   \nEpoch 1/1 | train_loss=0.3235 | val_acc=0.6603 val_f1=0.6246 threshold=0.49 | 157s\n  ✓ 新最优模型已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-margin-0.1\\ckpt\\biencoder_cosine_best.pt  (val_f1=0.6246)\n\n训练完成。最优 val_f1=0.6246\n训练日志 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-margin-0.1\\biencoder_cosine_log.json\n最优 checkpoint → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-margin-0.1\\ckpt\\biencoder_cosine_best.pt\n\n运行评估：python evaluate.py --model_type biencoder --ckpt D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-margin-0.1\\ckpt\\biencoder_cosine_best.pt\n"
+}

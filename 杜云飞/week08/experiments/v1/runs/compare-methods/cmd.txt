@@ -1,0 +1,1 @@
+D:\Programs\Dev\Miniconda3\envs\py312\python.exe src/compare_methods.py --split validation --batch_size 32 --ckpt_dir D:\AI_learn\录播课\第八周文本匹配项目\experiments\v1\runs\compare-methods/bundle/ckpt --outdir D:\AI_learn\录播课\第八周文本匹配项目\experiments\v1\runs\compare-methods

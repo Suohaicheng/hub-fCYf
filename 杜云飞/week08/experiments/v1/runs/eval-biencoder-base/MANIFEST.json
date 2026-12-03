@@ -1,0 +1,130 @@
+{
+  "run_id": "eval-biencoder-base",
+  "status": "ok",
+  "baseline_ref": "baseline-e1",
+  "group": "eval",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "用基线自己的 ckpt 独立评估，产出准确率/F1/AUC 与相似度分布图",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/evaluate.py --model_type biencoder --ckpt experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt --split validation --batch_size 64 --max_length 64 --bert_path D:/AI_learn/course-related/pretrain_models/bert-base-chinese --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-biencoder-base",
+  "script": "src/evaluate.py",
+  "args": [
+    "--model_type",
+    "biencoder",
+    "--ckpt",
+    "experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt",
+    "--split",
+    "validation",
+    "--batch_size",
+    "64",
+    "--max_length",
+    "64",
+    "--bert_path",
+    "D:/AI_learn/course-related/pretrain_models/bert-base-chinese"
+  ],
+  "outdir": "experiments/v1/runs/eval-biencoder-base",
+  "exit_code": 0,
+  "elapsed_s": 18.1,
+  "started_at": "2026-11-24T14:16:55Z",
+  "metrics": {
+    "key": "accuracy",
+    "value": 0.6645041705282669
+  },
+  "metrics_all": {
+    "accuracy": 0.6645041705282669,
+    "f1": 0.651475879976872,
+    "auc": 0.65681251449343,
+    "threshold": 0.5700000000000001,
+    "n_samples": 4316
+  },
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/eval-biencoder-base/cmd.txt",
+      "kind": "log",
+      "bytes": 381,
+      "sha256": "ee960198f2cdade9ec1a34f6ff8812801d39a8aa11d1fa519592003bbd7225ff",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-biencoder-base/fig/biencoder_validation_sim_dist.png",
+      "kind": "figure",
+      "bytes": 25390,
+      "sha256": "19ce9af9beb51153bc14d17ac8e71976be90890b0090461eb006d68b831cb4dc",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-biencoder-base/metrics.json",
+      "kind": "metrics",
+      "bytes": 284,
+      "sha256": "b4625704e4bd396ddab9461db4bc0a401a3996443c49977432bf57351373b44c",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-biencoder-base/stdout.txt",
+      "kind": "log",
+      "bytes": 10389,
+      "sha256": "170cb596ab313be2ed490104e5faced7d1dd91e57703d1ef71499255313146af",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19003,
+        "sha256": "b3334a3a47ead0c2c21b3eb867fae9329e71f5d81a3c2a988cf438bb59cdf84a"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "  最优阈值: 0.57\n  Accuracy: 0.6645\n  F1      : 0.6515\n  AUC     : 0.6568\n  图表已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-biencoder-base\\fig\\biencoder_validation_sim_dist.png\n\n              precision    recall  f1-score   support\n\n         不相似       0.73      0.81      0.77      2978\n          相似       0.45      0.35      0.39      1338\n\n    accuracy                           0.66      4316\n   macro avg       0.59      0.58      0.58      4316\nweighted avg       0.64      0.66      0.65      4316\n\n\n指标已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-biencoder-base\\metrics.json\n"
+}
