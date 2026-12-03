@@ -1,0 +1,10 @@
+加载 roberta_crf_256.pt（epoch 3，内层验证 spanF1=0.6410，解码器=crf）
+样本数 930（缺预测 0 条）
+  trigger      P=0.8216 R=0.7925 F1=0.8068 (tp=737 fp=160 fn=193)
+  argument     P=0.5268 R=0.6436 F1=0.5794 (tp=2653 fp=2383 fn=1469)
+  event_exact  P=0.1695 R=0.1634 F1=0.1664 (tp=152 fp=745 fn=778)
+  type_macro_f1 = 0.7565
+  n200 子集：trigger F1=0.8142 arg F1=0.5760 → roberta_crf_256_n200.json
+  指标已写入 → D:\BaiduNetdiskDownload\直播\第七周 抽取任务\week7-信息抽取\week7-信息抽取\code\outputs\metrics\disc\roberta_crf_256.json
+
+非法统计（dev）：含非法序列 625 条（67.2%），非法转移 1414 处 / 非法开头 0 处

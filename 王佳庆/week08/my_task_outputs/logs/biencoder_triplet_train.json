@@ -1,0 +1,108 @@
+{
+  "method": "biencoder_triplet",
+  "argv": [
+    "biencoder/train.py",
+    "--loss",
+    "triplet",
+    "--epochs",
+    "5",
+    "--num_hidden_layers",
+    "12",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42",
+    "--log_every",
+    "50"
+  ],
+  "args": {
+    "bert_path": "D:\\BaiduNetdiskDownload\\直播\\model\\chinese-roberta-www-ext",
+    "data_dir": "D:\\BaiduNetdiskDownload\\直播\\week8-匹配任务\\week8-文本匹配\\week8-文本匹配\\code\\data\\bq_corpus",
+    "loss": "triplet",
+    "pool": "mean",
+    "num_hidden_layers": 12,
+    "epochs": 5,
+    "batch_size": 32,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "time": "2026-12-03 19:58:06",
+    "torch": "2.12.0+cu132",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+    "transformers": "4.55.0"
+  },
+  "params": 102267648,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.097144,
+      "epoch_time_s": 120.9,
+      "val_acc": 0.779234,
+      "val_f1_weighted": 0.778935,
+      "val_f1_pos": 0.78754,
+      "threshold": 0.63,
+      "lr": 1.7777777777777777e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.037784,
+      "epoch_time_s": 121.9,
+      "val_acc": 0.798608,
+      "val_f1_weighted": 0.798343,
+      "val_f1_pos": 0.806077,
+      "threshold": 0.61,
+      "lr": 1.3333333333333333e-05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.020804,
+      "epoch_time_s": 122.3,
+      "val_acc": 0.80058,
+      "val_f1_weighted": 0.800316,
+      "val_f1_pos": 0.807997,
+      "threshold": 0.59,
+      "lr": 8.888888888888888e-06
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.01255,
+      "epoch_time_s": 124.2,
+      "val_acc": 0.802436,
+      "val_f1_weighted": 0.802379,
+      "val_f1_pos": 0.806191,
+      "threshold": 0.6,
+      "lr": 4.444444444444444e-06
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.008577,
+      "epoch_time_s": 121.5,
+      "val_acc": 0.803364,
+      "val_f1_weighted": 0.803152,
+      "val_f1_pos": 0.810041,
+      "threshold": 0.58,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 614.7,
+  "finished": true,
+  "train_elapsed_s": 610.8,
+  "best_epoch": 5,
+  "best_val_f1": 0.8032,
+  "threshold": 0.58,
+  "ckpt": "D:\\BaiduNetdiskDownload\\直播\\week8-匹配任务\\week8-文本匹配\\week8-文本匹配\\code\\my_task_outputs\\checkpoints\\biencoder_triplet_best.pt",
+  "peak_gpu_mb": 4863.8
+}

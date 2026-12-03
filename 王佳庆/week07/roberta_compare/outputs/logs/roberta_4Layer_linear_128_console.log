@@ -1,0 +1,30 @@
+  epoch 1 step 50/162 loss=3.6172
+  epoch 1 step 100/162 loss=2.3951
+  epoch 1 step 150/162 loss=1.8748
+epoch 1/3 | train_loss=1.7886 | inner_loss=0.6607 inner_spanF1=0.2548 | dev_spanF1(监控)=0.2627 | 50s
+  ★ 内层验证最优 → 保存 roberta_4Layer_linear_128.pt
+  epoch 2 step 50/162 loss=0.6224
+  epoch 2 step 100/162 loss=0.5890
+  epoch 2 step 150/162 loss=0.5587
+epoch 2/3 | train_loss=0.5538 | inner_loss=0.4643 inner_spanF1=0.4002 | dev_spanF1(监控)=0.4140 | 52s
+  ★ 内层验证最优 → 保存 roberta_4Layer_linear_128.pt
+  epoch 3 step 50/162 loss=0.4638
+  epoch 3 step 100/162 loss=0.4504
+  epoch 3 step 150/162 loss=0.4379
+epoch 3/3 | train_loss=0.4371 | inner_loss=0.4205 inner_spanF1=0.4353 | dev_spanF1(监控)=0.4441 | 54s
+  ★ 内层验证最优 → 保存 roberta_4Layer_linear_128.pt
+加载最优 checkpoint（epoch 3，内层验证 spanF1=0.4353）
+dev 解码：930 句，其中没抽到触发词 77 句
+样本数 930（缺预测 0 条）
+  trigger      P=0.8054 R=0.7387 F1=0.7706 (tp=687 fp=166 fn=243)
+  argument     P=0.3096 R=0.4258 F1=0.3585 (tp=1755 fp=3914 fn=2367)
+  event_exact  P=0.0504 R=0.0462 F1=0.0482 (tp=43 fp=810 fn=887)
+  type_macro_f1 = 0.7206
+  n200 子集：trigger F1=0.7559 arg F1=0.3401 → roberta_4Layer_linear_128_n200.json
+  指标已写入 → D:\BaiduNetdiskDownload\直播\第七周 抽取任务\week7-信息抽取\week7-信息抽取\code\outputs\metrics\disc\roberta_4Layer_linear_128.json
+
+【非法 BIO 统计（dev，模型原始输出）】
+  序列数 930：含非法序列 837 条（90.0%），其中非法开头 2 处、非法转移 3469 处
+  训练集对照：含非法序列 4692 条（90.7%）
+
+训练耗时 156s | 推理延迟 3.29 ms/句 | 峰值显存 983 MiB

@@ -1,0 +1,14 @@
+硬约束已装载：禁止 10878 个非法转移对、74 个非法起始标签
+硬约束解码后非法统计：非法开头 0 处 / 非法转移 187 处（含非法序列 76 句）
+样本数 930（缺预测 0 条）
+  trigger      P=0.8501 R=0.8108 F1=0.8299 (tp=754 fp=133 fn=176)
+  argument     P=0.6450 R=0.6873 F1=0.6655 (tp=2833 fp=1559 fn=1289)
+  event_exact  P=0.2266 R=0.2161 F1=0.2212 (tp=201 fp=686 fn=729)
+  type_macro_f1 = 0.7522
+  n200 子集：trigger F1=0.8440 arg F1=0.6799 → roberta_crf_256_hard_n200.json
+  指标已写入 → D:\BaiduNetdiskDownload\直播\第七周 抽取任务\week7-信息抽取\week7-信息抽取\code\outputs\metrics\disc\roberta_crf_256_hard.json
+
+【软约束 vs 硬约束（同 checkpoint / 同 dev）】
+  非法序列：625 句 → 76 句
+  非法转移：1414 处 → 187 处
+  论元 F1 ：0.5794 → 0.6655
