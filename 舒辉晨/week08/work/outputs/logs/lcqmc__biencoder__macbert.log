@@ -1,0 +1,18 @@
+==============================================================================
+运行 lcqmc__biencoder__macbert   [2026-12-03 19:57:01]
+==============================================================================
+数据集 : LCQMC（通用口语问句）
+范式   : biencoder   基模: chinese-macbert-base（4 层）
+超参   : epochs=3 batch=64 lr=2e-05 max_len=64 seed=42
+设备   : cuda
+数据   : train 30,000 / val 8,802 （469 / 35 batch）
+模型   : 参数量 45.56M
+参数组 : [('backbone', 71, 2e-05)]
+  epoch 1/3 | loss 0.2534 | val acc 0.7412 F1w 0.7409 F1pos 0.7500 thr 0.88 | 113.2s
+  epoch 2/3 | loss 0.2006 | val acc 0.7448 F1w 0.7448 F1pos 0.7492 thr 0.89 | 112.8s
+  epoch 3/3 | loss 0.1866 | val acc 0.7465 F1w 0.7465 F1pos 0.7492 thr 0.89 | 112.4s
+测试集 : acc 0.8001 F1w 0.7981 F1pos 0.8180 (阈值 0.89 沿用验证集)
+
+最优 epoch 3 | val F1w 0.7465 | 阈值 0.89 | 训练 338.7s
+结果 → D:\Baidu\BaiduNetdiskDownload\week8-deeplearning\work\results\lcqmc__biencoder__macbert.json
+权重 → D:\Baidu\BaiduNetdiskDownload\week8-deeplearning\work\outputs\checkpoints\lcqmc__biencoder__macbert.pt

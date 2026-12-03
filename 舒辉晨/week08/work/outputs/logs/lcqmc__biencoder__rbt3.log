@@ -1,0 +1,18 @@
+==============================================================================
+运行 lcqmc__biencoder__rbt3   [2026-12-03 20:09:13]
+==============================================================================
+数据集 : LCQMC（通用口语问句）
+范式   : biencoder   基模: rbt3（3 层）
+超参   : epochs=3 batch=64 lr=2e-05 max_len=64 seed=42
+设备   : cuda
+数据   : train 30,000 / val 8,802 （469 / 35 batch）
+模型   : 参数量 38.48M
+参数组 : [('backbone', 55, 2e-05)]
+  epoch 1/3 | loss 0.2352 | val acc 0.7528 F1w 0.7527 F1pos 0.7565 thr 0.89 | 89.6s
+  epoch 2/3 | loss 0.1983 | val acc 0.7591 F1w 0.7588 F1pos 0.7680 thr 0.87 | 89.4s
+  epoch 3/3 | loss 0.1877 | val acc 0.7636 F1w 0.7633 F1pos 0.7718 thr 0.87 | 89.5s
+测试集 : acc 0.7877 F1w 0.7846 F1pos 0.8104 (阈值 0.87 沿用验证集)
+
+最优 epoch 3 | val F1w 0.7633 | 阈值 0.87 | 训练 268.7s
+结果 → D:\Baidu\BaiduNetdiskDownload\week8-deeplearning\work\results\lcqmc__biencoder__rbt3.json
+权重 → D:\Baidu\BaiduNetdiskDownload\week8-deeplearning\work\outputs\checkpoints\lcqmc__biencoder__rbt3.pt

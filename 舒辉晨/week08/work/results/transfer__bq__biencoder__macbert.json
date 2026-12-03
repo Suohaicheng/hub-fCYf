@@ -1,0 +1,45 @@
+{
+  "run_id": "bq__biencoder__macbert",
+  "arch": "biencoder",
+  "model": "macbert",
+  "source_dataset": "bq",
+  "source_val_f1_weighted": 0.7612671389562341,
+  "source_threshold": 0.64,
+  "transfers": {
+    "lcqmc": {
+      "dataset_name": "LCQMC",
+      "fixed_threshold": {
+        "accuracy": 0.5444217223358327,
+        "f1_weighted": 0.42827957846893594,
+        "f1_pos": 0.6859827721221613,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 412,
+          "fp": 3988,
+          "fn": 22,
+          "tp": 4380
+        },
+        "threshold": 0.64,
+        "auc": 0.786845881004502
+      },
+      "tuned_threshold": {
+        "accuracy": 0.7081345148829812,
+        "f1_weighted": 0.708102629563352,
+        "f1_pos": 0.7050855240500516,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 3162,
+          "fp": 1238,
+          "fn": 1331,
+          "tp": 3071
+        },
+        "threshold": 0.92,
+        "auc": 0.786845881004502
+      },
+      "delta_f1_weighted": 0.2798,
+      "threshold_shift": 0.28
+    }
+  }
+}

@@ -1,0 +1,67 @@
+==============================================================================
+实验矩阵：12 个任务   [2026-12-03 19:45:06]
+==============================================================================
+
+[1/12] ▶ lcqmc__biencoder__bert-base   [2026-12-03 19:45:06]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset lcqmc --arch biencoder --model bert-base
+  ■ 完成，用时 338.1s
+
+[2/12] ▶ lcqmc__crossencoder__bert-base   [2026-12-03 19:50:44]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset lcqmc --arch crossencoder --model bert-base
+  ■ 完成，用时 363.4s
+
+[3/12] ▶ lcqmc__biencoder__macbert   [2026-12-03 19:56:47]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset lcqmc --arch biencoder --model macbert
+  ■ 完成，用时 369.2s
+
+[4/12] ▶ lcqmc__crossencoder__macbert   [2026-12-03 20:02:56]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset lcqmc --arch crossencoder --model macbert
+  ■ 完成，用时 363.4s
+
+[5/12] ▶ lcqmc__biencoder__rbt3   [2026-12-03 20:09:00]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset lcqmc --arch biencoder --model rbt3
+  ■ 完成，用时 295.5s
+
+[6/12] ▶ lcqmc__crossencoder__rbt3   [2026-12-03 20:13:55]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset lcqmc --arch crossencoder --model rbt3
+  ■ 完成，用时 290.1s
+
+[7/12] ▶ bq__biencoder__bert-base   [2026-12-03 20:18:45]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset bq --arch biencoder --model bert-base
+  ■ 完成，用时 157.6s
+
+[8/12] ▶ bq__crossencoder__bert-base   [2026-12-03 20:21:23]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset bq --arch crossencoder --model bert-base
+  ■ 完成，用时 154.2s
+
+[9/12] ▶ bq__biencoder__macbert   [2026-12-03 20:23:57]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset bq --arch biencoder --model macbert
+  ■ 完成，用时 157.4s
+
+[10/12] ▶ bq__crossencoder__macbert   [2026-12-03 20:26:35]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset bq --arch crossencoder --model macbert
+  ■ 完成，用时 155.0s
+
+[11/12] ▶ bq__biencoder__rbt3   [2026-12-03 20:29:10]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset bq --arch biencoder --model rbt3
+  ■ 完成，用时 127.9s
+
+[12/12] ▶ bq__crossencoder__rbt3   [2026-12-03 20:31:17]
+  D:\sdk\miniconda3\envs\py312\python.exe train.py --dataset bq --arch crossencoder --model rbt3
+  ■ 完成，用时 125.4s
+
+==============================================================================
+结束：完成 12 / 跳过 0 / 失败 0，总耗时 2897.1s
+  ✓ lcqmc__biencoder__bert-base  338.1s
+  ✓ lcqmc__crossencoder__bert-base  363.4s
+  ✓ lcqmc__biencoder__macbert  369.2s
+  ✓ lcqmc__crossencoder__macbert  363.4s
+  ✓ lcqmc__biencoder__rbt3  295.5s
+  ✓ lcqmc__crossencoder__rbt3  290.1s
+  ✓ bq__biencoder__bert-base  157.6s
+  ✓ bq__crossencoder__bert-base  154.2s
+  ✓ bq__biencoder__macbert  157.4s
+  ✓ bq__crossencoder__macbert  155.0s
+  ✓ bq__biencoder__rbt3  127.9s
+  ✓ bq__crossencoder__rbt3  125.4s
+==============================================================================

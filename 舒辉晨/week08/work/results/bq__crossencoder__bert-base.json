@@ -1,0 +1,258 @@
+{
+  "run_id": "bq__crossencoder__bert-base",
+  "dataset": "bq",
+  "dataset_name": "BQ Corpus",
+  "domain": "银行金融客服",
+  "arch": "crossencoder",
+  "model": "bert-base",
+  "model_display": "bert-base-chinese",
+  "params_m": 45.57,
+  "config": {
+    "epochs": 3,
+    "batch_size": 64,
+    "lr": 2e-05,
+    "max_length": 128,
+    "num_hidden_layers": 4,
+    "pool": null,
+    "seed": 42,
+    "train_limit": null
+  },
+  "data": {
+    "train": 10000,
+    "val": 8620,
+    "test": 8620
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.23.0",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpu_mem_gb": 8.0
+  },
+  "fit": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.61068,
+        "val": {
+          "accuracy": 0.7240139211136891,
+          "f1_weighted": 0.719296027293603,
+          "f1_pos": 0.6836856800957319,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3670,
+            "fp": 621,
+            "fn": 1758,
+            "tp": 2571
+          },
+          "threshold": 0.5,
+          "auc": 0.82358373467672
+        },
+        "seconds": 43.8,
+        "lr_end": 1.4811320754716983e-05,
+        "gpu_peak_mb": 2317.7
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.49876,
+        "val": {
+          "accuracy": 0.762877030162413,
+          "f1_weighted": 0.7623432562117022,
+          "f1_pos": 0.7516403402187121,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3483,
+            "fp": 808,
+            "fn": 1236,
+            "tp": 3093
+          },
+          "threshold": 0.5,
+          "auc": 0.8476245278855394
+        },
+        "seconds": 43.3,
+        "lr_end": 7.405660377358491e-06,
+        "gpu_peak_mb": 2317.7
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.45074,
+        "val": {
+          "accuracy": 0.7745939675174014,
+          "f1_weighted": 0.774528601133718,
+          "f1_pos": 0.7711694735602402,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3403,
+            "fp": 888,
+            "fn": 1055,
+            "tp": 3274
+          },
+          "threshold": 0.5,
+          "auc": 0.8551034228032598
+        },
+        "seconds": 43.2,
+        "lr_end": 0.0,
+        "gpu_peak_mb": 2317.7
+      }
+    ],
+    "steps": [
+      {
+        "epoch": 1,
+        "step": 0,
+        "global_step": 0,
+        "loss": 0.69602,
+        "lr": 4.2553191489361704e-07
+      },
+      {
+        "epoch": 1,
+        "step": 50,
+        "global_step": 50,
+        "loss": 0.61263,
+        "lr": 1.9811320754716984e-05
+      },
+      {
+        "epoch": 1,
+        "step": 100,
+        "global_step": 100,
+        "loss": 0.71272,
+        "lr": 1.7452830188679247e-05
+      },
+      {
+        "epoch": 1,
+        "step": 150,
+        "global_step": 150,
+        "loss": 0.5023,
+        "lr": 1.5094339622641511e-05
+      },
+      {
+        "epoch": 1,
+        "step": 156,
+        "global_step": 156,
+        "loss": 0.61786,
+        "lr": 1.4811320754716983e-05
+      },
+      {
+        "epoch": 2,
+        "step": 0,
+        "global_step": 157,
+        "loss": 0.52354,
+        "lr": 1.4764150943396226e-05
+      },
+      {
+        "epoch": 2,
+        "step": 50,
+        "global_step": 207,
+        "loss": 0.55299,
+        "lr": 1.240566037735849e-05
+      },
+      {
+        "epoch": 2,
+        "step": 100,
+        "global_step": 257,
+        "loss": 0.40377,
+        "lr": 1.0047169811320755e-05
+      },
+      {
+        "epoch": 2,
+        "step": 150,
+        "global_step": 307,
+        "loss": 0.50137,
+        "lr": 7.688679245283019e-06
+      },
+      {
+        "epoch": 2,
+        "step": 156,
+        "global_step": 313,
+        "loss": 0.52303,
+        "lr": 7.405660377358491e-06
+      },
+      {
+        "epoch": 3,
+        "step": 0,
+        "global_step": 314,
+        "loss": 0.44088,
+        "lr": 7.358490566037736e-06
+      },
+      {
+        "epoch": 3,
+        "step": 50,
+        "global_step": 364,
+        "loss": 0.43131,
+        "lr": 5e-06
+      },
+      {
+        "epoch": 3,
+        "step": 100,
+        "global_step": 414,
+        "loss": 0.51807,
+        "lr": 2.6415094339622644e-06
+      },
+      {
+        "epoch": 3,
+        "step": 150,
+        "global_step": 464,
+        "loss": 0.37448,
+        "lr": 2.8301886792452833e-07
+      },
+      {
+        "epoch": 3,
+        "step": 156,
+        "global_step": 470,
+        "loss": 0.3733,
+        "lr": 0.0
+      }
+    ],
+    "best": {
+      "epoch": 3,
+      "f1_weighted": 0.774528601133718,
+      "val": {
+        "accuracy": 0.7745939675174014,
+        "f1_weighted": 0.774528601133718,
+        "f1_pos": 0.7711694735602402,
+        "n": 8620,
+        "pos_rate": 0.5022041763341067,
+        "confusion": {
+          "tn": 3403,
+          "fp": 888,
+          "fn": 1055,
+          "tp": 3274
+        },
+        "threshold": 0.5,
+        "auc": 0.8551034228032598
+      },
+      "threshold": 0.5
+    },
+    "timing": {
+      "train_s": 130.5,
+      "total_steps": 471,
+      "warmup_steps": 47,
+      "s_per_step": 0.2771
+    }
+  },
+  "test": {
+    "accuracy": 0.7735498839907192,
+    "f1_weighted": 0.7735076417733675,
+    "f1_pos": 0.7718026654196867,
+    "n": 8620,
+    "pos_rate": 0.508352668213457,
+    "confusion": {
+      "tn": 3367,
+      "fp": 871,
+      "fn": 1081,
+      "tp": 3301
+    },
+    "threshold": 0.5,
+    "auc": 0.8520362969710272
+  },
+  "paths": {
+    "ckpt": "D:\\Baidu\\BaiduNetdiskDownload\\week8-deeplearning\\work\\outputs\\checkpoints\\bq__crossencoder__bert-base.pt",
+    "log": "D:\\Baidu\\BaiduNetdiskDownload\\week8-deeplearning\\work\\outputs\\logs\\bq__crossencoder__bert-base.log"
+  },
+  "finished_at": "2026-12-03 20:23:56"
+}

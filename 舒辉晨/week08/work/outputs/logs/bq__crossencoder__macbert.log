@@ -1,0 +1,18 @@
+==============================================================================
+运行 bq__crossencoder__macbert   [2026-12-03 20:26:48]
+==============================================================================
+数据集 : BQ Corpus（银行金融客服）
+范式   : crossencoder   基模: chinese-macbert-base（4 层）
+超参   : epochs=3 batch=64 lr=2e-05 max_len=128 seed=42
+设备   : cuda
+数据   : train 10,000 / val 8,620 （157 / 34 batch）
+模型   : 参数量 45.57M
+参数组 : [('backbone', 71, 2e-05), ('head', 2, 0.0001)]
+  epoch 1/3 | loss 0.6339 | val acc 0.7299 F1w 0.7269 F1pos 0.6991 thr 0.50 | 42.8s
+  epoch 2/3 | loss 0.5058 | val acc 0.7618 F1w 0.7615 F1pos 0.7529 thr 0.50 | 43.6s
+  epoch 3/3 | loss 0.4627 | val acc 0.7704 F1w 0.7704 F1pos 0.7673 thr 0.50 | 43.0s
+测试集 : acc 0.7675 F1w 0.7675 F1pos 0.7657 (阈值 0.50 沿用验证集)
+
+最优 epoch 3 | val F1w 0.7704 | 阈值 0.50 | 训练 129.8s
+结果 → D:\Baidu\BaiduNetdiskDownload\week8-deeplearning\work\results\bq__crossencoder__macbert.json
+权重 → D:\Baidu\BaiduNetdiskDownload\week8-deeplearning\work\outputs\checkpoints\bq__crossencoder__macbert.pt

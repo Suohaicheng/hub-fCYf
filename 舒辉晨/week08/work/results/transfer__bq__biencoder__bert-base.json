@@ -1,0 +1,45 @@
+{
+  "run_id": "bq__biencoder__bert-base",
+  "arch": "biencoder",
+  "model": "bert-base",
+  "source_dataset": "bq",
+  "source_val_f1_weighted": 0.760107679972521,
+  "source_threshold": 0.66,
+  "transfers": {
+    "lcqmc": {
+      "dataset_name": "LCQMC",
+      "fixed_threshold": {
+        "accuracy": 0.5522608498068621,
+        "f1_weighted": 0.4478098251245854,
+        "f1_pos": 0.6879898662022009,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 516,
+          "fp": 3884,
+          "fn": 57,
+          "tp": 4345
+        },
+        "threshold": 0.66,
+        "auc": 0.7558751961918135
+      },
+      "tuned_threshold": {
+        "accuracy": 0.6821177005226084,
+        "f1_weighted": 0.682061528630964,
+        "f1_pos": 0.6778724384066314,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 3060,
+          "fp": 1340,
+          "fn": 1458,
+          "tp": 2944
+        },
+        "threshold": 0.91,
+        "auc": 0.7558751961918135
+      },
+      "delta_f1_weighted": 0.2343,
+      "threshold_shift": 0.25
+    }
+  }
+}

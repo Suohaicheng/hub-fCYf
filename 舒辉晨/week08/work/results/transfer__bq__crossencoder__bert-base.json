@@ -1,0 +1,45 @@
+{
+  "run_id": "bq__crossencoder__bert-base",
+  "arch": "crossencoder",
+  "model": "bert-base",
+  "source_dataset": "bq",
+  "source_val_f1_weighted": 0.774528601133718,
+  "source_threshold": 0.5,
+  "transfers": {
+    "lcqmc": {
+      "dataset_name": "LCQMC",
+      "fixed_threshold": {
+        "accuracy": 0.5598727561917746,
+        "f1_weighted": 0.4591022021131706,
+        "f1_pos": 0.692588478019362,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 564,
+          "fp": 3836,
+          "fn": 38,
+          "tp": 4364
+        },
+        "threshold": 0.5,
+        "auc": 0.6692447389616291
+      },
+      "tuned_threshold": {
+        "accuracy": 0.5598727561917746,
+        "f1_weighted": 0.4591022021131706,
+        "f1_pos": 0.692588478019362,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 564,
+          "fp": 3836,
+          "fn": 38,
+          "tp": 4364
+        },
+        "threshold": 0.5,
+        "auc": 0.6692447389616291
+      },
+      "delta_f1_weighted": 0.0,
+      "threshold_shift": 0.0
+    }
+  }
+}

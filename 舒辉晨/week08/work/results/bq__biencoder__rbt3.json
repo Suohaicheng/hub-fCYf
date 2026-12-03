@@ -1,0 +1,258 @@
+{
+  "run_id": "bq__biencoder__rbt3",
+  "dataset": "bq",
+  "dataset_name": "BQ Corpus",
+  "domain": "银行金融客服",
+  "arch": "biencoder",
+  "model": "rbt3",
+  "model_display": "rbt3",
+  "params_m": 38.48,
+  "config": {
+    "epochs": 3,
+    "batch_size": 64,
+    "lr": 2e-05,
+    "max_length": 64,
+    "num_hidden_layers": 3,
+    "pool": "mean",
+    "seed": 42,
+    "train_limit": null
+  },
+  "data": {
+    "train": 10000,
+    "val": 8620,
+    "test": 8620
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.23.0",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpu_mem_gb": 8.0
+  },
+  "fit": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.28234,
+        "val": {
+          "accuracy": 0.7404872389791183,
+          "f1_weighted": 0.7404884998003064,
+          "f1_pos": 0.7410579928232435,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3182,
+            "fp": 1109,
+            "fn": 1128,
+            "tp": 3201
+          },
+          "threshold": 0.64,
+          "auc": 0.8154959810751001
+        },
+        "seconds": 35.1,
+        "lr_end": 1.4811320754716983e-05,
+        "gpu_peak_mb": 1779.4
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.24256,
+        "val": {
+          "accuracy": 0.7546403712296984,
+          "f1_weighted": 0.7546351701641042,
+          "f1_pos": 0.7564205919613037,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3221,
+            "fp": 1070,
+            "fn": 1045,
+            "tp": 3284
+          },
+          "threshold": 0.67,
+          "auc": 0.8295911941915205
+        },
+        "seconds": 34.9,
+        "lr_end": 7.405660377358491e-06,
+        "gpu_peak_mb": 1779.4
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.22806,
+        "val": {
+          "accuracy": 0.7584686774941996,
+          "f1_weighted": 0.7580867515940951,
+          "f1_pos": 0.7682030728122913,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3088,
+            "fp": 1203,
+            "fn": 879,
+            "tp": 3450
+          },
+          "threshold": 0.63,
+          "auc": 0.832850553078938
+        },
+        "seconds": 35.1,
+        "lr_end": 0.0,
+        "gpu_peak_mb": 1779.4
+      }
+    ],
+    "steps": [
+      {
+        "epoch": 1,
+        "step": 0,
+        "global_step": 0,
+        "loss": 0.30888,
+        "lr": 4.2553191489361704e-07
+      },
+      {
+        "epoch": 1,
+        "step": 50,
+        "global_step": 50,
+        "loss": 0.31929,
+        "lr": 1.9811320754716984e-05
+      },
+      {
+        "epoch": 1,
+        "step": 100,
+        "global_step": 100,
+        "loss": 0.24849,
+        "lr": 1.7452830188679247e-05
+      },
+      {
+        "epoch": 1,
+        "step": 150,
+        "global_step": 150,
+        "loss": 0.2228,
+        "lr": 1.5094339622641511e-05
+      },
+      {
+        "epoch": 1,
+        "step": 156,
+        "global_step": 156,
+        "loss": 0.22621,
+        "lr": 1.4811320754716983e-05
+      },
+      {
+        "epoch": 2,
+        "step": 0,
+        "global_step": 157,
+        "loss": 0.21281,
+        "lr": 1.4764150943396226e-05
+      },
+      {
+        "epoch": 2,
+        "step": 50,
+        "global_step": 207,
+        "loss": 0.25841,
+        "lr": 1.240566037735849e-05
+      },
+      {
+        "epoch": 2,
+        "step": 100,
+        "global_step": 257,
+        "loss": 0.19705,
+        "lr": 1.0047169811320755e-05
+      },
+      {
+        "epoch": 2,
+        "step": 150,
+        "global_step": 307,
+        "loss": 0.22084,
+        "lr": 7.688679245283019e-06
+      },
+      {
+        "epoch": 2,
+        "step": 156,
+        "global_step": 313,
+        "loss": 0.31618,
+        "lr": 7.405660377358491e-06
+      },
+      {
+        "epoch": 3,
+        "step": 0,
+        "global_step": 314,
+        "loss": 0.26565,
+        "lr": 7.358490566037736e-06
+      },
+      {
+        "epoch": 3,
+        "step": 50,
+        "global_step": 364,
+        "loss": 0.22885,
+        "lr": 5e-06
+      },
+      {
+        "epoch": 3,
+        "step": 100,
+        "global_step": 414,
+        "loss": 0.19164,
+        "lr": 2.6415094339622644e-06
+      },
+      {
+        "epoch": 3,
+        "step": 150,
+        "global_step": 464,
+        "loss": 0.2451,
+        "lr": 2.8301886792452833e-07
+      },
+      {
+        "epoch": 3,
+        "step": 156,
+        "global_step": 470,
+        "loss": 0.25342,
+        "lr": 0.0
+      }
+    ],
+    "best": {
+      "epoch": 3,
+      "f1_weighted": 0.7580867515940951,
+      "val": {
+        "accuracy": 0.7584686774941996,
+        "f1_weighted": 0.7580867515940951,
+        "f1_pos": 0.7682030728122913,
+        "n": 8620,
+        "pos_rate": 0.5022041763341067,
+        "confusion": {
+          "tn": 3088,
+          "fp": 1203,
+          "fn": 879,
+          "tp": 3450
+        },
+        "threshold": 0.63,
+        "auc": 0.832850553078938
+      },
+      "threshold": 0.63
+    },
+    "timing": {
+      "train_s": 105.4,
+      "total_steps": 471,
+      "warmup_steps": 47,
+      "s_per_step": 0.2238
+    }
+  },
+  "test": {
+    "accuracy": 0.7595127610208817,
+    "f1_weighted": 0.7590384299050155,
+    "f1_pos": 0.7717211760819292,
+    "n": 8620,
+    "pos_rate": 0.508352668213457,
+    "confusion": {
+      "tn": 3043,
+      "fp": 1195,
+      "fn": 878,
+      "tp": 3504
+    },
+    "threshold": 0.63,
+    "auc": 0.8303800146422503
+  },
+  "paths": {
+    "ckpt": "D:\\Baidu\\BaiduNetdiskDownload\\week8-deeplearning\\work\\outputs\\checkpoints\\bq__biencoder__rbt3.pt",
+    "log": "D:\\Baidu\\BaiduNetdiskDownload\\week8-deeplearning\\work\\outputs\\logs\\bq__biencoder__rbt3.log"
+  },
+  "finished_at": "2026-12-03 20:31:16"
+}

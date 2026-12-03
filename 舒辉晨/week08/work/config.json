@@ -1,0 +1,87 @@
+{
+  "project": "work-text-matching",
+  "desc": "week8 练习项目：换数据集（LCQMC / BQ）+ 多基模对照，训练 BiEncoder 与 CrossEncoder",
+  "seed": 42,
+  "paths": {
+    "data_root": "data",
+    "results": "results",
+    "checkpoints": "outputs/checkpoints",
+    "plots": "outputs/plots",
+    "logs": "outputs/logs",
+    "reports": "reports"
+  },
+  "datasets": {
+    "lcqmc": {
+      "name": "LCQMC",
+      "domain": "通用口语问句",
+      "desc": "哈工大 LCQMC，生活类中文问句对，句子短、口语句式多",
+      "files": {
+        "train": "lcqmc/train.jsonl",
+        "validation": "lcqmc/validation.jsonl",
+        "test": "lcqmc/test.jsonl"
+      },
+      "origin": "../code/data/lcqmc（train 为 30k 采样，val/test 为全量）"
+    },
+    "bq": {
+      "name": "BQ Corpus",
+      "domain": "银行金融客服",
+      "desc": "银行领域客服问句对，短句、术语密集，与金融场景贴近",
+      "files": {
+        "train": "bq/train.jsonl",
+        "validation": "bq/validation.jsonl",
+        "test": "bq/test.jsonl"
+      },
+      "origin": "../code/data/bq_corpus（train 为 10k 采样，val/test 为全量）"
+    }
+  },
+  "models": {
+    "bert-base": {
+      "display": "bert-base-chinese",
+      "path": "D:/Baidu/BaiduNetdiskDownload/bert-base-chinese",
+      "num_hidden_layers": 4,
+      "note": "Google 原版中文 BERT，通用基线"
+    },
+    "macbert": {
+      "display": "chinese-macbert-base",
+      "path": "D:/Baidu/BaiduNetdiskDownload/week6-deeplearning/work/pretrain_models/chinese-macbert-base",
+      "num_hidden_layers": 4,
+      "note": "哈工大 MacBERT，MLM 改为纠错式预测，中文任务通常更强"
+    },
+    "rbt3": {
+      "display": "rbt3",
+      "path": "D:/Baidu/BaiduNetdiskDownload/week6-deeplearning/work/pretrain_models/rbt3",
+      "num_hidden_layers": 3,
+      "note": "3 层轻量中文 BERT，速度快，用于对照模型容量"
+    }
+  },
+  "matrix": {
+    "datasets": ["lcqmc", "bq"],
+    "models": ["bert-base", "macbert", "rbt3"],
+    "archs": ["biencoder", "crossencoder"]
+  },
+  "train": {
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 64,
+    "lr": 2e-5,
+    "head_lr_mult": 5.0,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "grad_clip": 1.0,
+    "log_every": 50,
+    "eval_batch_size": 128
+  },
+  "archs": {
+    "biencoder": {
+      "max_length": 64,
+      "pool": "mean",
+      "dropout": 0.1,
+      "margin": 0.3,
+      "loss": "cosine"
+    },
+    "crossencoder": {
+      "max_length": 128,
+      "dropout": 0.1
+    }
+  }
+}
