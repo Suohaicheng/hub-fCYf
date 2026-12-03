@@ -1,0 +1,9 @@
+# 本次作业依赖（实测环境：macOS / Apple M1 Pro / Python 3.12.15）
+# 安装：pip install -r requirements.txt
+torch>=2.4            # 实测 2.14.1（MPS 可用）
+transformers>=4.40     # 实测 4.55.0
+scikit-learn>=1.3      # Acc / F1 / AUC / 阈值搜索
+numpy>=1.26            # 实测 2.5.4
+matplotlib>=3.8        # 图表
+tqdm>=4.66             # 进度条
+huggingface_hub>=0.24  # 可选：缺基模时从 hf-mirror 下载

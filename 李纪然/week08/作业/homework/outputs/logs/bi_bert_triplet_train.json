@@ -1,0 +1,60 @@
+{
+  "run": "bi_bert_triplet",
+  "config": {
+    "run": "bi_bert_triplet",
+    "task": "biencoder",
+    "loss": "triplet",
+    "pool": "mean",
+    "base_model_alias": "bert",
+    "base_model": "bert-base-chinese",
+    "model_dir": "/Users/lijiran/Downloads/第八周 匹配任务/week8-文本匹配/homework/models/bert-base-chinese",
+    "layers": 4,
+    "epochs": 2,
+    "batch_size": 64,
+    "max_length": 64,
+    "lr": 3e-05,
+    "head_lr_mult": 5.0,
+    "margin": 0.3,
+    "seed": 42,
+    "grad_accum": 1,
+    "train_limit": null,
+    "dataset": "lcqmc",
+    "device": "auto",
+    "torch": "2.14.1",
+    "params": 45564672
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.018746,
+      "epoch_time_s": 131.0,
+      "val_accuracy": 0.701772,
+      "val_f1_weighted": 0.700704,
+      "val_f1_pos": 0.682856,
+      "val_auc": 0.780269,
+      "threshold": 0.9072,
+      "lr": 1.6639676113360324e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.005289,
+      "epoch_time_s": 123.3,
+      "val_accuracy": 0.710407,
+      "val_f1_weighted": 0.708769,
+      "val_f1_pos": 0.68697,
+      "val_auc": 0.791762,
+      "threshold": 0.9044,
+      "lr": 0.0
+    }
+  ],
+  "summary": {
+    "best_epoch": 2,
+    "best_select_metric": "weighted_f1",
+    "best_value": 0.708769,
+    "threshold": 0.9044,
+    "ckpt": "/Users/lijiran/Downloads/第八周 匹配任务/week8-文本匹配/homework/outputs/checkpoints/bi_bert_triplet_best.pt",
+    "params": 45564672,
+    "total_train_s": 254.3
+  },
+  "wall_time_s": 259.6
+}

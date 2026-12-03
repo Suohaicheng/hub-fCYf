@@ -1,0 +1,57 @@
+{
+  "run": "cross_roberta",
+  "config": {
+    "run": "cross_roberta",
+    "task": "crossencoder",
+    "loss": "cross_entropy",
+    "base_model_alias": "roberta",
+    "base_model": "hfl/chinese-roberta-wwm-ext",
+    "model_dir": "/Users/lijiran/Downloads/第八周 匹配任务/week8-文本匹配/homework/models/chinese-roberta-wwm-ext",
+    "layers": 4,
+    "epochs": 2,
+    "batch_size": 64,
+    "max_length": 128,
+    "lr": 3e-05,
+    "head_lr_mult": 5.0,
+    "seed": 42,
+    "grad_accum": 1,
+    "train_limit": null,
+    "dataset": "lcqmc",
+    "device": "auto",
+    "torch": "2.14.1",
+    "params": 45566210
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.388972,
+      "train_accuracy": 0.807033,
+      "epoch_time_s": 156.3,
+      "val_accuracy": 0.778573,
+      "val_f1_weighted": 0.776874,
+      "val_f1_pos": 0.796364,
+      "val_auc": 0.879527,
+      "lr": 1.66508875739645e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.229237,
+      "train_accuracy": 0.9058,
+      "epoch_time_s": 136.9,
+      "val_accuracy": 0.796864,
+      "val_f1_weighted": 0.796083,
+      "val_f1_pos": 0.808729,
+      "val_auc": 0.890644,
+      "lr": 0.0
+    }
+  ],
+  "summary": {
+    "best_epoch": 2,
+    "best_select_metric": "weighted_f1",
+    "best_value": 0.796083,
+    "ckpt": "/Users/lijiran/Downloads/第八周 匹配任务/week8-文本匹配/homework/outputs/checkpoints/cross_roberta_best.pt",
+    "params": 45566210,
+    "total_train_s": 293.2
+  },
+  "wall_time_s": 300.5
+}
