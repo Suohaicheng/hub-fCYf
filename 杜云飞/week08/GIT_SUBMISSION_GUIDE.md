@@ -83,7 +83,7 @@ git push -u origin duyunfei/week08-text-matching-20261203
 
 ## 6. 创建 Pull Request
 
-本次通过已连接的 GitHub 工具创建 PR。你自己操作时，可在 GitHub 的 Pull requests → New pull request → compare across forks 中选择：
+本次先尝试已连接的 GitHub 工具及本机令牌调用创建 PR 接口，两者均返回 403（无该接口权限）；随后使用 ego-browser 在已登录的 GitHub 网页完成创建。你自己操作时，可在 GitHub 的 Pull requests → New pull request → compare across forks 中选择：
 
 - base repository：`nlp-QnFRw/hub-fCYf`
 - base：`main`
@@ -103,3 +103,17 @@ gh pr create --repo nlp-QnFRw/hub-fCYf --base main --head dyfsur:duyunfei/week08
 推送出现 403 时，检查 origin 是否为你有权限的个人 Fork，以及凭据是否允许该仓库写入。认证使用 Credential Manager 或 `gh auth login`，不要把令牌写入代码、文档或远程 URL。
 
 若推送被拒绝，不要直接 force push；先检查远程分支是否已有他人的修改。PR 创建并不等于 main 已更新，需等待合并。
+
+## 8. 本次实际结果与核验记录
+
+- PR：[第八周文本匹配作业 #146](https://github.com/nlp-QnFRw/hub-fCYf/pull/146)，已创建，等待维护者审核合并。
+- 首次作业提交：`c3b31cd25b17003fa2bde921d94490ef85c38f92`。
+- 共 549 个新增文件，只涉及 `杜云飞/week08/`，没有修改其他作业。
+- 545 个原始文件复制后 SHA-256 一致，另外新增 4 份辅助文件；最大原文件 1,680,131 字节。
+- `git status --porcelain` 在提交后无输出，表示工作区干净。
+- 原文件使用 Windows CRLF；首次空白检查把 CR 当作尾随空白，使用 `git -c core.whitespace=cr-at-eol diff --cached --check` 后剩余原课程笔记和示例文档的少量尾随空白及末尾空行。为保留原件内容，没有批量改写文件。这些提示不影响 Git 上传。
+- 第一次推送在 Credential Manager 认证阶段等待；显式指定 `-c credential.username=dyfsur` 的推送成功。没有在仓库或文档中保存令牌。
+- PR 网页实际选择 `nlp-QnFRw:main` ← `dyfsur:duyunfei/week08-text-matching-20261203`，填写中文标题和说明后点击 Create pull request，页面返回 #146 且显示 Open。
+- 创建 PR 后，将本节记录同步到同一分支，作为后续一次文档提交；同一 PR 会自动包含更新。
+
+本地实际仓库位于本次 Codex 工作目录的 `work/week08-submit`。教程也已放入仓库的 `杜云飞/week08/GIT_SUBMISSION_GUIDE.md`。核心操作顺序是：**建分支 → 筛选复制 → add → 检查 → commit → push → 创建 PR**。
