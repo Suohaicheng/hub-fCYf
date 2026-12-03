@@ -1,0 +1,90 @@
+{
+  "method": "biencoder_cosine_lcqmc",
+  "argv": [
+    "biencoder/train.py",
+    "--bert_path",
+    "../../week07/code/pretrain_models/bert-base-chinese",
+    "--data_dir",
+    "experiment/data/lcqmc",
+    "--tag",
+    "lcqmc",
+    "--epochs",
+    "3",
+    "--num_hidden_layers",
+    "4",
+    "--batch_size",
+    "16",
+    "--seed",
+    "42"
+  ],
+  "args": {
+    "bert_path": "../../week07/code/pretrain_models/bert-base-chinese",
+    "data_dir": "experiment/data/lcqmc",
+    "loss": "cosine",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 16,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "lcqmc",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "time": "2026-12-02 23:37:57",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce GTX 1660 Ti",
+    "transformers": "4.55.0"
+  },
+  "params": 45564672,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.264251,
+      "epoch_time_s": 132.1,
+      "val_acc": 0.712224,
+      "val_f1_weighted": 0.710424,
+      "val_f1_pos": 0.733284,
+      "threshold": 0.87,
+      "lr": 1.4810426540284362e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.205105,
+      "epoch_time_s": 132.2,
+      "val_acc": 0.718814,
+      "val_f1_weighted": 0.718804,
+      "val_f1_pos": 0.720497,
+      "threshold": 0.89,
+      "lr": 7.405213270142181e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.180896,
+      "epoch_time_s": 130.4,
+      "val_acc": 0.721427,
+      "val_f1_weighted": 0.720687,
+      "val_f1_pos": 0.735091,
+      "threshold": 0.86,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 396.0,
+  "finished": true,
+  "train_elapsed_s": 394.7,
+  "best_epoch": 3,
+  "best_val_f1": 0.7207,
+  "threshold": 0.86,
+  "ckpt": "E:\\project\\py-project\\badou\\nlp-study\\王振飞\\week08\\code\\outputs\\checkpoints\\biencoder_cosine_lcqmc_best.pt",
+  "peak_gpu_mb": 971.8
+}

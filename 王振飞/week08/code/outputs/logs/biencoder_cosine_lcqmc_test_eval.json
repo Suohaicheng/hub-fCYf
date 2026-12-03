@@ -1,0 +1,50 @@
+{
+  "method": "biencoder_cosine_lcqmc_test",
+  "argv": [
+    "biencoder/evaluate.py",
+    "--bert_path",
+    "../../week07/code/pretrain_models/bert-base-chinese",
+    "--data_dir",
+    "experiment/data/lcqmc",
+    "--tag",
+    "lcqmc_test",
+    "--ckpt",
+    "outputs/checkpoints/biencoder_cosine_lcqmc_best.pt",
+    "--split",
+    "test",
+    "--batch_size",
+    "32"
+  ],
+  "args": {
+    "ckpt": "outputs/checkpoints/biencoder_cosine_lcqmc_best.pt",
+    "data_dir": "experiment/data/lcqmc",
+    "bert_path": "../../week07/code/pretrain_models/bert-base-chinese",
+    "batch_size": 32,
+    "max_length": 64,
+    "split": "test",
+    "search_threshold": false,
+    "tag": "lcqmc_test"
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "time": "2026-12-02 23:38:49",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce GTX 1660 Ti",
+    "transformers": "4.55.0"
+  },
+  "runtime_s": 44.51,
+  "metrics": {
+    "accuracy": 0.76232,
+    "f1_weighted": 0.75705,
+    "f1_pos": 0.792832,
+    "auc": 0.879444,
+    "threshold": 0.86,
+    "n_samples": 12500
+  },
+  "split": "test",
+  "ckpt": "E:\\project\\py-project\\badou\\nlp-study\\王振飞\\week08\\code\\outputs\\checkpoints\\biencoder_cosine_lcqmc_best.pt",
+  "loss": "cosine",
+  "threshold_source": "checkpoint"
+}

@@ -1,0 +1,10 @@
+# IntelliJ IDEA / PyCharm project files
+.idea/
+**/.idea/
+
+# PyTorch model weights
+*.pt
+
+# Downloaded pretrained model directories
+pretrain_models/
+**/pretrain_models/
