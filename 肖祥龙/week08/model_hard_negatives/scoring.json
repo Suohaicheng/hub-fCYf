@@ -1,0 +1,29 @@
+{
+  "source_train_sha256": "907f90410ceb1926f63c46542a0746581864313f85e274f467ff67e02ae09c4e",
+  "baseline_checkpoint": "biencoder_cosine_rerank_best.pt",
+  "baseline_checkpoint_sha256": "d478cfab743da9f7ca241bfb97de783f2ab39b33e9676bd7473efd8998511381",
+  "baseline_threshold": 0.53,
+  "training_margin": 0.3,
+  "scored_pairs": 23758,
+  "model_false_positives": 3824,
+  "review_candidates": 214,
+  "candidate_seed": 42,
+  "bands": [
+    [
+      0.6,
+      0.68
+    ],
+    [
+      0.68,
+      0.76
+    ],
+    [
+      0.76,
+      0.84
+    ],
+    [
+      0.84,
+      1.01
+    ]
+  ]
+}

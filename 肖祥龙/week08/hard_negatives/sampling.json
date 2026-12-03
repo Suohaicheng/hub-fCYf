@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "min_edit_similarity": 0.5,
+  "train_rows": 34334,
+  "label_counts": {
+    "0": 23761,
+    "1": 10573
+  },
+  "hard_pairs_added": 2487,
+  "easy_rows_replaced": 2487,
+  "source_train_sha256": "907f90410ceb1926f63c46542a0746581864313f85e274f467ff67e02ae09c4e",
+  "prepared_train_sha256": "9c2136e2cca1f5626cad5d94c2cbfa771dc4ae251eaf42f0711181a0f45ab34f"
+}

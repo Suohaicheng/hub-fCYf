@@ -1,0 +1,648 @@
+{
+  "environment": {
+    "device": "NVIDIA GeForce RTX 4070 Ti",
+    "torch": "2.6.0+cu126"
+  },
+  "training": {
+    "loss": "cosine",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "seed": 42
+  },
+  "sampling": {
+    "source_train_sha256": "907f90410ceb1926f63c46542a0746581864313f85e274f467ff67e02ae09c4e",
+    "baseline_checkpoint": "biencoder_cosine_rerank_best.pt",
+    "baseline_checkpoint_sha256": "d478cfab743da9f7ca241bfb97de783f2ab39b33e9676bd7473efd8998511381",
+    "baseline_threshold": 0.53,
+    "training_margin": 0.3,
+    "scored_pairs": 23758,
+    "model_false_positives": 3824,
+    "review_candidates": 214,
+    "candidate_seed": 42,
+    "bands": [
+      [
+        0.6,
+        0.68
+      ],
+      [
+        0.68,
+        0.76
+      ],
+      [
+        0.76,
+        0.84
+      ],
+      [
+        0.84,
+        1.01
+      ]
+    ],
+    "seed": 42,
+    "review_method": "助手逐对语义复核，仅保留问法中有明确不同对象、条件或操作的 AFQMC 标注负例；未经独立人工复标",
+    "reviewed_hard_pairs": 51,
+    "extra_repeats_per_pair": 3,
+    "easy_rows_replaced": 153,
+    "train_rows": 34334,
+    "label_counts": {
+      "0": 23761,
+      "1": 10573
+    },
+    "prepared_train_sha256": "b820fc871413b5d3e9086bd21147a5880f97cd2303af55a1bc65ce16fd47fa6f"
+  },
+  "evaluation": {
+    "validation_rows": 4316,
+    "validation_sha256": "82521087378c74b5257a7ba3b00ae129cbaed5ff3c9966483157c5c9ac8dbd68",
+    "hard_negative_min_edit_similarity": 0.5,
+    "reference_threshold": 0.53,
+    "n_queries": 100,
+    "n_candidates": 500,
+    "seed": 42,
+    "top_k": 5,
+    "recall_k": 50,
+    "prior_baseline_recall": 0.71,
+    "baseline_reproduced_prior_recall": true
+  },
+  "models": {
+    "baseline": {
+      "checkpoint": "biencoder_cosine_rerank_best.pt",
+      "selected_epoch": 3,
+      "threshold": 0.53,
+      "validation": {
+        "accuracy": 0.6779425393883225,
+        "weighted_f1": 0.6748876736912296,
+        "positive_f1": 0.46332046332046334,
+        "positive_recall": 0.4484304932735426,
+        "roc_auc": 0.6969714879720842,
+        "true_positives": 600,
+        "false_positives": 652
+      },
+      "matched_positive_recall": {
+        "threshold": 0.53017258644104,
+        "target_true_positives": 600,
+        "true_positives": 600,
+        "false_positives": 652,
+        "hard_false_positives": 219
+      },
+      "hard_negatives": {
+        "count": 326,
+        "mean_cosine": 0.5871223501084041,
+        "false_positives": 219,
+        "false_positive_rate": 0.6717791411042945,
+        "false_positives_at_baseline_threshold": 219,
+        "false_positive_rate_at_baseline_threshold": 0.6717791411042945
+      },
+      "retrieval": {
+        "recall@5": 0.71,
+        "mrr@5": 0.505,
+        "ndcg@5": 0.556286337023199,
+        "recall@50": 0.99
+      }
+    },
+    "model_hard": {
+      "checkpoint": "biencoder_cosine_model_hard_best.pt",
+      "selected_epoch": 3,
+      "threshold": 0.52,
+      "validation": {
+        "accuracy": 0.6728452270620945,
+        "weighted_f1": 0.6725058411499857,
+        "positive_f1": 0.4703675918979745,
+        "positive_recall": 0.46860986547085204,
+        "roc_auc": 0.6900545454910499,
+        "true_positives": 627,
+        "false_positives": 701
+      },
+      "matched_positive_recall": {
+        "threshold": 0.5259596109390259,
+        "target_true_positives": 600,
+        "true_positives": 600,
+        "false_positives": 672,
+        "hard_false_positives": 217
+      },
+      "hard_negatives": {
+        "count": 326,
+        "mean_cosine": 0.586703784215304,
+        "false_positives": 220,
+        "false_positive_rate": 0.6748466257668712,
+        "false_positives_at_baseline_threshold": 212,
+        "false_positive_rate_at_baseline_threshold": 0.6503067484662577
+      },
+      "retrieval": {
+        "recall@5": 0.73,
+        "mrr@5": 0.5003333333333333,
+        "ndcg@5": 0.5574590987212977,
+        "recall@50": 0.97
+      }
+    }
+  },
+  "per_query_retrieval": [
+    {
+      "query": "身份证过期可以使用借呗么",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "借呗昨晚申请，一直到现在都还是放款中",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "为什么我用花呗买的东西已确认收货 但不能还款",
+      "baseline": 3,
+      "model_hard": 3
+    },
+    {
+      "query": "我的信用良好为什么不给借呗？你们的评分标准到底是什么",
+      "baseline": 3,
+      "model_hard": 4
+    },
+    {
+      "query": "我己经买了，假如我钱还给花呗了，我在退票钱会退在那里去",
+      "baseline": 2,
+      "model_hard": 3
+    },
+    {
+      "query": "怎样在蚂蚁借呗借款成功",
+      "baseline": 15,
+      "model_hard": 3
+    },
+    {
+      "query": "刚在借呗借了钱，现在不想借了，但还没到银行卡里，怎样",
+      "baseline": 5,
+      "model_hard": 1
+    },
+    {
+      "query": "借呗延期会怎么样",
+      "baseline": 6,
+      "model_hard": 3
+    },
+    {
+      "query": "花呗账单到了可以分期吗",
+      "baseline": 3,
+      "model_hard": 2
+    },
+    {
+      "query": "借呗什么时候，还款",
+      "baseline": 8,
+      "model_hard": 7
+    },
+    {
+      "query": "蚂蚁借呗如何主动申请",
+      "baseline": 8,
+      "model_hard": 6
+    },
+    {
+      "query": "花呗不能用",
+      "baseline": null,
+      "model_hard": null
+    },
+    {
+      "query": "为什么我的花呗不能用，我也没有逾期",
+      "baseline": 9,
+      "model_hard": 3
+    },
+    {
+      "query": "为什么我的支付宝花呗在线下交易不了",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "借呗只能分六个月返还吗",
+      "baseline": 10,
+      "model_hard": 19
+    },
+    {
+      "query": "怎么看蚂蚁借呗的还款账单",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我什么我不能用借呗",
+      "baseline": 7,
+      "model_hard": 7
+    },
+    {
+      "query": "花呗支付会有短信通知么",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "蚂蚁借呗点击后提示存在风险如何去除",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "为什么我的借呗不能开通",
+      "baseline": 2,
+      "model_hard": 2
+    },
+    {
+      "query": "花呗逾期***天要利息吗",
+      "baseline": 2,
+      "model_hard": 3
+    },
+    {
+      "query": "怎么回事借呗怎么老是不让我用",
+      "baseline": 1,
+      "model_hard": 2
+    },
+    {
+      "query": "钱退回花呗为什么还要我还",
+      "baseline": 3,
+      "model_hard": 3
+    },
+    {
+      "query": "花呗不显示了，怎么办",
+      "baseline": 2,
+      "model_hard": 1
+    },
+    {
+      "query": "怎么花呗不能使用刷脸",
+      "baseline": 27,
+      "model_hard": 31
+    },
+    {
+      "query": "花呗分期可以取消吗",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "蚂蚁借呗可按年还吗",
+      "baseline": 38,
+      "model_hard": 20
+    },
+    {
+      "query": "我的借呗如何变为网商贷",
+      "baseline": 6,
+      "model_hard": 4
+    },
+    {
+      "query": "上个月的花呗还款和我的账单明细不符",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "商家收款，花呗手续费是多少",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "花呗不花用出利息吗",
+      "baseline": 5,
+      "model_hard": 6
+    },
+    {
+      "query": "手机怎么开通花呗服务",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "呗 花呗最高可透支多少",
+      "baseline": 2,
+      "model_hard": 2
+    },
+    {
+      "query": "怎么样让我可以申请借呗",
+      "baseline": 7,
+      "model_hard": 10
+    },
+    {
+      "query": "我这显示登陆另一个手机号使用花呗，我另一个手机号不用了怎么办",
+      "baseline": 14,
+      "model_hard": 5
+    },
+    {
+      "query": "借呗又借不出钱了",
+      "baseline": 6,
+      "model_hard": 6
+    },
+    {
+      "query": "现在借呗怎么只能分***个月了",
+      "baseline": 13,
+      "model_hard": 15
+    },
+    {
+      "query": "借呗可以快点到款吗",
+      "baseline": 8,
+      "model_hard": 5
+    },
+    {
+      "query": "是花呗分期购物",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "把花呗转到另一个支付宝账号怎么转",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "蚂蚁借呗的借多久只能选择***个月",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我有花呗收钱 但是买家用不了花呗付款",
+      "baseline": 2,
+      "model_hard": 3
+    },
+    {
+      "query": "为什么现在我有借呗，但是没有额度",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "花呗分期额度不足",
+      "baseline": 3,
+      "model_hard": 5
+    },
+    {
+      "query": "花呗能在加油站加油吗",
+      "baseline": 2,
+      "model_hard": 2
+    },
+    {
+      "query": "借呗还完一期后额度为什么不会恢复",
+      "baseline": 3,
+      "model_hard": 3
+    },
+    {
+      "query": "滴滴打车花呗可以支付吗",
+      "baseline": 3,
+      "model_hard": 2
+    },
+    {
+      "query": "信用分很高但是花呗额度却没有别人多为什么",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "花呗还款日是每个月***号或者***号，j t",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我的花呗咋给我停了",
+      "baseline": 37,
+      "model_hard": 15
+    },
+    {
+      "query": "蚂蚁花呗现在不能使用了吗",
+      "baseline": 9,
+      "model_hard": 20
+    },
+    {
+      "query": "蚂蚁花呗信用申诉",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "有两个支付宝账户，第二个不能开通借呗，花呗",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "蚂蚁借呗为什么从四万变成五千",
+      "baseline": 2,
+      "model_hard": 3
+    },
+    {
+      "query": "当时办理的借呗银行卡可以更换么",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "今天蚂蚁花呗如何还款",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "为什么花呗不是不是本人的支付宝",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我不想使用花呗，怎么设置彻底关闭",
+      "baseline": 3,
+      "model_hard": 2
+    },
+    {
+      "query": "我的花呗人脸识别不出",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "信用积分多少可以开通花呗",
+      "baseline": 7,
+      "model_hard": 7
+    },
+    {
+      "query": "借呗如何快速解冻",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "花呗分期提前还完会少扣手续费不",
+      "baseline": 2,
+      "model_hard": 2
+    },
+    {
+      "query": "要多少信誉积分才可以开通花呗",
+      "baseline": 1,
+      "model_hard": 2
+    },
+    {
+      "query": "未通过申请借呗",
+      "baseline": 10,
+      "model_hard": 10
+    },
+    {
+      "query": "在淘宝里要怎么样才能使用花呗",
+      "baseline": 3,
+      "model_hard": 2
+    },
+    {
+      "query": "水电费花呗支付",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "收钱码如何开通信用花呗收款",
+      "baseline": 1,
+      "model_hard": 2
+    },
+    {
+      "query": "怎么查看花呗还款买的具体是什么",
+      "baseline": 3,
+      "model_hard": 3
+    },
+    {
+      "query": "我淘宝下单分期六个月怎么蚂蚁借呗里面是***个月分期",
+      "baseline": 8,
+      "model_hard": 5
+    },
+    {
+      "query": "邀请花呗还款怎样撤回",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "以前关闭过蚂蚁花呗还能再开通吗",
+      "baseline": 5,
+      "model_hard": 11
+    },
+    {
+      "query": "蚂蚁借呗能还蚂蚁花呗的全部钱吗",
+      "baseline": 1,
+      "model_hard": 15
+    },
+    {
+      "query": "要多少信用额度才能使用借呗",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "如何获取花呗分期免息券",
+      "baseline": 2,
+      "model_hard": 2
+    },
+    {
+      "query": "花呗能不能给车加油用",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "在蚂蚁借呗里借的钱能最低还款吗",
+      "baseline": 2,
+      "model_hard": 2
+    },
+    {
+      "query": "花呗刷脸不能通过",
+      "baseline": 4,
+      "model_hard": 6
+    },
+    {
+      "query": "為什麼卖家店支持花唄但我用不了",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我现在想还钱花呗，怎么换",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "还了花呗为什么额度降低了",
+      "baseline": 5,
+      "model_hard": 5
+    },
+    {
+      "query": "花呗退款为什么我这边还没显示嘞",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "怎么能降低借呗利息",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我花呗忘记还款了！逾期几十块钱！这个逾期记录什么时候能清除",
+      "baseline": 2,
+      "model_hard": 4
+    },
+    {
+      "query": "为什么退款的钱，返回花呗，花呗金额不变",
+      "baseline": 16,
+      "model_hard": 14
+    },
+    {
+      "query": "我为什么开通花呗不符合条件",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我的蚂蚁花呗怎么无法使用",
+      "baseline": 5,
+      "model_hard": 6
+    },
+    {
+      "query": "网商贷可以转换成蚂蚁借呗吗",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我满足条件，为什么还是没有借呗功能",
+      "baseline": 4,
+      "model_hard": 3
+    },
+    {
+      "query": "什么时候可以开始花呗",
+      "baseline": 7,
+      "model_hard": 8
+    },
+    {
+      "query": "怎么样关闭微商贷款！开通借呗",
+      "baseline": 17,
+      "model_hard": 6
+    },
+    {
+      "query": "花呗降额，申诉",
+      "baseline": 1,
+      "model_hard": 1
+    },
+    {
+      "query": "我的蚂蚁花呗已还清，为什么还有",
+      "baseline": 14,
+      "model_hard": 10
+    },
+    {
+      "query": "怎么样才能解除花呗绑定",
+      "baseline": 2,
+      "model_hard": 1
+    },
+    {
+      "query": "花呗按最低还款，计息是",
+      "baseline": 2,
+      "model_hard": 4
+    },
+    {
+      "query": "电费不能花呗了吗",
+      "baseline": 33,
+      "model_hard": null
+    },
+    {
+      "query": "这一笔但我是用什么支付的？（余额宝？花呗？ ）",
+      "baseline": 3,
+      "model_hard": 15
+    },
+    {
+      "query": "花呗分期需要的额度是多少",
+      "baseline": 3,
+      "model_hard": 3
+    },
+    {
+      "query": "双十一花呗临时额度到期了还在吗",
+      "baseline": 33,
+      "model_hard": null
+    },
+    {
+      "query": "我朋友不知道为什么蚂蚁借呗变成网商贷了。您知道选中吗",
+      "baseline": 7,
+      "model_hard": 5
+    },
+    {
+      "query": "我开通花呗的手机号坏了，现在换了手机号怎么找回原来的号",
+      "baseline": 11,
+      "model_hard": 11
+    }
+  ]
+}

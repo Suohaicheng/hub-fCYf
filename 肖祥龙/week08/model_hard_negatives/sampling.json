@@ -1,0 +1,40 @@
+{
+  "source_train_sha256": "907f90410ceb1926f63c46542a0746581864313f85e274f467ff67e02ae09c4e",
+  "baseline_checkpoint": "biencoder_cosine_rerank_best.pt",
+  "baseline_checkpoint_sha256": "d478cfab743da9f7ca241bfb97de783f2ab39b33e9676bd7473efd8998511381",
+  "baseline_threshold": 0.53,
+  "training_margin": 0.3,
+  "scored_pairs": 23758,
+  "model_false_positives": 3824,
+  "review_candidates": 214,
+  "candidate_seed": 42,
+  "bands": [
+    [
+      0.6,
+      0.68
+    ],
+    [
+      0.68,
+      0.76
+    ],
+    [
+      0.76,
+      0.84
+    ],
+    [
+      0.84,
+      1.01
+    ]
+  ],
+  "seed": 42,
+  "review_method": "助手逐对语义复核，仅保留问法中有明确不同对象、条件或操作的 AFQMC 标注负例；未经独立人工复标",
+  "reviewed_hard_pairs": 51,
+  "extra_repeats_per_pair": 3,
+  "easy_rows_replaced": 153,
+  "train_rows": 34334,
+  "label_counts": {
+    "0": 23761,
+    "1": 10573
+  },
+  "prepared_train_sha256": "b820fc871413b5d3e9086bd21147a5880f97cd2303af55a1bc65ce16fd47fa6f"
+}
