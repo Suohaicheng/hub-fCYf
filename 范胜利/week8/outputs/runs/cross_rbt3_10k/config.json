@@ -1,0 +1,19 @@
+{
+  "run_id": "cross_rbt3_10k",
+  "arch": "cross",
+  "backbone": "hfl-rbt3",
+  "backbone_path": "/Users/fvictory/Documents/deepseek-harness/default-workspace/week8/models/hfl-rbt3",
+  "layers": 3,
+  "train_size": 10000,
+  "epochs": 3,
+  "bs": 32,
+  "lr": 2e-05,
+  "max_len": 64,
+  "seed": 42,
+  "margin": 0.3,
+  "device": "cpu",
+  "params_m": 38.48,
+  "threads": 3,
+  "train_pos": 3079,
+  "data": "AFQMC"
+}

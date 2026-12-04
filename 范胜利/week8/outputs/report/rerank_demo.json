@@ -1,0 +1,28 @@
+{
+  "note": "验证集 4316 对里把全部 s2 当检索库：正例的 s1 应召回自己对应的 s2。cross_rerank_topk_s 是 4316×topk 对的重排耗时，cross_full_scan_pairs_s 是全库精排的对照。本脚本对 BLAS 多线程敏感（此机器 MKL 多线程会段错误），必须单线程运行。",
+  "n_val": 4316,
+  "n_pos": 1338,
+  "topk": 5,
+  "bi_top1_hit_rate": 0.12257100149476831,
+  "bi_recall_at_k": 0.3295964125560538,
+  "bi_plus_cross_rerank_hit_rate": 0.13602391629297458,
+  "bi_plus_cross_rerank_at1_hit_rate": 0.13602391629297458,
+  "recall_gain_pp": 1.3452914798206275,
+  "candidate_size": 4316,
+  "time": {
+    "bi_encode_all_s": 76.66,
+    "bi_retrieve_s": 1.904,
+    "cross_rerank_topk_s": 194.61,
+    "cross_rerank_pairs": 21580,
+    "cross_full_scan_pairs_s": 38.65
+  },
+  "cross_positive_rate_at_threshold": 0.3227525486561631,
+  "params": {
+    "bi": 38.48,
+    "cross": 38.48
+  },
+  "models": {
+    "bi": "bi_rbt3_10k",
+    "cross": "cross_rbt3_10k"
+  }
+}

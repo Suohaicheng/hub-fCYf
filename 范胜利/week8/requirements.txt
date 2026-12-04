@@ -1,0 +1,16 @@
+# 运行环境（实测）
+# Python 3.12 / CPU-only（Intel i9-9880H, 32GB）
+torch==2.2.2
+transformers==4.44.2
+tokenizers==0.19.1
+numpy==1.26.4
+scikit-learn==1.9.1
+matplotlib==3.10.0
+tqdm
+
+# 说明：
+# 1) macOS x86_64 上 PyTorch 最高只到 2.2.2；transformers 4.55 起强制要求 torch>=2.6
+#    才能加载 pytorch_model.bin，故本项目固定 transformers==4.44.2。
+# 2) 本项目训练/评估全程不 import sklearn（sklearn 与 MKL 在此机器上会触发
+#    segfault: 11），指标改为纯 NumPy 实现（src/metrics.py），sklearn 只在
+#    src/baselines.py 的 TF-IDF+SVM 里单独进程使用。
