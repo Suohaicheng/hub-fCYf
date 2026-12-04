@@ -1,0 +1,22 @@
+设备: cuda
+加载 checkpoint: outputs/checkpoints/crossencoder_lcqmc_best.pt
+训练信息: {'bert_path': '../../week07/code/pretrain_models/bert-base-chinese', 'data_dir': 'experiment/data/lcqmc', 'num_hidden_layers': 4, 'epochs': 3, 'batch_size': 16, 'max_length': 128, 'lr': 2e-05, 'head_lr_mult': 5.0, 'warmup_ratio': 0.1, 'grad_accum': 1, 'balance_train': 0, 'tag': 'lcqmc', 'select_metric': 'weighted_f1', 'seed': 42, 'log_every': 50}
+模型: CrossEncoder (layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+
+==========================================================
+CrossEncoder 评估结果（test，12,500 条）
+  决策方式      : argmax（无需阈值）
+  Accuracy      : 0.7982
+  F1 (weighted) : 0.7947
+  F1 (正例)     : 0.8215
+
+              precision    recall  f1-score   support
+
+         不相似       0.90      0.67      0.77      6250
+          相似       0.74      0.93      0.82      6250
+
+    accuracy                           0.80     12500
+   macro avg       0.82      0.80      0.79     12500
+weighted avg       0.82      0.80      0.79     12500
+
