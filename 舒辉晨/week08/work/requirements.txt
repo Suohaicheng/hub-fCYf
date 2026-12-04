@@ -1,0 +1,17 @@
+# 运行环境：D:\sdk\miniconda3\envs\py312
+# conda activate py312 后直接跑，无需重新装依赖
+# 实测：Python 3.12.15 / torch 2.13.0+cu130 / transformers 5.23.0 / RTX 4070 Laptop 8GB
+
+torch
+transformers
+scikit-learn
+numpy
+pandas
+matplotlib
+tqdm
+
+# 本机已具备，列出仅作版本记录
+# torch        2.13.0+cu130
+# transformers 5.23.0
+# scikit-learn 1.5.1
+# matplotlib   3.9.2

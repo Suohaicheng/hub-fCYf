@@ -1,0 +1,258 @@
+{
+  "run_id": "bq__biencoder__macbert",
+  "dataset": "bq",
+  "dataset_name": "BQ Corpus",
+  "domain": "银行金融客服",
+  "arch": "biencoder",
+  "model": "macbert",
+  "model_display": "chinese-macbert-base",
+  "params_m": 45.56,
+  "config": {
+    "epochs": 3,
+    "batch_size": 64,
+    "lr": 2e-05,
+    "max_length": 64,
+    "num_hidden_layers": 4,
+    "pool": "mean",
+    "seed": 42,
+    "train_limit": null
+  },
+  "data": {
+    "train": 10000,
+    "val": 8620,
+    "test": 8620
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.23.0",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpu_mem_gb": 8.0
+  },
+  "fit": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.29245,
+        "val": {
+          "accuracy": 0.7395591647331786,
+          "f1_weighted": 0.7395180097029778,
+          "f1_pos": 0.7433992456280718,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3123,
+            "fp": 1168,
+            "fn": 1077,
+            "tp": 3252
+          },
+          "threshold": 0.67,
+          "auc": 0.8167476943985915
+        },
+        "seconds": 44.4,
+        "lr_end": 1.4811320754716983e-05,
+        "gpu_peak_mb": 2265.2
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.23653,
+        "val": {
+          "accuracy": 0.7560324825986079,
+          "f1_weighted": 0.7556969336522658,
+          "f1_pos": 0.7652639803549504,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3089,
+            "fp": 1202,
+            "fn": 901,
+            "tp": 3428
+          },
+          "threshold": 0.66,
+          "auc": 0.8356504686031603
+        },
+        "seconds": 43.9,
+        "lr_end": 7.405660377358491e-06,
+        "gpu_peak_mb": 2265.2
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.22086,
+        "val": {
+          "accuracy": 0.7619489559164733,
+          "f1_weighted": 0.7612671389562341,
+          "f1_pos": 0.7745054945054946,
+          "n": 8620,
+          "pos_rate": 0.5022041763341067,
+          "confusion": {
+            "tn": 3044,
+            "fp": 1247,
+            "fn": 805,
+            "tp": 3524
+          },
+          "threshold": 0.64,
+          "auc": 0.8397953642651848
+        },
+        "seconds": 43.8,
+        "lr_end": 0.0,
+        "gpu_peak_mb": 2265.2
+      }
+    ],
+    "steps": [
+      {
+        "epoch": 1,
+        "step": 0,
+        "global_step": 0,
+        "loss": 0.29656,
+        "lr": 4.2553191489361704e-07
+      },
+      {
+        "epoch": 1,
+        "step": 50,
+        "global_step": 50,
+        "loss": 0.30687,
+        "lr": 1.9811320754716984e-05
+      },
+      {
+        "epoch": 1,
+        "step": 100,
+        "global_step": 100,
+        "loss": 0.27763,
+        "lr": 1.7452830188679247e-05
+      },
+      {
+        "epoch": 1,
+        "step": 150,
+        "global_step": 150,
+        "loss": 0.23061,
+        "lr": 1.5094339622641511e-05
+      },
+      {
+        "epoch": 1,
+        "step": 156,
+        "global_step": 156,
+        "loss": 0.25537,
+        "lr": 1.4811320754716983e-05
+      },
+      {
+        "epoch": 2,
+        "step": 0,
+        "global_step": 157,
+        "loss": 0.22654,
+        "lr": 1.4764150943396226e-05
+      },
+      {
+        "epoch": 2,
+        "step": 50,
+        "global_step": 207,
+        "loss": 0.23572,
+        "lr": 1.240566037735849e-05
+      },
+      {
+        "epoch": 2,
+        "step": 100,
+        "global_step": 257,
+        "loss": 0.18735,
+        "lr": 1.0047169811320755e-05
+      },
+      {
+        "epoch": 2,
+        "step": 150,
+        "global_step": 307,
+        "loss": 0.22098,
+        "lr": 7.688679245283019e-06
+      },
+      {
+        "epoch": 2,
+        "step": 156,
+        "global_step": 313,
+        "loss": 0.28988,
+        "lr": 7.405660377358491e-06
+      },
+      {
+        "epoch": 3,
+        "step": 0,
+        "global_step": 314,
+        "loss": 0.24076,
+        "lr": 7.358490566037736e-06
+      },
+      {
+        "epoch": 3,
+        "step": 50,
+        "global_step": 364,
+        "loss": 0.22101,
+        "lr": 5e-06
+      },
+      {
+        "epoch": 3,
+        "step": 100,
+        "global_step": 414,
+        "loss": 0.19673,
+        "lr": 2.6415094339622644e-06
+      },
+      {
+        "epoch": 3,
+        "step": 150,
+        "global_step": 464,
+        "loss": 0.24156,
+        "lr": 2.8301886792452833e-07
+      },
+      {
+        "epoch": 3,
+        "step": 156,
+        "global_step": 470,
+        "loss": 0.26232,
+        "lr": 0.0
+      }
+    ],
+    "best": {
+      "epoch": 3,
+      "f1_weighted": 0.7612671389562341,
+      "val": {
+        "accuracy": 0.7619489559164733,
+        "f1_weighted": 0.7612671389562341,
+        "f1_pos": 0.7745054945054946,
+        "n": 8620,
+        "pos_rate": 0.5022041763341067,
+        "confusion": {
+          "tn": 3044,
+          "fp": 1247,
+          "fn": 805,
+          "tp": 3524
+        },
+        "threshold": 0.64,
+        "auc": 0.8397953642651848
+      },
+      "threshold": 0.64
+    },
+    "timing": {
+      "train_s": 132.4,
+      "total_steps": 471,
+      "warmup_steps": 47,
+      "s_per_step": 0.2811
+    }
+  },
+  "test": {
+    "accuracy": 0.7590487238979118,
+    "f1_weighted": 0.7581812110190317,
+    "f1_pos": 0.7745576902203408,
+    "n": 8620,
+    "pos_rate": 0.508352668213457,
+    "confusion": {
+      "tn": 2975,
+      "fp": 1263,
+      "fn": 814,
+      "tp": 3568
+    },
+    "threshold": 0.64,
+    "auc": 0.8361193115083823
+  },
+  "paths": {
+    "ckpt": "D:\\Baidu\\BaiduNetdiskDownload\\week8-deeplearning\\work\\outputs\\checkpoints\\bq__biencoder__macbert.pt",
+    "log": "D:\\Baidu\\BaiduNetdiskDownload\\week8-deeplearning\\work\\outputs\\logs\\bq__biencoder__macbert.log"
+  },
+  "finished_at": "2026-12-03 20:26:33"
+}

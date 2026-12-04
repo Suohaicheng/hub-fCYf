@@ -1,0 +1,45 @@
+{
+  "run_id": "bq__crossencoder__macbert",
+  "arch": "crossencoder",
+  "model": "macbert",
+  "source_dataset": "bq",
+  "source_val_f1_weighted": 0.7703615903850771,
+  "source_threshold": 0.5,
+  "transfers": {
+    "lcqmc": {
+      "dataset_name": "LCQMC",
+      "fixed_threshold": {
+        "accuracy": 0.5346512156328107,
+        "f1_weighted": 0.4081591833641931,
+        "f1_pos": 0.6817899316345556,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 318,
+          "fp": 4082,
+          "fn": 14,
+          "tp": 4388
+        },
+        "threshold": 0.5,
+        "auc": 0.7418132512081285
+      },
+      "tuned_threshold": {
+        "accuracy": 0.5346512156328107,
+        "f1_weighted": 0.4081591833641931,
+        "f1_pos": 0.6817899316345556,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 318,
+          "fp": 4082,
+          "fn": 14,
+          "tp": 4388
+        },
+        "threshold": 0.5,
+        "auc": 0.7418132512081285
+      },
+      "delta_f1_weighted": 0.0,
+      "threshold_shift": 0.0
+    }
+  }
+}

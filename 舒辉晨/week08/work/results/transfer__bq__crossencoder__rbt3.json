@@ -1,0 +1,45 @@
+{
+  "run_id": "bq__crossencoder__rbt3",
+  "arch": "crossencoder",
+  "model": "rbt3",
+  "source_dataset": "bq",
+  "source_val_f1_weighted": 0.7819004153089162,
+  "source_threshold": 0.5,
+  "transfers": {
+    "lcqmc": {
+      "dataset_name": "LCQMC",
+      "fixed_threshold": {
+        "accuracy": 0.5537377868666212,
+        "f1_weighted": 0.4438047903842615,
+        "f1_pos": 0.691097829506134,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 480,
+          "fp": 3920,
+          "fn": 8,
+          "tp": 4394
+        },
+        "threshold": 0.5,
+        "auc": 0.7300539527487506
+      },
+      "tuned_threshold": {
+        "accuracy": 0.5537377868666212,
+        "f1_weighted": 0.4438047903842615,
+        "f1_pos": 0.691097829506134,
+        "n": 8802,
+        "pos_rate": 0.5001136105430584,
+        "confusion": {
+          "tn": 480,
+          "fp": 3920,
+          "fn": 8,
+          "tp": 4394
+        },
+        "threshold": 0.5,
+        "auc": 0.7300539527487506
+      },
+      "delta_f1_weighted": 0.0,
+      "threshold_shift": 0.0
+    }
+  }
+}

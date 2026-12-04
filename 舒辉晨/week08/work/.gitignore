@@ -1,0 +1,15 @@
+# 训练产物：12 个 checkpoint 共约 2GB，可由 run_all.sh 重新生成，不入库
+outputs/checkpoints/
+
+# 数据集：6 个 jsonl 共 8.9MB，来自课程包 code/data，取法见 README「数据准备」
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 编辑器 / 系统
+.idea/
+.DS_Store
+Thumbs.db

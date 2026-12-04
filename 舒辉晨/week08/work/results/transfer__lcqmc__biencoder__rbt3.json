@@ -1,0 +1,45 @@
+{
+  "run_id": "lcqmc__biencoder__rbt3",
+  "arch": "biencoder",
+  "model": "rbt3",
+  "source_dataset": "lcqmc",
+  "source_val_f1_weighted": 0.7632674668260346,
+  "source_threshold": 0.87,
+  "transfers": {
+    "bq": {
+      "dataset_name": "BQ Corpus",
+      "fixed_threshold": {
+        "accuracy": 0.5691415313225058,
+        "f1_weighted": 0.4944049762389144,
+        "f1_pos": 0.30214205186020293,
+        "n": 8620,
+        "pos_rate": 0.5022041763341067,
+        "confusion": {
+          "tn": 4102,
+          "fp": 189,
+          "fn": 3525,
+          "tp": 804
+        },
+        "threshold": 0.87,
+        "auc": 0.7148511292067572
+      },
+      "tuned_threshold": {
+        "accuracy": 0.6544083526682135,
+        "f1_weighted": 0.6544100130941148,
+        "f1_pos": 0.6552482351579678,
+        "n": 8620,
+        "pos_rate": 0.5022041763341067,
+        "confusion": {
+          "tn": 2810,
+          "fp": 1481,
+          "fn": 1498,
+          "tp": 2831
+        },
+        "threshold": 0.51,
+        "auc": 0.7148511292067572
+      },
+      "delta_f1_weighted": 0.16,
+      "threshold_shift": -0.36
+    }
+  }
+}
