@@ -1,0 +1,175 @@
+{
+  "run_id": "d3-simcse-3ep",
+  "status": "ok",
+  "baseline_ref": "ablation-epochs-3",
+  "group": "contrastive",
+  "dim": "loss",
+  "before": "cosine(有监督)",
+  "after": "SimCSE(无监督InfoNCE)",
+  "note": "D3：dropout 两次当正例 + batch 内负例，完全不看标签；检验「自监督能否改善同义异词(FN)」",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe experiments/v2/train_v2.py --loss simcse --pool mean --num_hidden_layers 4 --epochs 3 --batch_size 32 --max_length 64 --temp 0.05 --bert_path D:/AI_learn/Model/bert-base-chinese --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\d3-simcse-3ep",
+  "script": "experiments/v2/train_v2.py",
+  "args": [
+    "--loss",
+    "simcse",
+    "--pool",
+    "mean",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "3",
+    "--batch_size",
+    "32",
+    "--max_length",
+    "64",
+    "--temp",
+    "0.05",
+    "--bert_path",
+    "D:/AI_learn/Model/bert-base-chinese",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v2/runs/d3-simcse-3ep",
+  "exit_code": 0,
+  "elapsed_s": 465.2,
+  "started_at": "2026-11-27T19:52:54Z",
+  "metrics": {
+    "key": "best_val_f1",
+    "value": 0.6436711715628993
+  },
+  "metrics_all": {
+    "best_val_acc": 0.6501390176088971,
+    "last_val_acc": 0.6438832252085264,
+    "best_val_f1": 0.6436711715628993,
+    "last_val_f1": 0.6403790589984798,
+    "last_train_loss": 0.00023177569968367575,
+    "epochs_ran": 3,
+    "elapsed_s": 458.6312131881714
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.16286352138540897,
+      "val_acc": 0.6501390176088971,
+      "val_f1": 0.6428447470447801,
+      "threshold": 0.5,
+      "elapsed_s": 153.74152183532715,
+      "val_auc": 0.6159873451649918
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.00047383353410477907,
+      "val_acc": 0.644114921223355,
+      "val_f1": 0.6436711715628993,
+      "threshold": 0.44,
+      "elapsed_s": 152.45287227630615,
+      "val_auc": 0.6135672560410624
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.00023177569968367575,
+      "val_acc": 0.6438832252085264,
+      "val_f1": 0.6403790589984798,
+      "threshold": 0.44,
+      "elapsed_s": 152.4368190765381,
+      "val_auc": 0.6140656794570246
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/v2/runs/d3-simcse-3ep/biencoder_simcse_log.json",
+      "kind": "metrics",
+      "bytes": 714,
+      "sha256": "e181860b0189cc0e4b5492c32a51304885fe3d30dff827b7c05396db72c0e14a",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/d3-simcse-3ep/ckpt/biencoder_simcse_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288526,
+      "sha256": "7f1eb5b4ec3cc0f2315246434af778422da352e56871981bec721bc69e7f773a",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/d3-simcse-3ep/cmd.txt",
+      "kind": "log",
+      "bytes": 331,
+      "sha256": "e14b6eeec0d6cde234afdf12d7d8abc4812ff79710f00cb314810436690a87b9",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/d3-simcse-3ep/stdout.txt",
+      "kind": "log",
+      "bytes": 293982,
+      "sha256": "539f44364c68103d93878552a3d1023b0d180dc21ba2ffd29dbf249073ca4732",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/d3-simcse-3ep/train_summary.json",
+      "kind": "metrics",
+      "bytes": 1509,
+      "sha256": "fcb3373c776eae23fe62edd7594ff4148f93b8bffe64ef397ead15269025d2d4",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "experiments/v2/analyze.py"
+    ],
+    "files": {
+      "experiments/v2/analyze.py": {
+        "exists": true,
+        "bytes": 21676,
+        "sha256": "e2243a3e5962f8841108aa2c7b821404a9ccf2eca5fecbdfa0422c1d757395b9"
+      },
+      "experiments/v2/bench.py": {
+        "exists": true,
+        "bytes": 18377,
+        "sha256": "add617e8e1410fda6d3b5aad98b2beb3324c6aa786ca7f54faa1c545bf479ecd"
+      },
+      "experiments/v2/eval_transfer.py": {
+        "exists": true,
+        "bytes": 5415,
+        "sha256": "29e3da52bab52c3c43955232a32bb7fdf8c713c6780be952e65f33b9ab38ce7b"
+      },
+      "experiments/v2/train_v2.py": {
+        "exists": true,
+        "bytes": 16824,
+        "sha256": "787618ff3aa6565b62c2807383237191f91c8100db901f18b3e3d95b09427ba9"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "stdout_tail": "3 loss=0.0002\n  step 800/1073 loss=0.0002\n  step 820/1073 loss=0.0002\n  step 840/1073 loss=0.0002\n  step 860/1073 loss=0.0002\n  step 880/1073 loss=0.0002\n  step 900/1073 loss=0.0002\n  step 920/1073 loss=0.0002\n  step 940/1073 loss=0.0002\n  step 960/1073 loss=0.0002\n  step 980/1073 loss=0.0002\n  step 1000/1073 loss=0.0002\n  step 1020/1073 loss=0.0002\n  step 1040/1073 loss=0.0002\n  step 1060/1073 loss=0.0002\nEpoch 3/3 | loss=0.0002 | val_acc=0.6439 val_f1=0.6404 thr=0.44 | 152s\n\n完成：best_val_f1=0.6437  ckpt=D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\d3-simcse-3ep\\ckpt\\biencoder_simcse_best.pt\n"
+}

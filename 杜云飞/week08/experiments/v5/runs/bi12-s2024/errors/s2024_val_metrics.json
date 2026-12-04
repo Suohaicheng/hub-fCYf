@@ -1,0 +1,33 @@
+{
+  "threshold": 0.8150000000000001,
+  "n": 4316,
+  "accuracy": 0.6957831325301205,
+  "f1_weighted": 0.6973141224225153,
+  "f1_pos": 0.5185185185185185,
+  "balanced_acc": 0.6496939188327757,
+  "auc": 0.734853424364623,
+  "mu_pos": 0.7959863414322492,
+  "mu_neg": 0.6342150650487223,
+  "sd_pos": 0.12198862248065148,
+  "sd_neg": 0.21648759383941632,
+  "margin": 0.16177127638352695,
+  "dprime": 0.9206712942637215,
+  "n_fp": 682,
+  "n_fn": 631,
+  "n_tp": 707,
+  "n_tn": 2296,
+  "majority_base": 0.6899907321594069,
+  "tag": "s2024_val",
+  "split": "validation",
+  "ckpt": "experiments/v5/runs/bi12-s2024/ckpt/biencoder_triplet_best.pt",
+  "threshold_searched": true,
+  "errors": {
+    "n_fp": 682,
+    "n_fn": 631,
+    "csv": "D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v5\\runs\\bi12-s2024\\errors\\s2024_val_errors.csv",
+    "fp_jaccard_median": 0.45640000000000003,
+    "fn_jaccard_median": 0.375
+  },
+  "aniso_mean_pairwise_cos": 0.05686979740858078,
+  "effective_rank": 48.36891555786133
+}

@@ -1,0 +1,109 @@
+{
+  "run_id": "bench-f3-cascade",
+  "status": "ok",
+  "baseline_ref": "",
+  "group": "deploy",
+  "dim": "",
+  "before": "单阶段 CrossEncoder",
+  "after": "BiEncoder召回+CE精排",
+  "note": "F3 两阶段级联：Recall@K / MRR / NDCG + 端到端 F1",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe experiments/v2/bench.py --skip f1,f2,f4 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\bench-f3-cascade",
+  "script": "experiments/v2/bench.py",
+  "args": [
+    "--skip",
+    "f1,f2,f4"
+  ],
+  "outdir": "experiments/v2/runs/bench-f3-cascade",
+  "exit_code": 0,
+  "elapsed_s": 98.0,
+  "started_at": "2026-11-27T20:15:55Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v2/runs/bench-f3-cascade/bench.json",
+      "kind": "metrics",
+      "bytes": 1276,
+      "sha256": "8a5f0878f561b9589d8d951a1819e056fe156f49c679dc9a2967b7689ac9253d",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/bench-f3-cascade/cmd.txt",
+      "kind": "log",
+      "bytes": 186,
+      "sha256": "a2650045f96209375f4e0e2f511dcad7be5c489ab8a072767e84dfa987be7fb7",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/bench-f3-cascade/stdout.txt",
+      "kind": "log",
+      "bytes": 841,
+      "sha256": "64cf04bdcb47c47f6cc9c3761bf9e19a17239fc110af6cb8613dd9395ebafa33",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "experiments/v2/analyze.py"
+    ],
+    "files": {
+      "experiments/v2/analyze.py": {
+        "exists": true,
+        "bytes": 21676,
+        "sha256": "e2243a3e5962f8841108aa2c7b821404a9ccf2eca5fecbdfa0422c1d757395b9"
+      },
+      "experiments/v2/bench.py": {
+        "exists": true,
+        "bytes": 18377,
+        "sha256": "add617e8e1410fda6d3b5aad98b2beb3324c6aa786ca7f54faa1c545bf479ecd"
+      },
+      "experiments/v2/eval_transfer.py": {
+        "exists": true,
+        "bytes": 5415,
+        "sha256": "29e3da52bab52c3c43955232a32bb7fdf8c713c6780be952e65f33b9ab38ce7b"
+      },
+      "experiments/v2/train_v2.py": {
+        "exists": true,
+        "bytes": 16824,
+        "sha256": "787618ff3aa6565b62c2807383237191f91c8100db901f18b3e3d95b09427ba9"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "stdout_tail": "s are currently not supported in Windows or MacOs.\n[F3] 两阶段级联 ...\n\nLoading weights:   0%|          | 0/71 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 71/71 [00:00<00:00, 1650.94it/s]\n模型: BiEncoder (pool=mean, layers=4)\n参数量: 45.6M  (BERT 骨干: 45.6M)\n\nLoading weights:   0%|          | 0/71 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 71/71 [00:00<00:00, 775.77it/s]\n模型: CrossEncoder (layers=4)\n参数量: 45.6M  (BERT 骨干: 45.6M)\n   Recall@10=0.5179 MRR@10=0.2411 NDCG@10=0.3057\n   单阶段CE F1w=0.6458  级联K=20 F1w=0.6285\n\n→ D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\bench-f3-cascade\\bench.json\n"
+}

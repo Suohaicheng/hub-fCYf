@@ -1,0 +1,115 @@
+{
+  "run_id": "g1-afqmc1ep-lcqmc",
+  "status": "ok",
+  "baseline_ref": "",
+  "group": "transfer",
+  "dim": "transfer",
+  "before": "",
+  "after": "AFQMC 1ep→LCQMC",
+  "note": "G1 的对照：与 3ep 同一脚本同口径重算，避免引用不同脚本的数字",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe experiments/v2/eval_transfer.py --ckpt experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt --data_dir data/lcqmc --label AFQMC-1ep-to-LCQMC --bert_path D:/AI_learn/Model/bert-base-chinese --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\g1-afqmc1ep-lcqmc",
+  "script": "experiments/v2/eval_transfer.py",
+  "args": [
+    "--ckpt",
+    "experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt",
+    "--data_dir",
+    "data/lcqmc",
+    "--label",
+    "AFQMC-1ep-to-LCQMC",
+    "--bert_path",
+    "D:/AI_learn/Model/bert-base-chinese"
+  ],
+  "outdir": "experiments/v2/runs/g1-afqmc1ep-lcqmc",
+  "exit_code": 0,
+  "elapsed_s": 13.4,
+  "started_at": "2026-11-27T20:13:30Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v2/runs/g1-afqmc1ep-lcqmc/cmd.txt",
+      "kind": "log",
+      "bytes": 345,
+      "sha256": "d29e0fbd9d83a409ab1fd373bbb91dd2b68f9a6fbd7e9977471818d76832b0ae",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/g1-afqmc1ep-lcqmc/stdout.txt",
+      "kind": "log",
+      "bytes": 1358,
+      "sha256": "50f8f6392412b73a59e0a6c441528227677c7041389815d2429539216f8c3193",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/g1-afqmc1ep-lcqmc/transfer.json",
+      "kind": "metrics",
+      "bytes": 1039,
+      "sha256": "9f22724215435d2572a1e7da420ac77aa8e106342c8675653bd8160b7609b243",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "experiments/v2/analyze.py"
+    ],
+    "files": {
+      "experiments/v2/analyze.py": {
+        "exists": true,
+        "bytes": 21676,
+        "sha256": "e2243a3e5962f8841108aa2c7b821404a9ccf2eca5fecbdfa0422c1d757395b9"
+      },
+      "experiments/v2/bench.py": {
+        "exists": true,
+        "bytes": 18377,
+        "sha256": "add617e8e1410fda6d3b5aad98b2beb3324c6aa786ca7f54faa1c545bf479ecd"
+      },
+      "experiments/v2/eval_transfer.py": {
+        "exists": true,
+        "bytes": 5415,
+        "sha256": "29e3da52bab52c3c43955232a32bb7fdf8c713c6780be952e65f33b9ab38ce7b"
+      },
+      "experiments/v2/train_v2.py": {
+        "exists": true,
+        "bytes": 16824,
+        "sha256": "787618ff3aa6565b62c2807383237191f91c8100db901f18b3e3d95b09427ba9"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "stdout_tail": "6762527662663395,\n    \"f1_pos\": 0.6906678268435936,\n    \"auc\": 0.7451248915782083,\n    \"acc_minus_majority\": 0.17677800499886398\n  },\n  \"source_threshold_kept\": {\n    \"threshold\": 0.5700000000000001,\n    \"n\": 8802,\n    \"majority_base\": 0.5001136105430584,\n    \"accuracy\": 0.5430583958191321,\n    \"balanced_acc\": 0.5429552682664904,\n    \"f1_weighted\": 0.42449015678136043,\n    \"f1_pos\": 0.6857321456477574,\n    \"auc\": 0.7451248915782083,\n    \"acc_minus_majority\": 0.042944785276073705\n  },\n  \"sim_mean\": 0.8095321966857023,\n  \"sim_pos_mean\": 0.8589534492370271,\n  \"sim_neg_mean\": 0.7600884799286723\n}\n"
+}

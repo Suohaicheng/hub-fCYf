@@ -1,0 +1,174 @@
+{
+  "run_id": "a2-frozen-3ep",
+  "status": "ok",
+  "baseline_ref": "ablation-epochs-3",
+  "group": "finetune_depth",
+  "dim": "freeze_backbone",
+  "before": "全量微调",
+  "after": "冻结BERT+线性头",
+  "note": "A2 的 3 epoch 档：冻结时多训几轮也救不回多少，说明瓶颈是「特征不动」而不是「训得少」",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe experiments/v2/train_v2.py --loss cosine --pool mean --num_hidden_layers 4 --epochs 3 --batch_size 32 --max_length 64 --freeze_backbone --proj_dim 256 --bert_path D:/AI_learn/Model/bert-base-chinese --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\a2-frozen-3ep",
+  "script": "experiments/v2/train_v2.py",
+  "args": [
+    "--loss",
+    "cosine",
+    "--pool",
+    "mean",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "3",
+    "--batch_size",
+    "32",
+    "--max_length",
+    "64",
+    "--freeze_backbone",
+    "--proj_dim",
+    "256",
+    "--bert_path",
+    "D:/AI_learn/Model/bert-base-chinese",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v2/runs/a2-frozen-3ep",
+  "exit_code": 0,
+  "elapsed_s": 204.3,
+  "started_at": "2026-11-27T18:04:39Z",
+  "metrics": {
+    "key": "best_val_f1",
+    "value": 0.6581626834204873
+  },
+  "metrics_all": {
+    "best_val_acc": 0.6707599629286376,
+    "last_val_acc": 0.664967562557924,
+    "best_val_f1": 0.6581626834204873,
+    "last_val_f1": 0.6581626834204873,
+    "last_train_loss": 0.22660251630149753,
+    "epochs_ran": 3,
+    "elapsed_s": 197.56641817092896
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.26570038924075845,
+      "val_acc": 0.66241890639481,
+      "val_f1": 0.6532632883848258,
+      "threshold": 0.6,
+      "elapsed_s": 66.77653622627258,
+      "val_auc": 0.660508401923021
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23040904907794285,
+      "val_acc": 0.6707599629286376,
+      "val_f1": 0.657815772186573,
+      "threshold": 0.62,
+      "elapsed_s": 65.43097567558289,
+      "val_auc": 0.6707066318924731
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.22660251630149753,
+      "val_acc": 0.664967562557924,
+      "val_f1": 0.6581626834204873,
+      "threshold": 0.59,
+      "elapsed_s": 65.35890626907349,
+      "val_auc": 0.6756242339186922
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/v2/runs/a2-frozen-3ep/biencoder_cosine_log.json",
+      "kind": "metrics",
+      "bytes": 702,
+      "sha256": "95941b9a573b1ab89083fe4558bb7d04d445d12025ad6881ee1c9de7c58af76c",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/a2-frozen-3ep/ckpt/biencoder_cosine_best.pt",
+      "kind": "ckpt",
+      "bytes": 183076552,
+      "sha256": "b537eda29d6016ab8a6246f1b2d553740223d1530b18c6c8d956b9987ee9d6a7",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/a2-frozen-3ep/cmd.txt",
+      "kind": "log",
+      "bytes": 352,
+      "sha256": "a0aa8c6d5362439d14e662ae0092bdec250496e5f311dabeb939e3fb7605adcc",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/a2-frozen-3ep/stdout.txt",
+      "kind": "log",
+      "bytes": 162490,
+      "sha256": "c433bed77d68653d517e8d66639ed82222684ceed630a0809362103483682db2",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/a2-frozen-3ep/train_summary.json",
+      "kind": "metrics",
+      "bytes": 1498,
+      "sha256": "dbf098495efbabcd9d08481a4511508ac185a3f30e6ec45488c0a919d8b43f67",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "experiments/v2/analyze.py": {
+        "exists": true,
+        "bytes": 21032,
+        "sha256": "70486a27744fd9e5943d4d42c0e5f8731f5910e935bb416eb9f6b04ea0c38aaa"
+      },
+      "experiments/v2/bench.py": {
+        "exists": true,
+        "bytes": 18377,
+        "sha256": "add617e8e1410fda6d3b5aad98b2beb3324c6aa786ca7f54faa1c545bf479ecd"
+      },
+      "experiments/v2/eval_transfer.py": {
+        "exists": true,
+        "bytes": 5415,
+        "sha256": "29e3da52bab52c3c43955232a32bb7fdf8c713c6780be952e65f33b9ab38ce7b"
+      },
+      "experiments/v2/train_v2.py": {
+        "exists": true,
+        "bytes": 16824,
+        "sha256": "787618ff3aa6565b62c2807383237191f91c8100db901f18b3e3d95b09427ba9"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "stdout_tail": " loss=0.2283\n  step 820/1073 loss=0.2283\n  step 840/1073 loss=0.2277\n  step 860/1073 loss=0.2275\n  step 880/1073 loss=0.2271\n  step 900/1073 loss=0.2270\n  step 920/1073 loss=0.2268\n  step 940/1073 loss=0.2267\n  step 960/1073 loss=0.2264\n  step 980/1073 loss=0.2264\n  step 1000/1073 loss=0.2259\n  step 1020/1073 loss=0.2260\n  step 1040/1073 loss=0.2259\n  step 1060/1073 loss=0.2263\nEpoch 3/3 | loss=0.2266 | val_acc=0.6650 val_f1=0.6582 thr=0.59 | 65s\n  ✓ 保存最优 ckpt (val_f1=0.6582)\n\n完成：best_val_f1=0.6582  ckpt=D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\a2-frozen-3ep\\ckpt\\biencoder_cosine_best.pt\n"
+}

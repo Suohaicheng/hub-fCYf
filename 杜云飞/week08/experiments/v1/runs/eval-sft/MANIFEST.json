@@ -1,0 +1,122 @@
+{
+  "run_id": "eval-sft",
+  "status": "ok",
+  "baseline_ref": "sft-lora-1k",
+  "group": "sft",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "评估 LoRA adapter，产出 Accuracy/F1/parse_fail；与 llm-compare 的 zero-shot 同口径可对比微调增益",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src_llm/evaluate_sft.py --ckpt_dir experiments/v1/runs/sft-lora-1k/sft_adapter --num_samples 100 --split validation --model_path D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-sft",
+  "script": "src_llm/evaluate_sft.py",
+  "args": [
+    "--ckpt_dir",
+    "experiments/v1/runs/sft-lora-1k/sft_adapter",
+    "--num_samples",
+    "100",
+    "--split",
+    "validation",
+    "--model_path",
+    "D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct"
+  ],
+  "outdir": "experiments/v1/runs/eval-sft",
+  "exit_code": 0,
+  "elapsed_s": 29.0,
+  "started_at": "2026-11-24T16:47:36Z",
+  "metrics": {
+    "key": "accuracy",
+    "value": 0.38
+  },
+  "metrics_all": {
+    "accuracy": 0.38,
+    "f1_weighted": 0.25736263736263737,
+    "f1_pos": 0.5230769230769231,
+    "parse_fail": 0,
+    "n_samples": 100
+  },
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/eval-sft/cmd.txt",
+      "kind": "log",
+      "bytes": 330,
+      "sha256": "8fc5d3676d424bd1bc956d86e6f575b001e75097fd6a310d0397d015d9943a92",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-sft/sft_results.json",
+      "kind": "metrics",
+      "bytes": 21839,
+      "sha256": "d059db4c6b5d0d92d22be0e046cfa2ac09dd2e858afa38db6b44c295cd6e4517",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-sft/stdout.txt",
+      "kind": "log",
+      "bytes": 16353,
+      "sha256": "1dbf6a5047abc5ab05db553c90793f2e79854ec35166497f9e680af3041ad2df",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "src_llm/evaluate_sft.py",
+      "src_llm/llm_compare.py"
+    ],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 20725,
+        "sha256": "2fb158a5b481d97297b76fc8643afc3bc46f802c38bb8c3525a7e13b5fa85c5e"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "ss                  │ （见日志）│ ?        │\n  │ CrossEncoder + CrossEntropyLoss          │ （见日志）│ ?        │\n  │ Qwen API zero-shot                       │ ?        │ ?        │\n  │ Qwen2-0.5B SFT（LoRA）                   │ 0.3800   │ 0.5231   │\n  └──────────────────────────────────────────┴──────────┴──────────┘\n\n思考题：\n  1. SFT 的 Accuracy 与 BERT 方案相比如何？用了多少训练数据？\n  2. 生成式方法 parse_fail 率有多高？与 NER 任务相比为什么更低？\n  3. BERT BiEncoder 可以做向量检索，SFT 方法可以吗？各自适合什么场景？\n  4. 文本匹配的 SFT TARGET 只有 2~3 个 token，与 NER（20~150 token）相比训练有什么不同？\n\n结果已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-sft\\sft_results.json\n"
+}

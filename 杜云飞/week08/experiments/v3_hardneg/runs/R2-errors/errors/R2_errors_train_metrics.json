@@ -1,0 +1,31 @@
+{
+  "threshold": 1.0,
+  "n": 34334,
+  "accuracy": 0.6920253975650958,
+  "f1_weighted": 0.5661438719349309,
+  "f1_pos": 0.00018910741301059002,
+  "balanced_acc": 0.500005204496862,
+  "auc": 0.6597165609912321,
+  "mu_pos": 0.9984010778988343,
+  "mu_neg": 0.9973407330589661,
+  "sd_pos": 0.0023942819613583985,
+  "sd_neg": 0.004399435263477448,
+  "margin": 0.0010603448398681659,
+  "dprime": 0.2993866319067312,
+  "n_fp": 2,
+  "n_fn": 10572,
+  "n_tp": 1,
+  "n_tn": 23759,
+  "majority_base": 0.6920545232131414,
+  "tag": "R2_errors_train",
+  "split": "train",
+  "ckpt": "D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v3_hardneg\\runs\\R2-errors\\ckpt\\biencoder_triplet_best.pt",
+  "threshold_searched": false,
+  "errors": {
+    "n_fp": 2,
+    "n_fn": 10572,
+    "csv": "D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v3_hardneg\\runs\\R2-errors\\errors\\R2_errors_train_errors.csv",
+    "fp_jaccard_median": 0.92855,
+    "fn_jaccard_median": 0.4
+  }
+}

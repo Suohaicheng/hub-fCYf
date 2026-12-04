@@ -1,0 +1,121 @@
+{
+  "run_id": "eval-crossencoder",
+  "status": "ok",
+  "baseline_ref": "crossencoder-e1",
+  "group": "eval",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "CrossEncoder 独立评估；与 eval-biencoder-base 同一口径可直接比",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/evaluate.py --model_type crossencoder --ckpt experiments/v1/runs/crossencoder-e1/ckpt/crossencoder_best.pt --split validation --batch_size 64 --bert_path D:/AI_learn/course-related/pretrain_models/bert-base-chinese --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-crossencoder",
+  "script": "src/evaluate.py",
+  "args": [
+    "--model_type",
+    "crossencoder",
+    "--ckpt",
+    "experiments/v1/runs/crossencoder-e1/ckpt/crossencoder_best.pt",
+    "--split",
+    "validation",
+    "--batch_size",
+    "64",
+    "--bert_path",
+    "D:/AI_learn/course-related/pretrain_models/bert-base-chinese"
+  ],
+  "outdir": "experiments/v1/runs/eval-crossencoder",
+  "exit_code": 0,
+  "elapsed_s": 16.2,
+  "started_at": "2026-11-24T15:34:03Z",
+  "metrics": {
+    "key": "accuracy",
+    "value": 0.6911492122335496
+  },
+  "metrics_all": {
+    "accuracy": 0.6911492122335496,
+    "f1": 0.580512723629982,
+    "n_samples": 4316
+  },
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/eval-crossencoder/cmd.txt",
+      "kind": "log",
+      "bytes": 366,
+      "sha256": "c23ca224120eb679b84debe0f9321e69a4e9af073c980d370304136e5141091c",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-crossencoder/metrics.json",
+      "kind": "metrics",
+      "bytes": 223,
+      "sha256": "bf2b92c35db2d3e4e367f94a5350b34f318622ee21ce906a9565af666c850642",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/eval-crossencoder/stdout.txt",
+      "kind": "log",
+      "bytes": 1539,
+      "sha256": "0589e51e2d5b36ec3c123fae300c8fe1fafd5dff312e1b740b119f4d52e4ff13",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "src_llm/llm_compare.py"
+    ],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19526,
+        "sha256": "e4239fed316e0b7df781a833525aae7150a2baa66ba872bdf337286da41f1fe4"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "]\n模型: CrossEncoder (layers=4)\n参数量: 45.6M  (BERT 骨干: 45.6M)\n\n==================================================\nCrossEncoder 评估结果（validation，4316 条）\n  Accuracy: 0.6911\n  F1      : 0.5805\n\n              precision    recall  f1-score   support\n\n         不相似       0.69      0.99      0.82      2978\n          相似       0.53      0.03      0.06      1338\n\n    accuracy                           0.69      4316\n   macro avg       0.61      0.51      0.44      4316\nweighted avg       0.64      0.69      0.58      4316\n\n\n指标已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\eval-crossencoder\\metrics.json\n"
+}

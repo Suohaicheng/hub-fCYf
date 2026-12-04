@@ -1,0 +1,163 @@
+{
+  "run_id": "sft-lora-1k",
+  "status": "ok",
+  "baseline_ref": "",
+  "group": "sft",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "本地 LoRA 微调（不走 API、不耗 token）。原档 5000 条 3 epoch 约 55min，这里 1000 条 1 epoch 验证链路",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src_llm/train_sft.py --num_train 1000 --epochs 1 --batch_size 4 --grad_accum 4 --max_length 128 --model_path D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct --seed 42 --output_dir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\sft-lora-1k",
+  "script": "src_llm/train_sft.py",
+  "args": [
+    "--num_train",
+    "1000",
+    "--epochs",
+    "1",
+    "--batch_size",
+    "4",
+    "--grad_accum",
+    "4",
+    "--max_length",
+    "128",
+    "--model_path",
+    "D:/AI_learn/course-related/pretrain_models/Qwen2-0.5B-Instruct",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v1/runs/sft-lora-1k",
+  "exit_code": 0,
+  "elapsed_s": 1752.7,
+  "started_at": "2026-11-24T16:03:58Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/cmd.txt",
+      "kind": "log",
+      "bytes": 327,
+      "sha256": "8cec4ff70c03ce426a26d0980260aaebe78189011448e9c7abca456034633da8",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/logs/train_sft.json",
+      "kind": "metrics",
+      "bytes": 145,
+      "sha256": "e1fdb5a3562dfe28933486590e08521953156b4582754313ad0db3f98d9c5a2a",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/sft_adapter/adapter_config.json",
+      "kind": "metrics",
+      "bytes": 884,
+      "sha256": "a1b6fff2a376a1531745cd51747a821a436a9959b9cef25730f557473e0048b5",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/sft_adapter/adapter_model.safetensors",
+      "kind": "ckpt",
+      "bytes": 4350392,
+      "sha256": "e8d37ad23100f9a527396ff4f97e5707f3b891b6a0c1a6da74b7fa344153b7f8",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/sft_adapter/chat_template.jinja",
+      "kind": "other",
+      "bytes": 333,
+      "sha256": "5d9d4a11c242a3dc1f9139eace387fa8fb3849c9b744b629b2a299f820e5aefe",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/sft_adapter/README.md",
+      "kind": "other",
+      "bytes": 5136,
+      "sha256": "b1983a6226ed25e2437ee9c76760b4c45c6ab8156e8d91b3014cf959402e0dcb",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/sft_adapter/tokenizer.json",
+      "kind": "metrics",
+      "bytes": 11418262,
+      "sha256": "48f722bc04c884e2fe1525fdcd85a1293a8499b6e620c1ac7c083c49632305fb",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/sft_adapter/tokenizer_config.json",
+      "kind": "metrics",
+      "bytes": 465,
+      "sha256": "980e94144468595b2c2153343b504a7cbf7bd44ad1a01df6ef8b76d89c14c5bc",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/sft-lora-1k/stdout.txt",
+      "kind": "log",
+      "bytes": 52434,
+      "sha256": "e18311c80747a5eca910392127027fdf3cef978a722abe25ec6103ffaaa64309",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "src_llm/llm_compare.py"
+    ],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19526,
+        "sha256": "e4239fed316e0b7df781a833525aae7150a2baa66ba872bdf337286da41f1fe4"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "3 [21:26<01:23, 27.94s/it]\nVal:  97%|█████████▋| 61/63 [21:39<00:46, 23.41s/it]\nVal:  98%|█████████▊| 62/63 [22:02<00:23, 23.19s/it]\n                                                    \nEpoch 1/1 | train_loss=0.2282  val_loss=0.2191 | 1741s\n  ✓ 最优LoRA adapter已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\sft-lora-1k\\sft_adapter  (val_loss=0.2191)\n\n训练完成。最优 val_loss=0.2191\n训练日志 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\sft-lora-1k\\logs\\train_sft.json\nLoRA adapter → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\sft-lora-1k\\sft_adapter\n\n下一步：python evaluate_sft.py 查看 Accuracy / F1 与多方对比\n"
+}

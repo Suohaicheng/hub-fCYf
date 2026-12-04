@@ -1,0 +1,147 @@
+{
+  "run_id": "ablation-neg-hard",
+  "status": "ok",
+  "baseline_ref": "baseline-e1",
+  "group": "neg_sampling",
+  "dim": "neg_sampling",
+  "before": "随机负例",
+  "after": "难负例（向量近邻挖矿）",
+  "note": "ARCHITECTURE.md:230「随机 vs Online Hard」。难负例由 experiments/v1/mine_hard_negatives.py 用基线 ckpt 挖出（data/afqmc_hardneg/MINING.json 记源与相似度），训练代码零改动，与基线只差 --data_dir",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/train_biencoder.py --loss cosine --pool mean --num_hidden_layers 4 --epochs 1 --batch_size 32 --max_length 64 --data_dir data/afqmc_hardneg --bert_path D:/AI_learn/course-related/pretrain_models/bert-base-chinese --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-neg-hard",
+  "script": "src/train_biencoder.py",
+  "args": [
+    "--loss",
+    "cosine",
+    "--pool",
+    "mean",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "1",
+    "--batch_size",
+    "32",
+    "--max_length",
+    "64",
+    "--data_dir",
+    "data/afqmc_hardneg",
+    "--bert_path",
+    "D:/AI_learn/course-related/pretrain_models/bert-base-chinese",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v1/runs/ablation-neg-hard",
+  "exit_code": 0,
+  "elapsed_s": 167.2,
+  "started_at": "2026-11-24T17:36:05Z",
+  "metrics": {
+    "key": "best_val_acc",
+    "value": 0.6329935125115848
+  },
+  "metrics_all": {
+    "best_val_acc": 0.6329935125115848,
+    "last_val_acc": 0.6329935125115848,
+    "best_val_f1": 0.6175471851941842,
+    "last_val_f1": 0.6175471851941842,
+    "last_train_loss": 0.2619016844981717,
+    "epochs_ran": 1,
+    "elapsed_s": 156.85298371315002
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2619016844981717,
+      "val_acc": 0.6329935125115848,
+      "val_f1": 0.6175471851941842,
+      "threshold": 0.91,
+      "elapsed_s": 156.85298371315002
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/ablation-neg-hard/biencoder_cosine_log.json",
+      "kind": "metrics",
+      "bytes": 202,
+      "sha256": "acb7ca759b7aa04f71193661ccab0b47c8d7faa3a26e0c9ada1b2c25675d4fa7",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/ablation-neg-hard/ckpt/biencoder_cosine_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288334,
+      "sha256": "8dc77c270596b7d79f1bf85374686854493a575af0ff37c94579b89934003089",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/ablation-neg-hard/cmd.txt",
+      "kind": "log",
+      "bytes": 374,
+      "sha256": "0df7a2dad3fd6d795ba867b963ff5f79a2d10139b604114bffacfb5cd4dd77ba",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/ablation-neg-hard/stdout.txt",
+      "kind": "log",
+      "bytes": 204866,
+      "sha256": "8da67c65128f42a1a4140bb2f3dbf6a21da65dd6b1038f95f08e514bafce38e1",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 20725,
+        "sha256": "2fb158a5b481d97297b76fc8643afc3bc46f802c38bb8c3525a7e13b5fa85c5e"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "           \nEpoch 1/1 | train_loss=0.2619 | val_acc=0.6330 val_f1=0.6175 threshold=0.91 | 157s\n  ✓ 新最优模型已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-neg-hard\\ckpt\\biencoder_cosine_best.pt  (val_f1=0.6175)\n\n训练完成。最优 val_f1=0.6175\n训练日志 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-neg-hard\\biencoder_cosine_log.json\n最优 checkpoint → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-neg-hard\\ckpt\\biencoder_cosine_best.pt\n\n运行评估：python evaluate.py --model_type biencoder --ckpt D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\ablation-neg-hard\\ckpt\\biencoder_cosine_best.pt\n"
+}

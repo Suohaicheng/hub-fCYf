@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.6911492122335496,
+  "f1": 0.580512723629982,
+  "model_type": "crossencoder",
+  "split": "validation",
+  "n_samples": 4316,
+  "ckpt": "experiments/v1/runs/crossencoder-e1/ckpt/crossencoder_best.pt"
+}

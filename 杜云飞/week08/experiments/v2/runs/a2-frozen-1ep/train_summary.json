@@ -1,0 +1,38 @@
+{
+  "loss": "cosine",
+  "epochs": 1,
+  "best_val_f1": 0.6525126305490695,
+  "args": {
+    "bert_path": "D:/AI_learn/Model/bert-base-chinese",
+    "data_dir": "D:\\AI_learn\\录播课\\第八周文本匹配项目\\data\\afqmc",
+    "loss": "cosine",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 1,
+    "batch_size": 32,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "temp": 0.05,
+    "freeze_backbone": true,
+    "proj_dim": 256,
+    "num_train": 0,
+    "init_ckpt": "",
+    "outdir": "D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\a2-frozen-1ep",
+    "seed": 42
+  },
+  "log": [
+    {
+      "epoch": 1,
+      "train_loss": 0.25509544770240006,
+      "val_acc": 0.6607970342910102,
+      "val_f1": 0.6525126305490695,
+      "threshold": 0.6,
+      "elapsed_s": 66.98552966117859,
+      "val_auc": 0.65013198432752
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+D:\Programs\Dev\Miniconda3\envs\py312\python.exe src_llm/llm_compare.py --num_samples 30 --model deepseek-v4.1-flash --split validation --outdir D:\AI_learn\录播课\第八周文本匹配项目\experiments\v1\runs\llm-compare-deepseek

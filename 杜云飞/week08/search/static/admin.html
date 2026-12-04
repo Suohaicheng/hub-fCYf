@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>管理后台 · 检索配置</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a2029; --line:#2a3340; --fg:#e6edf3; --dim:#8b98a5; --acc:#3b82f6; --ok:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif; }
+  header { padding:18px 26px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; }
+  h1 { font-size:18px; margin:0; } .sub { color:var(--dim); font-size:12px; }
+  a { color:var(--acc); text-decoration:none; }
+  main { max-width:1080px; margin:0 auto; padding:22px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  h2 { font-size:14px; margin:0 0 12px; color:var(--dim); font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+  .item { display:flex; align-items:center; gap:8px; }
+  label { color:var(--dim); font-size:13px; }
+  input[type=number], select { background:#0b1016; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; width:100px; }
+  input[type=checkbox] { width:16px; height:16px; }
+  button { background:var(--acc); color:#fff; border:0; border-radius:8px; padding:9px 18px; cursor:pointer; margin-right:8px; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--dim); }
+  .row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:8px; }
+  .stat { display:flex; gap:18px; flex-wrap:wrap; color:var(--dim); font-size:13px; }
+  .stat b { color:var(--fg); }
+  .msg { margin-top:10px; font-size:13px; }
+  .ok { color:var(--ok); } .bad { color:#ef4444; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  th { color:var(--dim); font-weight:500; }
+</style>
+</head>
+<body>
+<header><h1>管理后台 · 检索配置</h1><span class="sub">改动保存后下一次搜索立即生效（无需重启）</span>
+<span style="margin-left:auto"><a href="/">← 回到搜索</a></span></header>
+<main>
+  <div class="panel">
+    <h2>预设</h2>
+    <button onclick="preset('bm25')">纯 BM25</button>
+    <button onclick="preset('vector')">纯向量（Bi-4L）</button>
+    <button onclick="preset('multi')">多路 RRF + 精排</button>
+    <button onclick="preset('cascade')">级联（BM25 召回 → CE 精排）</button>
+    <button class="ghost" onclick="load()">重新读取</button>
+  </div>
+
+  <div class="panel">
+    <h2>召回通道与权重</h2>
+    <div class="grid" id="routes"></div>
+    <div class="row">
+      <label>融合方式</label>
+      <select id="fusion">
+        <option value="rrf">rrf（秩融合）</option>
+        <option value="weighted">weighted（加权分数）</option>
+        <option value="cascade">cascade（只用第一路召回）</option>
+      </select>
+      <label>RRF k</label><input id="rrf_k" type="number" step="1" min="1">
+      <label>每路召回条数</label><input id="recall_n" type="number" step="5" min="5">
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>精排与输出</h2>
+    <div class="row">
+      <div class="item"><input id="rerank" type="checkbox"><label for="rerank">开启 CrossEncoder 精排</label></div>
+      <label>精排候选数</label><input id="rerank_n" type="number" step="1" min="1">
+      <label>TopK</label><input id="topk" type="number" step="1" min="1">
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>双阈值与兜底</h2>
+    <div class="row">
+      <label>高置信 high</label><input id="high" type="number" step="0.01" min="0" max="1">
+      <label>低置信 low</label><input id="low" type="number" step="0.01" min="0" max="1">
+    </div>
+    <div class="row">
+      <div class="item"><input id="fb_low" type="checkbox"><label>兜底条件①：最高分 &lt; low</label></div>
+      <div class="item"><input id="fb_gap" type="checkbox"><label>兜底条件②：top1-top2 分差 &lt; min_gap</label></div>
+      <div class="item"><input id="fb_ov" type="checkbox"><label>兜底条件③：字面重合 &lt; min_overlap</label></div>
+      <label>min_gap</label><input id="min_gap" type="number" step="0.01" min="0">
+      <label>min_overlap</label><input id="min_overlap" type="number" step="0.01" min="0" max="1">
+    </div>
+    <div class="sub" style="margin-top:8px">任一勾选的条件被触发 → 返回"未找到可信结果"，并给出最接近的 3 条。</div>
+  </div>
+
+  <div class="row"><button onclick="save()">保存配置</button><button class="ghost" onclick="load()">放弃修改</button></div>
+  <div class="msg" id="msg"></div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2>运行状态</h2>
+    <div class="stat" id="stat">加载中…</div>
+    <div style="margin-top:10px" id="idx"></div>
+  </div>
+</main>
+<script>
+var ROUTES = [['bm25','BM25（字面）'],['tfidf','TF-IDF'],['bi4','Bi-Encoder 4L'],['bi12','Bi-Encoder 12L'],['qwen3emb','Qwen3-Embedding-0.6B'],['qwen3','Qwen3-0.6B（生成式）']];
+function load(){
+  fetch('/admin/config').then(function(r){return r.json();}).then(function(c){
+    document.getElementById('routes').innerHTML = ROUTES.map(function(p){
+      var k=p[0], n=p[1];
+      return '<div class="item"><input type="checkbox" id="r_'+k+'" ' + (c.routes[k]?'checked':'') + '>' +
+             '<label for="r_'+k+'">'+n+'</label><input type="number" step="0.05" id="w_'+k+'" value="'+(c.weights[k]||0.3)+'" style="width:80px"></div>';
+    }).join('');
+    document.getElementById('fusion').value = c.fusion;
+    document.getElementById('rrf_k').value = c.rrf_k;
+    document.getElementById('recall_n').value = c.recall_n;
+    document.getElementById('rerank').checked = !!c.rerank;
+    document.getElementById('rerank_n').value = c.rerank_n;
+    document.getElementById('topk').value = c.topk;
+    document.getElementById('high').value = c.high;
+    document.getElementById('low').value = c.low;
+    document.getElementById('fb_low').checked = !!c.fallback.low_score;
+    document.getElementById('fb_gap').checked = !!c.fallback.small_gap;
+    document.getElementById('fb_ov').checked = !!c.fallback.no_lexical_overlap;
+    document.getElementById('min_gap').value = c.min_gap;
+    document.getElementById('min_overlap').value = c.min_overlap;
+  });
+  fetch('/stats').then(function(r){return r.json();}).then(function(s){
+    document.getElementById('stat').innerHTML =
+      '<span>请求数 <b>'+s.n+'</b></span><span>P50 <b>'+s.p50+' ms</b></span>' +
+      '<span>P95 <b>'+s.p95+' ms</b></span><span>P99 <b>'+s.p99+' ms</b></span>';
+    var meta = s.index || {};
+    document.getElementById('idx').innerHTML = '<table><tr><th>通道</th><th>说明</th></tr>' +
+      Object.keys(meta.routes||{}).map(function(k){ return '<tr><td>'+k+'</td><td>'+(meta.routes[k]||'')+'</td></tr>'; }).join('') +
+      '</table><div class="sub">语料 '+ (meta.n_docs||0) +' 条 · 建索引时间 '+ (meta.built_at||'') +'</div>';
+  });
+}
+function collect(){
+  var routes={}, weights={};
+  ROUTES.forEach(function(p){ var k=p[0];
+    routes[k] = document.getElementById('r_'+k).checked;
+    weights[k] = +document.getElementById('w_'+k).value;
+  });
+  return { routes:routes, weights:weights,
+    fusion:document.getElementById('fusion').value,
+    rrf_k:+document.getElementById('rrf_k').value,
+    recall_n:+document.getElementById('recall_n').value,
+    rerank:document.getElementById('rerank').checked,
+    rerank_n:+document.getElementById('rerank_n').value,
+    topk:+document.getElementById('topk').value,
+    high:+document.getElementById('high').value,
+    low:+document.getElementById('low').value,
+    fallback:{ low_score:document.getElementById('fb_low').checked,
+               small_gap:document.getElementById('fb_gap').checked,
+               no_lexical_overlap:document.getElementById('fb_ov').checked },
+    min_gap:+document.getElementById('min_gap').value,
+    min_overlap:+document.getElementById('min_overlap').value };
+}
+function save(){
+  fetch('/admin/config', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(collect())}).then(function(r){return r.json();}).then(function(){
+      var m=document.getElementById('msg'); m.className='msg ok'; m.textContent='已保存，下一次搜索立即生效。';
+      load();
+    }).catch(function(){ var m=document.getElementById('msg'); m.className='msg bad'; m.textContent='保存失败'; });
+}
+function preset(name){
+  var cfg = { routes:{bm25:false,tfidf:false,bi4:false,bi12:false,qwen3:false}, fusion:'rrf' };
+  if(name==='bm25'){ cfg.routes.bm25=true; cfg.rerank=false; cfg.fusion='cascade'; }
+  if(name==='vector'){ cfg.routes.bi4=true; cfg.rerank=false; cfg.fusion='cascade'; }
+  if(name==='multi'){ cfg.routes.bm25=true; cfg.routes.bi4=true; cfg.routes.qwen3=true; cfg.rerank=true; }
+  if(name==='cascade'){ cfg.routes.bm25=true; cfg.routes.bi4=true; cfg.rerank=true; cfg.fusion='cascade'; }
+  fetch('/admin/config', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(cfg)})
+    .then(function(){ load(); });
+}
+load();
+</script>
+</body>
+</html>

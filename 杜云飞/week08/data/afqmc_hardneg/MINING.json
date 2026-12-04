@@ -1,0 +1,15 @@
+{
+  "src": "data\\afqmc",
+  "dst": "data\\afqmc_hardneg",
+  "ckpt": "experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt",
+  "seed": 42,
+  "topk": 20,
+  "train_rows": 34334,
+  "positives": 10573,
+  "negatives": 23761,
+  "hard_mined": 23761,
+  "fallback_random": 0,
+  "mean_hard_sim": 0.7351,
+  "elapsed_s": 277.3,
+  "note": "负例里 hard_mined 条来自向量近邻，fallback_random 条因候选不足退回随机"
+}

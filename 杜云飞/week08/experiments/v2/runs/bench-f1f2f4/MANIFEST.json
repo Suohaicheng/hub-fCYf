@@ -1,0 +1,109 @@
+{
+  "run_id": "bench-f1f2f4",
+  "status": "ok",
+  "baseline_ref": "",
+  "group": "deploy",
+  "dim": "",
+  "before": "",
+  "after": "",
+  "note": "F1 延迟 / F2 参数量 / F4 FAISS 一致性",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe experiments/v2/bench.py --skip f3 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\bench-f1f2f4",
+  "script": "experiments/v2/bench.py",
+  "args": [
+    "--skip",
+    "f3"
+  ],
+  "outdir": "experiments/v2/runs/bench-f1f2f4",
+  "exit_code": 0,
+  "elapsed_s": 12.8,
+  "started_at": "2026-11-27T20:14:17Z",
+  "metrics": {
+    "key": "",
+    "value": null
+  },
+  "metrics_all": {},
+  "epochs": [],
+  "artifacts": [
+    {
+      "path": "experiments/v2/runs/bench-f1f2f4/bench.json",
+      "kind": "metrics",
+      "bytes": 8100,
+      "sha256": "ff735a3889098c32e69b629396b03cdbefdaa58448b62a4ce4126507f62715dc",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/bench-f1f2f4/cmd.txt",
+      "kind": "log",
+      "bytes": 176,
+      "sha256": "9b5cecfd73768796783bc5a857ec3a703cb4eb31434453843d37cc6a57ee03e7",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v2/runs/bench-f1f2f4/stdout.txt",
+      "kind": "log",
+      "bytes": 3129,
+      "sha256": "1f842a8e226e6b36f4e4eaff993da1dafb058e955484b02a23c3c46a4ecc388b",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "experiments/v2/analyze.py"
+    ],
+    "files": {
+      "experiments/v2/analyze.py": {
+        "exists": true,
+        "bytes": 21676,
+        "sha256": "e2243a3e5962f8841108aa2c7b821404a9ccf2eca5fecbdfa0422c1d757395b9"
+      },
+      "experiments/v2/bench.py": {
+        "exists": true,
+        "bytes": 18377,
+        "sha256": "add617e8e1410fda6d3b5aad98b2beb3324c6aa786ca7f54faa1c545bf479ecd"
+      },
+      "experiments/v2/eval_transfer.py": {
+        "exists": true,
+        "bytes": 5415,
+        "sha256": "29e3da52bab52c3c43955232a32bb7fdf8c713c6780be952e65f33b9ab38ce7b"
+      },
+      "experiments/v2/train_v2.py": {
+        "exists": true,
+        "bytes": 16824,
+        "sha256": "787618ff3aa6565b62c2807383237191f91c8100db901f18b3e3d95b09427ba9"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 19254,
+        "sha256": "70b021de9f6423dd2e65134fec238b8d9bab1596ed9b53f063b2ca8cfb6acdf3"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "stdout_tail": "AISS 召回一致性 ...\n\nLoading weights:   0%|          | 0/71 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 71/71 [00:00<00:00, 904.32it/s]\n模型: BiEncoder (pool=mean, layers=4)\n参数量: 45.6M  (BERT 骨干: 45.6M)\n   {'n_docs': 4313, 'n_queries': 100, 'norm_min': 0.9999998807907104, 'norm_max': 1.0000001192092896, 'note': 'encode() 输出已 L2 归一化，余弦相似度 = 内积，可直接用 IndexFlatIP', 'numpy_ms': 57.53, 'faiss_build_ms': 4.01, 'faiss_search_ms': 11.99, 'faiss_available': True, 'top5_identical': True, 'max_abs_score_diff': 2.384185791015625e-07}\n\n→ D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v2\\runs\\bench-f1f2f4\\bench.json\n"
+}

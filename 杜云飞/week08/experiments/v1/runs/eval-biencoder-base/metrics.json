@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.6645041705282669,
+  "f1": 0.651475879976872,
+  "threshold": 0.5700000000000001,
+  "auc": 0.65681251449343,
+  "model_type": "biencoder",
+  "split": "validation",
+  "n_samples": 4316,
+  "ckpt": "experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt"
+}

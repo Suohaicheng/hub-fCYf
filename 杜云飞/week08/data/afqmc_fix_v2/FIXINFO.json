@@ -1,0 +1,9 @@
+{
+  "tag": "fix_v2",
+  "threshold": 0.94,
+  "orig_rows": 34334,
+  "flipped": 284,
+  "new_pos": 10857,
+  "new_pos_rate": 31.62,
+  "note": "只把 负例 且 R1 相似度>=阈值 的样本改为正例；验证集不动"
+}

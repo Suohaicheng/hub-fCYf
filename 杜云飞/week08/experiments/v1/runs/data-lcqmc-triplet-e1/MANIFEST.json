@@ -1,0 +1,149 @@
+{
+  "run_id": "data-lcqmc-triplet-e1",
+  "status": "ok",
+  "baseline_ref": "data-lcqmc-e1",
+  "group": "dataset",
+  "dim": "loss",
+  "before": "cosine",
+  "after": "triplet",
+  "note": "关键归因实验：文档说 Triplet 在 AFQMC 输是因为正样本少，换 LCQMC 大样本应当缩小差距——这条能验证或推翻那个说法",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/train_biencoder.py --loss triplet --pool mean --num_hidden_layers 4 --epochs 1 --batch_size 32 --max_length 64 --data_dir data/lcqmc --bert_path D:/AI_learn/course-related/pretrain_models/bert-base-chinese --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\data-lcqmc-triplet-e1",
+  "script": "src/train_biencoder.py",
+  "args": [
+    "--loss",
+    "triplet",
+    "--pool",
+    "mean",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "1",
+    "--batch_size",
+    "32",
+    "--max_length",
+    "64",
+    "--data_dir",
+    "data/lcqmc",
+    "--bert_path",
+    "D:/AI_learn/course-related/pretrain_models/bert-base-chinese",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v1/runs/data-lcqmc-triplet-e1",
+  "exit_code": 0,
+  "elapsed_s": 893.6,
+  "started_at": "2026-11-24T15:31:01Z",
+  "metrics": {
+    "key": "best_val_acc",
+    "value": 0.7940240854351284
+  },
+  "metrics_all": {
+    "best_val_acc": 0.7940240854351284,
+    "last_val_acc": 0.7940240854351284,
+    "best_val_f1": 0.7939198068673139,
+    "last_val_f1": 0.7939198068673139,
+    "last_train_loss": 0.027233883688837904,
+    "epochs_ran": 1,
+    "elapsed_s": 881.820853471756
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.027233883688837904,
+      "val_acc": 0.7940240854351284,
+      "val_f1": 0.7939198068673139,
+      "threshold": 0.79,
+      "elapsed_s": 881.820853471756
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/data-lcqmc-triplet-e1/biencoder_triplet_log.json",
+      "kind": "metrics",
+      "bytes": 202,
+      "sha256": "462b694de1fdcedc44e5d9fbeea7d5156b46f938e48d35d6d61d750e98fac160",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/data-lcqmc-triplet-e1/ckpt/biencoder_triplet_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288334,
+      "sha256": "b7d4ee320c4e807df5b47607cba231e179d6fb2dbeb441e816afe70c83ef79c9",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/data-lcqmc-triplet-e1/cmd.txt",
+      "kind": "log",
+      "bytes": 371,
+      "sha256": "1def179adda7fd1f255f97476f64922dfaae8a44fb94db3c0ed6f10af7cf17e7",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/data-lcqmc-triplet-e1/stdout.txt",
+      "kind": "log",
+      "bytes": 837460,
+      "sha256": "5b2f1ea8659e3db1efa017cce7754d1d874bce9594a7d661c697abcc831c6c30",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": true,
+    "against": "code_snapshot.json",
+    "changed": [
+      "src_llm/llm_compare.py"
+    ],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19526,
+        "sha256": "e4239fed316e0b7df781a833525aae7150a2baa66ba872bdf337286da41f1fe4"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "1 | train_loss=0.0272 | val_acc=0.7940 val_f1=0.7939 threshold=0.79 | 882s\n  ✓ 新最优模型已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\data-lcqmc-triplet-e1\\ckpt\\biencoder_triplet_best.pt  (val_f1=0.7939)\n\n训练完成。最优 val_f1=0.7939\n训练日志 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\data-lcqmc-triplet-e1\\biencoder_triplet_log.json\n最优 checkpoint → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\data-lcqmc-triplet-e1\\ckpt\\biencoder_triplet_best.pt\n\n运行评估：python evaluate.py --model_type biencoder --ckpt D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\data-lcqmc-triplet-e1\\ckpt\\biencoder_triplet_best.pt\n"
+}

@@ -1,0 +1,33 @@
+{
+  "routes": {
+    "bm25": true,
+    "tfidf": false,
+    "bi4": true,
+    "bi12": false,
+    "qwen3emb": true,
+    "qwen3": false
+  },
+  "weights": {
+    "bm25": 0.3,
+    "tfidf": 0.2,
+    "bi4": 0.5,
+    "bi12": 0.4,
+    "qwen3emb": 0.6,
+    "qwen3": 0.5
+  },
+  "fusion": "cascade",
+  "rrf_k": 60,
+  "topk": 5,
+  "recall_n": 50,
+  "rerank": true,
+  "rerank_n": 20,
+  "high": 0.6,
+  "low": 0.5,
+  "fallback": {
+    "low_score": true,
+    "small_gap": true,
+    "no_lexical_overlap": true
+  },
+  "min_gap": 0.03,
+  "min_overlap": 0.1
+}

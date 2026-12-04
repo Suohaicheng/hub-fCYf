@@ -1,0 +1,1 @@
+D:\Programs\Dev\Miniconda3\envs\py312\python.exe D:\AI_learn\录播课\第八周文本匹配项目\experiments\v3_hardneg\eval_round.py --ckpt D:\AI_learn\录播课\第八周文本匹配项目\experiments\v3_hardneg\runs\R2-errors45\ckpt\biencoder_triplet_best.pt --split validation --tag R2-errors45_val --outdir D:\AI_learn\录播课\第八周文本匹配项目\experiments\v3_hardneg\runs\R2-errors45 --fixed_threshold 0.79 --do_anisotropy

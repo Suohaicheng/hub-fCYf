@@ -1,0 +1,1 @@
+D:\Programs\Dev\Miniconda3\envs\py312\python.exe src/train_biencoder.py --loss cosine --pool mean --num_hidden_layers 8 --epochs 3 --batch_size 32 --max_length 64 --bert_path D:/AI_learn/Model/bert-base-chinese --seed 42 --outdir D:\AI_learn\录播课\第八周文本匹配项目\experiments\v2\runs\h1-8l-3ep

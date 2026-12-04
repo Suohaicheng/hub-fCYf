@@ -1,0 +1,145 @@
+{
+  "run_id": "baseline-e1",
+  "status": "ok",
+  "baseline_ref": "",
+  "group": "baseline",
+  "dim": "",
+  "before": null,
+  "after": null,
+  "note": "分母：AFQMC 4 层 mean cosine 1 epoch。文档 4 层 3 epoch 是 0.6735，这里只跑 1 epoch，绝对值会低一些",
+  "cmd": "D:\\Programs\\Dev\\Miniconda3\\envs\\py312\\python.exe src/train_biencoder.py --loss cosine --pool mean --num_hidden_layers 4 --epochs 1 --batch_size 32 --max_length 64 --bert_path D:/AI_learn/course-related/pretrain_models/bert-base-chinese --seed 42 --outdir D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\baseline-e1",
+  "script": "src/train_biencoder.py",
+  "args": [
+    "--loss",
+    "cosine",
+    "--pool",
+    "mean",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "1",
+    "--batch_size",
+    "32",
+    "--max_length",
+    "64",
+    "--bert_path",
+    "D:/AI_learn/course-related/pretrain_models/bert-base-chinese",
+    "--seed",
+    "42"
+  ],
+  "outdir": "experiments/v1/runs/baseline-e1",
+  "exit_code": 0,
+  "elapsed_s": 166.5,
+  "started_at": "2026-11-24T14:16:37Z",
+  "metrics": {
+    "key": "best_val_acc",
+    "value": 0.6645041705282669
+  },
+  "metrics_all": {
+    "best_val_acc": 0.6645041705282669,
+    "last_val_acc": 0.6645041705282669,
+    "best_val_f1": 0.651475879976872,
+    "last_val_f1": 0.651475879976872,
+    "last_train_loss": 0.24276119028517826,
+    "epochs_ran": 1,
+    "elapsed_s": 156.9859275817871
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.24276119028517826,
+      "val_acc": 0.6645041705282669,
+      "val_f1": 0.651475879976872,
+      "threshold": 0.5700000000000001,
+      "elapsed_s": 156.9859275817871
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/v1/runs/baseline-e1/biencoder_cosine_log.json",
+      "kind": "metrics",
+      "bytes": 215,
+      "sha256": "de4ba2de82097da96d9a0be5f510fdb7aeb3e9eef942d85110c694e4307ad91f",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/baseline-e1/ckpt/biencoder_cosine_best.pt",
+      "kind": "ckpt",
+      "bytes": 182288398,
+      "sha256": "bea4e1d55e730de9a1648f52be1287c2cd096e9e2e3dbe449ef59e94e59c52cf",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/baseline-e1/cmd.txt",
+      "kind": "log",
+      "bytes": 338,
+      "sha256": "d264a14e039185ac5240c665addb10a2a021ce53801da3ab7528b1146eb550d3",
+      "hashed_fully": true
+    },
+    {
+      "path": "experiments/v1/runs/baseline-e1/stdout.txt",
+      "kind": "log",
+      "bytes": 204841,
+      "sha256": "241092bfd27a656b244775f6ab4d68669ed41059c79f9c8af86d12e1d81b2643",
+      "hashed_fully": true
+    }
+  ],
+  "missing_artifacts": [],
+  "code_state": {
+    "drift": false,
+    "against": "code_snapshot.json",
+    "changed": [],
+    "files": {
+      "src/analyze_badcases.py": {
+        "exists": true,
+        "bytes": 26547,
+        "sha256": "5ed55561b4264cae55ef7e45545f6f07cf1865478aadc18960a4987deb09fb85"
+      },
+      "src/compare_methods.py": {
+        "exists": true,
+        "bytes": 22206,
+        "sha256": "4dba8a67e711c4a2c6023c85ddf601a466139e21b30e3a1f414b76c43298135e"
+      },
+      "src/evaluate.py": {
+        "exists": true,
+        "bytes": 19073,
+        "sha256": "b2a011104832568fb67cc7de7ad548f1b359b1f6f9832fe7d75d2084969a588a"
+      },
+      "src/train_biencoder.py": {
+        "exists": true,
+        "bytes": 18700,
+        "sha256": "7229d1be6fc7dab7a275900b5aac291124efd191946bd69a4e95ed589ee8e6b4"
+      },
+      "src/train_crossencoder.py": {
+        "exists": true,
+        "bytes": 16077,
+        "sha256": "2b5db33df0ae54ba01335a75cf5368d91f3ebc1af17d28ac58f837db2b7066dd"
+      },
+      "src_llm/evaluate_sft.py": {
+        "exists": true,
+        "bytes": 18738,
+        "sha256": "afc07af1561f98d17e395f96a2f2bd675eaa596a5b8f4ff9ba990776a8743bf4"
+      },
+      "src_llm/llm_compare.py": {
+        "exists": true,
+        "bytes": 19003,
+        "sha256": "b3334a3a47ead0c2c21b3eb867fae9329e71f5d81a3c2a988cf438bb59cdf84a"
+      },
+      "src_llm/train_sft.py": {
+        "exists": true,
+        "bytes": 21229,
+        "sha256": "1acdd4df34f8b4b485333785e48273b51334355beeebe17f7bf9e6e466d7a97c"
+      }
+    }
+  },
+  "links": [],
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（除 data-* 外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": 42,
+    "gpu": "RTX 5050 8GB",
+    "locked": "epochs / batch_size / max_length / lr / warmup 全组一致，只有 dim 一列不同",
+    "note": "单 epoch 口径：与文档 3 epoch 的绝对数值不可直接比较，只比同口径内各组差值"
+  },
+  "stdout_tail": "                                   \nEpoch 1/1 | train_loss=0.2428 | val_acc=0.6645 val_f1=0.6515 threshold=0.57 | 157s\n  ✓ 新最优模型已保存 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\baseline-e1\\ckpt\\biencoder_cosine_best.pt  (val_f1=0.6515)\n\n训练完成。最优 val_f1=0.6515\n训练日志 → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\baseline-e1\\biencoder_cosine_log.json\n最优 checkpoint → D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\baseline-e1\\ckpt\\biencoder_cosine_best.pt\n\n运行评估：python evaluate.py --model_type biencoder --ckpt D:\\AI_learn\\录播课\\第八周文本匹配项目\\experiments\\v1\\runs\\baseline-e1\\ckpt\\biencoder_cosine_best.pt\n"
+}

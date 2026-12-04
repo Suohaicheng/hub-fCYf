@@ -1,0 +1,123 @@
+{
+  "version": 2,
+  "created_at": "2026-11-27T21:07:30.608Z",
+  "note": "补跑：src_llm/evaluate_sft.py 的 --model_path 默认值指向已失效的 D:/AI_learn/course-related/...，导致 4 条 eval-sft* 在 05:0x 全部 5s 失败（OSError: Repo id must use alphanumeric chars）。这里显式传 --model_path 重跑，run_id 加 b 后缀以保留失败记录。",
+  "caliber": {
+    "dataset": "AFQMC train 34,334 / validation 4,316（data-* / g1-* / g2-* 除外）",
+    "optimizer": "AdamW, lr=2e-5, head_lr_mult=5.0, warmup_ratio=0.1",
+    "seed": "42（B1 的 seed 组另跑 123/2024）",
+    "gpu": "RTX 5050 Laptop 8GB",
+    "locked": "除被测变量外，epochs/batch/max_length/lr 与 v1 基线一致",
+    "note": "1 epoch 与 3 epoch 数字不混表；跨数据集 ACC 必附多数类基线"
+  },
+  "runs": [
+    {
+      "run_id": "eval-sft5k-500b",
+      "group": "llm",
+      "dim": "eval_n",
+      "before": "n=200",
+      "after": "n=500",
+      "baseline_ref": "",
+      "script": "src_llm/evaluate_sft.py",
+      "args": [
+        "--model_path",
+        "D:/AI_learn/Model/Qwen2-0.5B-Instruct",
+        "--ckpt_dir",
+        "outputs/sft_adapter",
+        "--num_samples",
+        "500",
+        "--split",
+        "validation",
+        "--seed",
+        "42"
+      ],
+      "primary_key": "accuracy",
+      "expect": [
+        "sft_results.json"
+      ],
+      "timeout": 2400,
+      "note": "5K LoRA 3ep，500 条重评"
+    },
+    {
+      "run_id": "eval-sft1k-500b",
+      "group": "llm",
+      "dim": "eval_n",
+      "before": "n=100",
+      "after": "n=500",
+      "baseline_ref": "",
+      "script": "src_llm/evaluate_sft.py",
+      "args": [
+        "--model_path",
+        "D:/AI_learn/Model/Qwen2-0.5B-Instruct",
+        "--ckpt_dir",
+        "experiments/v1/runs/sft-lora-1k/sft_adapter",
+        "--num_samples",
+        "500",
+        "--split",
+        "validation",
+        "--seed",
+        "42"
+      ],
+      "primary_key": "accuracy",
+      "expect": [
+        "sft_results.json"
+      ],
+      "timeout": 2400,
+      "note": "1K LoRA 1ep，500 条重评（v1 只有 100 条 acc=0.38）"
+    },
+    {
+      "run_id": "eval-sft100b",
+      "group": "sft",
+      "dim": "",
+      "before": "",
+      "after": "",
+      "baseline_ref": "e4-sft100",
+      "script": "src_llm/evaluate_sft.py",
+      "args": [
+        "--model_path",
+        "D:/AI_learn/Model/Qwen2-0.5B-Instruct",
+        "--ckpt_dir",
+        "experiments/v2/runs/e4-sft100/sft_adapter",
+        "--num_samples",
+        "200",
+        "--split",
+        "validation",
+        "--seed",
+        "42"
+      ],
+      "primary_key": "accuracy",
+      "expect": [
+        "sft_results.json"
+      ],
+      "timeout": 1800,
+      "note": "E4：100 条 LoRA 的评估"
+    },
+    {
+      "run_id": "eval-sft500b",
+      "group": "sft",
+      "dim": "",
+      "before": "",
+      "after": "",
+      "baseline_ref": "e4-sft500",
+      "script": "src_llm/evaluate_sft.py",
+      "args": [
+        "--model_path",
+        "D:/AI_learn/Model/Qwen2-0.5B-Instruct",
+        "--ckpt_dir",
+        "experiments/v2/runs/e4-sft500/sft_adapter",
+        "--num_samples",
+        "200",
+        "--split",
+        "validation",
+        "--seed",
+        "42"
+      ],
+      "primary_key": "accuracy",
+      "expect": [
+        "sft_results.json"
+      ],
+      "timeout": 1800,
+      "note": "E4：500 条 LoRA 的评估"
+    }
+  ]
+}
