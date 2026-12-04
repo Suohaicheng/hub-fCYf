@@ -1,0 +1,80 @@
+{
+  "method": "biencoder_triplet",
+  "argv": [
+    ".\\biencoder\\train.py",
+    "--loss",
+    "triplet",
+    "--pool",
+    "max"
+  ],
+  "args": {
+    "bert_path": "E:\\some-prj\\badou-ai\\pretrained-models\\bert-base-chinese",
+    "data_dir": "E:\\some-prj\\badou-ai\\hub-fCYf\\索海铖\\week08\\data\\lcqmc",
+    "loss": "triplet",
+    "pool": "max",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "time": "2026-12-03 20:06:25",
+    "torch": "2.13.0+cu132",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "transformers": "4.54.1"
+  },
+  "params": 45564672,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.055624,
+      "epoch_time_s": 135.7,
+      "val_acc": 0.68723,
+      "val_f1_weighted": 0.687228,
+      "val_f1_pos": 0.686482,
+      "threshold": 0.97,
+      "lr": 1.4810810810810811e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.00986,
+      "epoch_time_s": 142.8,
+      "val_acc": 0.686321,
+      "val_f1_weighted": 0.685557,
+      "val_f1_pos": 0.670092,
+      "threshold": 0.97,
+      "lr": 7.4054054054054055e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.007497,
+      "epoch_time_s": 145.9,
+      "val_acc": 0.690525,
+      "val_f1_weighted": 0.689567,
+      "val_f1_pos": 0.67236,
+      "threshold": 0.97,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 428.8,
+  "finished": true,
+  "train_elapsed_s": 424.4,
+  "best_epoch": 3,
+  "best_val_f1": 0.6896,
+  "threshold": 0.97,
+  "ckpt": "E:\\some-prj\\badou-ai\\hub-fCYf\\索海铖\\week08\\outputs\\checkpoints\\biencoder_triplet_best.pt",
+  "peak_gpu_mb": 1812.3
+}

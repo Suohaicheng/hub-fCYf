@@ -1,0 +1,74 @@
+{
+  "method": "crossencoder",
+  "argv": [
+    ".\\crossencoder\\train.py"
+  ],
+  "args": {
+    "bert_path": "E:\\some-prj\\badou-ai\\pretrained-models\\bert-base-chinese",
+    "data_dir": "E:\\some-prj\\badou-ai\\hub-fCYf\\索海铖\\week08\\data\\lcqmc",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 0,
+    "tag": "",
+    "select_metric": "weighted_f1",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "time": "2026-12-02 23:18:39",
+    "torch": "2.13.0+cu132",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "transformers": "4.54.1"
+  },
+  "params": 45566210,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.387969,
+      "epoch_time_s": 156.0,
+      "val_acc": 0.776755,
+      "val_f1_weighted": 0.776044,
+      "val_f1_pos": 0.788687,
+      "train_acc": 0.815633,
+      "lr": 1.481247532570075e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.241925,
+      "epoch_time_s": 159.9,
+      "val_acc": 0.794592,
+      "val_f1_weighted": 0.793598,
+      "val_f1_pos": 0.807946,
+      "train_acc": 0.9015,
+      "lr": 7.406237662850375e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.188862,
+      "epoch_time_s": 160.0,
+      "val_acc": 0.798228,
+      "val_f1_weighted": 0.797711,
+      "val_f1_pos": 0.807958,
+      "train_acc": 0.924967,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 481.6,
+  "finished": true,
+  "train_elapsed_s": 475.9,
+  "best_epoch": 3,
+  "best_select_metric": "weighted_f1",
+  "best_value": 0.7977,
+  "ckpt": "E:\\some-prj\\badou-ai\\hub-fCYf\\索海铖\\week08\\outputs\\checkpoints\\crossencoder_best.pt",
+  "peak_gpu_mb": 1446.6
+}
