@@ -1,0 +1,85 @@
+{
+  "method": "crossencoder_hardneg",
+  "argv": [
+    "crossencoder/train.py",
+    "--data_dir",
+    "data/bq_corpus_hard",
+    "--epochs",
+    "3",
+    "--num_hidden_layers",
+    "4",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42",
+    "--tag",
+    "hardneg"
+  ],
+  "args": {
+    "bert_path": "F:\\flm\\hub-fCYf\\樊黎明\\week08\\roberta",
+    "data_dir": "data/bq_corpus_hard",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 0,
+    "tag": "hardneg",
+    "select_metric": "weighted_f1",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-12-02 08:17:56",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "transformers": "4.57.6"
+  },
+  "params": 73600002,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.402357,
+      "epoch_time_s": 8241.3,
+      "val_acc": 0.497796,
+      "val_f1_weighted": 0.330887,
+      "val_f1_pos": 0.0,
+      "train_acc": 0.84085,
+      "lr": 1.4814814814814815e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.361893,
+      "epoch_time_s": 8306.0,
+      "val_acc": 0.497796,
+      "val_f1_weighted": 0.330887,
+      "val_f1_pos": 0.0,
+      "train_acc": 0.87535,
+      "lr": 7.4074074074074075e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.340163,
+      "epoch_time_s": 8260.7,
+      "val_acc": 0.496636,
+      "val_f1_weighted": 0.337234,
+      "val_f1_pos": 0.01543,
+      "train_acc": 0.875825,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 24809.3,
+  "finished": true,
+  "train_elapsed_s": 24808.0,
+  "best_epoch": 3,
+  "best_select_metric": "weighted_f1",
+  "best_value": 0.3372,
+  "ckpt": "F:\\flm\\hub-fCYf\\樊黎明\\week08\\outputs\\checkpoints\\crossencoder_hardneg_best.pt",
+  "peak_gpu_mb": 0.0
+}

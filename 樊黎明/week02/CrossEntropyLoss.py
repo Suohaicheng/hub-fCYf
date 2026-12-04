@@ -42,7 +42,6 @@ def evaluate(model):
         
     accuracy = correct / total
     print(f"测试集准确率: {accuracy:.4f} ({correct}/{total})")
-    category_set={}
      # 可选：打印样本分布（调试用）
     category_set = {}
     for y_item in y:

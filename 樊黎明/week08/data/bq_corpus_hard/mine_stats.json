@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "tools/mine_hard_negatives.py",
+    "--ckpt",
+    "outputs/checkpoints/biencoder_cosine_best.pt",
+    "--data_dir",
+    "data/bq_corpus",
+    "--out_dir",
+    "data/bq_corpus_hard",
+    "--top_k",
+    "30",
+    "--hard_per_query",
+    "3"
+  ],
+  "args": {
+    "ckpt": "outputs/checkpoints/biencoder_cosine_best.pt",
+    "bert_path": null,
+    "data_dir": "data/bq_corpus",
+    "out_dir": "data/bq_corpus_hard",
+    "top_k": 30,
+    "hard_per_query": 3,
+    "min_score": 0.0,
+    "dup_thr": 0.8,
+    "max_length": null,
+    "batch_size": 64,
+    "limit": 0,
+    "seed": 42,
+    "device": null
+  },
+  "train_file": "data\\bq_corpus\\train_sample_10k.jsonl",
+  "train_rows": 10000,
+  "unique_queries": 7157,
+  "pool_size": 12359,
+  "mined_pairs": 30000,
+  "avg_hard_per_query": 3.0,
+  "skipped_near_dup": 291,
+  "skipped_by_min_score": 0,
+  "score": {
+    "min": 0.437,
+    "mean": 0.8953,
+    "max": 0.9999
+  },
+  "elapsed_s": 201.9
+}

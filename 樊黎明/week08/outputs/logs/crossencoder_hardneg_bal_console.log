@@ -1,0 +1,17 @@
+设备: cpu
+BERT 层数: 4  Epochs: 3  Batch size: 32
+
+DataLoader 构建中...
+  [平衡采样] 正 4986 + 负 4986 = 9972 条（原训练集正 4986 / 负 35014）
+  train :   9,972 条,   312 batch
+  val   :   8,620 条,   270 batch
+  test  :   8,620 条,   270 batch
+
+构建模型...
+模型: CrossEncoder (layers=4)
+参数量: 73.6M  (BERT 骨干: 73.6M)
+总训练步数: 936  Warmup 步数: 93
+Epoch 1/3 | train_loss=0.6968 train_acc=0.5229 | val_acc=0.5229 val_f1=0.4914 val_f1_pos=0.6186 | 2503s
+  ✓ 新最优模型已保存 → F:\flm\hub-fCYf\樊黎明\week08\outputs\checkpoints\crossencoder_hardneg_bal_best.pt  (pos_f1=0.6186)
+Epoch 2/3 | train_loss=0.6729 train_acc=0.5799 | val_acc=0.5079 val_f1=0.4699 val_f1_pos=0.6124 | 2405s
+Epoch 3/3 | train_loss=0.6450 train_acc=0.6231 | val_acc=0.5006 val_f1=0.4717 val_f1_pos=0.5960 | 2395s
