@@ -1,0 +1,57 @@
+{
+  "run": "cross_macbert",
+  "config": {
+    "run": "cross_macbert",
+    "task": "crossencoder",
+    "loss": "cross_entropy",
+    "base_model_alias": "macbert",
+    "base_model": "hfl/chinese-macbert-base",
+    "model_dir": "/Users/lijiran/Downloads/第八周 匹配任务/week8-文本匹配/homework/models/chinese-macbert-base",
+    "layers": 4,
+    "epochs": 2,
+    "batch_size": 64,
+    "max_length": 128,
+    "lr": 3e-05,
+    "head_lr_mult": 5.0,
+    "seed": 42,
+    "grad_accum": 1,
+    "train_limit": null,
+    "dataset": "lcqmc",
+    "device": "auto",
+    "torch": "2.14.1",
+    "params": 45566210
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.351197,
+      "train_accuracy": 0.833567,
+      "epoch_time_s": 147.0,
+      "val_accuracy": 0.78414,
+      "val_f1_weighted": 0.782005,
+      "val_f1_pos": 0.803597,
+      "val_auc": 0.88626,
+      "lr": 1.66508875739645e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.222857,
+      "train_accuracy": 0.910767,
+      "epoch_time_s": 136.9,
+      "val_accuracy": 0.803454,
+      "val_f1_weighted": 0.802932,
+      "val_f1_pos": 0.813094,
+      "val_auc": 0.898661,
+      "lr": 0.0
+    }
+  ],
+  "summary": {
+    "best_epoch": 2,
+    "best_select_metric": "weighted_f1",
+    "best_value": 0.802932,
+    "ckpt": "/Users/lijiran/Downloads/第八周 匹配任务/week8-文本匹配/homework/outputs/checkpoints/cross_macbert_best.pt",
+    "params": 45566210,
+    "total_train_s": 283.9
+  },
+  "wall_time_s": 290.9
+}

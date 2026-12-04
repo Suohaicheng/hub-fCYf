@@ -1,0 +1,14 @@
+{
+  "device": "mps",
+  "n_docs": 2000,
+  "n_queries": 100,
+  "bi_docs_per_s": 1555.7,
+  "bi_ms_per_doc": 0.64,
+  "bi_query_latency_ms": 45.62,
+  "bi_index_10k_s": 6.4,
+  "bi_index_1m_h": 0.18,
+  "cross_pairs_per_s": 517.9,
+  "cross_ms_per_pair": 1.93,
+  "cross_100_pairs_s": 0.19,
+  "cross_10k_pairs_s": 19.3
+}
