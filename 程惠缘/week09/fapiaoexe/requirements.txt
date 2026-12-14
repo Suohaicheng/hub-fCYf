@@ -1,0 +1,23 @@
+# 核心依赖
+langchain>=1.0
+langchain-ollama
+langchain-openai
+langchain-core
+python-dotenv
+
+# 工具依赖
+openpyxl
+pypdf
+pdfplumber
+chinesecalendar
+Pillow
+
+# GUI：拖拽上传（Tkinter 原生不支持系统拖拽）+ PDF 缩略图/放大预览
+tkinterdnd2
+pymupdf
+
+# 可选：扫描型 PDF 的 OCR（pymupdf 已在上面；rapidocr 体积较大，需要时再装）
+# rapidocr-onnxruntime
+
+# 打包
+pyinstaller

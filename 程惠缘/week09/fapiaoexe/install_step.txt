@@ -1,0 +1,1 @@
+pyinstaller --noconfirm --onefile --windowed --name InvoiceAssistant --add-data "invoice_tools/templates;invoice_tools/templates" --collect-all tkinterdnd2 --collect-all pymupdf gui.py
