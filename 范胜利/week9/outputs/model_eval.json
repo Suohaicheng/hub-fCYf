@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-11 22:21:44",
+  "device": "cpu",
+  "params": 2844288,
+  "vocab_size": 5384,
+  "layers": 4,
+  "d_model": 192,
+  "model": {
+    "rows": 200,
+    "answer_tokens": 5789,
+    "token_accuracy": 0.03575747106581448,
+    "first_token_accuracy": 0.035,
+    "loss": 8.161626196706576,
+    "ppl": 3503.8799713104554
+  },
+  "generation": {
+    "n": 30,
+    "exact_match": 0.0,
+    "latency_ms_p50": 79.0,
+    "latency_ms_p95": 196.5,
+    "samples": [
+      {
+        "instruction": "提供一个分类任务，让GPT确定一个人是否已经完成大学教育。 年龄：28 学位：硕士 工作：没有",
+        "reference": "基于提供的年龄和学位，GPT可以确定这个人已经完成大学教育。",
+        "prediction": "198，工作是一个人。"
+      },
+      {
+        "instruction": "将以下句子转换为被动语态。 句子： Tom 发现了一份工作。",
+        "reference": "一份工作被Tom发现了。",
+        "prediction": "Tom Alexin，它是一个简单的工作经历和工程师。"
+      },
+      {
+        "instruction": "创建一个简单的待办事项清单。 1. 水果店购买水果。 2. 向朋友回复电子邮件。 3. 洗衣服",
+        "reference": "待办事项清单：，1. 购买水果，2. 回复朋友的邮件，3. 洗衣服",
+        "prediction": "1. 洗衣服，3. 给朋友打电话"
+      },
+      {
+        "instruction": "给定两个数，判断它们是否互质。 数字1：12，数字2：25",
+        "reference": "数字1和数字2不互质，因为它们都可以被5整除。",
+        "prediction": "数字1和数字2的互质，互质能是自身体健康。"
+      },
+      {
+        "instruction": "给定一组数据，判断其中是否存在异常值。 数据组：1,2,3,4,5,6,1000",
+        "reference": "是，数据组中的1000是异常值。",
+        "prediction": "是一个存在异数的密码，因为它们可以被1和20之间的所有奇数字。"
+      },
+      {
+        "instruction": "根据给定的文本创建一个摘要，提取最重要的信息。 文本:某篇新闻报道，包含1000个单词。",
+        "reference": "文本: 某篇新闻报道，包含1000个单词。，摘要: 没有足够的信息来提取摘要。",
+        "prediction": "新闻报道：，10个单词\"在200字的信息技术开始人民币。"
+      },
+      {
+        "instruction": "提供两个数，求它们的乘积。 数1： 246 数2： 38",
+        "reference": "数1和数2的乘积为 9348。",
+        "prediction": "数1和数2的乘积为48。"
+      },
+      {
+        "instruction": "提供一个数字列表，返回其中最大和最小数的差值。 数字列表: [3, 7, 14, 2, 9]",
+        "reference": "最大数是14，最小数是2，它们的差是12。因此数字列表[3, 7, 14, 2, 9]的最大和最小数的差是12。",
+        "prediction": "最大的差值为9。"
+      },
+      {
+        "instruction": "计算以下算式。 (8 * 4) / (2 + 6)",
+        "reference": "答案为 1。",
+        "prediction": "算式的计算结果为 15。"
+      },
+      {
+        "instruction": "给定两个数值，计算它们的平均值并显示结果。 第一个数值: 24 第二个数值： 36",
+        "reference": "这两个数值的平均值是30。",
+        "prediction": "这两个数的平均值为 15。"
+      }
+    ]
+  },
+  "agent": {
+    "cases": [
+      {
+        "query": "计算 23、45、67、89、12 的平均数和标准差",
+        "passed": true,
+        "elapsed_ms": 6.7,
+        "tools_used": [
+          "calculator"
+        ],
+        "answer": "**计算结果**\n- `avg(23, 45, 67, 89, 12)` = **47.2**\n- `std(23, 45, 67, 89, 12)` = **28.1737**",
+        "warnings": [],
+        "model_only_passed": false,
+        "model_only_answer": "25.8。"
+      },
+      {
+        "query": "统计这段话有多少字：人工智能正在改变我们的工作方式。",
+        "passed": true,
+        "elapsed_ms": 1.1,
+        "tools_used": [
+          "text_stats"
+        ],
+        "answer": "**文本统计**\n\n共 **16** 个字符（去空白 **16**），其中中文 **15** 字、英文单词 **0** 个、数字 **0** 个；1 行、1 句。高频字符：“工”×2、“人”×1、“智”×1、“能”×1、“正”×1。",
+        "warnings": [],
+        "model_only_passed": false,
+        "model_only_answer": "我们的工作人员是一个可能的工程师，他们在195年。"
+      },
+      {
+        "query": "介绍一下杭州",
+        "passed": true,
+        "elapsed_ms": 134.6,
+        "tools_used": [
+          "knowledge_search",
+          "local_lm"
+        ],
+        "answer": "**知识库依据**\n- [K1]《杭州城市介绍》：杭州是浙江省省会，位于中国东南沿海、钱塘江下游，是长三角重要的中心城市。杭州以西湖闻名，拥有西湖文化景观、中国大运河（杭州段）等世界文化遗产。历史上南宋曾定都临安，今天的杭州也是数字经济、电子商务和创新创业的重要城市，知名企业包括阿里巴巴等。\n\n**模型输出校验**\n\n`local_lm` 的回答与工具结果/知识库资料不一致（与检索资料没有足够的可核对交集），已自动隐藏，避免把幻觉写进最终答案。",
+        "warnings": [],
+        "model_only_passed": false,
+        "model_only_answer": "北京的高铁塔是海淀区，高速128米。"
+      },
+      {
+        "query": "请解释一下什么是 NLP",
+        "passed": true,
+        "elapsed_ms": 93.7,
+        "tools_used": [
+          "knowledge_search",
+          "local_lm"
+        ],
+        "answer": "**知识库依据**\n- [K1]《自然语言处理 NLP》：NLP 是 Natural Language Processing 的缩写，中文叫自然语言处理，是人工智能与语言学的交叉领域。它研究如何让计算机理解、分析、生成人类语言，典型任务包括分词、词性标注、命名实体识别、机器翻译、文本分类、信息抽取、问答和对话。大语言模型是近年来 NLP 的重要技术路线。\n\n**模型输出校验**\n\n`local_lm` 的回答与工具结果/知识库资料不一致（与检索资料没有足够的可核对交集），已自动隐藏，避免把幻觉写进最终答案。",
+        "warnings": [],
+        "model_only_passed": false,
+        "model_only_answer": "NLP是一个NA的世界上最遥远的岛屿之一。"
+      },
+      {
+        "query": "计算 200 打 8 折后的价格，并用一句话说明",
+        "passed": true,
+        "elapsed_ms": 77.3,
+        "tools_used": [
+          "calculator",
+          "local_lm"
+        ],
+        "answer": "**计算结果：160**\n\n`200 * 0.8`\n\n**模型输出校验**\n\n`local_lm` 的回答与工具结果/知识库资料不一致（没有包含计算器给出的结果），已自动隐藏，避免把幻觉写进最终答案。",
+        "warnings": [],
+        "model_only_passed": false,
+        "model_only_answer": "\"30 折扣后的价格为25。"
+      }
+    ],
+    "passed": 5,
+    "model_only_passed": 0,
+    "total": 5
+  }
+}

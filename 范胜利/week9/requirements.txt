@@ -1,0 +1,3 @@
+# 仅模型推理需要 PyTorch；计算器/统计/知识库/Agent 循环/Web 均为标准库。
+# 已在 Python 3.12 + torch 2.2.2（macOS CPU）验证；Python 3.9–3.12 均可。
+torch==2.2.2

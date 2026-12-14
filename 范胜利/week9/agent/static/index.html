@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>week9 · 工具型 Agent</title>
+<style>
+  :root {
+    --bg: #0a0f1d;
+    --panel: #111a2e;
+    --panel-2: #162139;
+    --line: rgba(150, 170, 210, .14);
+    --ink: #e9eefb;
+    --muted: #8e9bb8;
+    --faint: #5d6a86;
+    --blue: #7c9cff;
+    --green: #5ee0b5;
+    --amber: #ffcc66;
+    --pink: #ff7aa2;
+    --red: #ff6b6b;
+    --radius: 18px;
+    --mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo, monospace;
+    --sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(124, 156, 255, .14), transparent 60%),
+      radial-gradient(800px 500px at -10% 100%, rgba(94, 224, 181, .08), transparent 60%),
+      var(--bg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, textarea { font: inherit; }
+  button { cursor: pointer; }
+  .app {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    height: 100vh;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 18px;
+    gap: 18px;
+  }
+  .sidebar {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(22, 33, 57, .92), rgba(13, 21, 38, .92));
+    border-radius: 24px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue), #5b6ef0);
+    display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 700; color: #081020;
+    box-shadow: 0 8px 24px rgba(124, 156, 255, .35);
+  }
+  .brand h1 { font-size: 17px; margin: 0; letter-spacing: .2px; }
+  .brand p { margin: 3px 0 0; font-size: 11px; color: var(--muted); letter-spacing: .8px; text-transform: uppercase; }
+  .section-label {
+    font-size: 11px; color: var(--faint); letter-spacing: 1.4px;
+    text-transform: uppercase; margin: 0 0 10px;
+  }
+  .status {
+    border: 1px solid var(--line);
+    background: rgba(10, 15, 29, .5);
+    border-radius: 16px; padding: 14px;
+  }
+  .status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(255, 204, 102, .12); }
+  .dot.ok { background: var(--green); box-shadow: 0 0 0 4px rgba(94, 224, 181, .12); }
+  .dot.bad { background: var(--red); box-shadow: 0 0 0 4px rgba(255, 107, 107, .12); }
+  .status-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .status-sub { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .model-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .stat { background: rgba(255, 255, 255, .03); border-radius: 10px; padding: 8px 10px; }
+  .stat b { display: block; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+  .stat span { font-size: 10px; color: var(--faint); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tool-chip {
+    font-family: var(--mono); font-size: 10px; color: #b9c6e4;
+    border: 1px solid var(--line); background: rgba(124, 156, 255, .06);
+    padding: 4px 7px; border-radius: 7px;
+  }
+  .flow { display: grid; gap: 8px; }
+  .flow-step { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .flow-num {
+    flex: none; width: 20px; height: 20px; border-radius: 6px;
+    display: grid; place-items: center; font-family: var(--mono); font-size: 10px;
+    color: var(--blue); background: rgba(124, 156, 255, .1); border: 1px solid rgba(124, 156, 255, .2);
+  }
+  .flow-step b { color: var(--ink); font-weight: 500; }
+  .examples { display: grid; gap: 7px; }
+  .example {
+    text-align: left; border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(255, 255, 255, .025); color: var(--ink);
+    padding: 10px 11px; transition: .18s ease;
+  }
+  .example:hover { border-color: rgba(124, 156, 255, .5); background: rgba(124, 156, 255, .08); transform: translateY(-1px); }
+  .example b { display: block; font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+  .example span { display: block; color: var(--faint); font-size: 10px; font-family: var(--mono); }
+  .sidebar-footer { margin-top: auto; font-size: 10px; color: var(--faint); line-height: 1.6; border-top: 1px solid var(--line); padding-top: 14px; }
+  .main {
+    min-width: 0; display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: linear-gradient(180deg, rgba(17, 26, 46, .78), rgba(10, 15, 29, .9));
+    overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 22px; border-bottom: 1px solid var(--line); gap: 12px;
+    background: rgba(10, 15, 29, .35);
+  }
+  .topbar h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .2px; }
+  .topbar p { margin: 3px 0 0; font-size: 11px; color: var(--faint); }
+  .top-actions { display: flex; gap: 8px; }
+  .ghost-btn {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    border-radius: 9px; padding: 7px 10px; font-size: 11px; transition: .18s;
+  }
+  .ghost-btn:hover { color: var(--ink); border-color: rgba(124, 156, 255, .45); }
+  .chat { flex: 1; overflow-y: auto; padding: 24px 22px 12px; scroll-behavior: smooth; }
+  .msg { display: flex; gap: 12px; margin-bottom: 22px; animation: rise .28s ease both; }
+  .msg.user { flex-direction: row-reverse; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .avatar {
+    flex: none; width: 32px; height: 32px; border-radius: 10px;
+    display: grid; place-items: center; font-family: var(--mono); font-size: 11px;
+    border: 1px solid var(--line); color: var(--blue); background: rgba(124, 156, 255, .08);
+  }
+  .user .avatar { color: var(--amber); background: rgba(255, 204, 102, .08); border-color: rgba(255, 204, 102, .2); }
+  .bubble-wrap { min-width: 0; max-width: min(820px, 88%); }
+  .user .bubble-wrap { display: flex; flex-direction: column; align-items: flex-end; }
+  .meta-line { font-size: 10px; color: var(--faint); margin: 0 0 6px 2px; display: flex; gap: 8px; align-items: center; }
+  .bubble {
+    border: 1px solid var(--line); border-radius: 16px; border-top-left-radius: 5px;
+    padding: 13px 15px; background: rgba(255, 255, 255, .035);
+    font-size: 13.5px; line-height: 1.75; word-break: break-word;
+  }
+  .user .bubble {
+    border-top-left-radius: 16px; border-top-right-radius: 5px;
+    background: rgba(124, 156, 255, .1); border-color: rgba(124, 156, 255, .22);
+  }
+  .bubble p { margin: 0 0 9px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble strong { color: #fff; font-weight: 600; }
+  .bubble code {
+    font-family: var(--mono); font-size: 11.5px; color: #c9d6ff;
+    background: rgba(124, 156, 255, .1); border: 1px solid rgba(124, 156, 255, .14);
+    padding: 1px 5px; border-radius: 5px;
+  }
+  .bubble ul { margin: 6px 0; padding-left: 18px; }
+  .bubble li { margin: 3px 0; }
+  .bubble blockquote {
+    margin: 10px 0 0; padding: 8px 10px; border-left: 2px solid var(--faint);
+    color: var(--muted); font-size: 11.5px; background: rgba(255, 255, 255, .02);
+  }
+  .welcome { max-width: 700px; }
+  .welcome h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.3px; }
+  .welcome .lead { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 0 16px; }
+  .caps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cap {
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    background: rgba(255, 255, 255, .02);
+  }
+  .cap b { display: block; font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+  .cap span { font-size: 10.5px; color: var(--faint); line-height: 1.5; display: block; }
+  .trace { margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: rgba(10, 15, 29, .45); }
+  .trace summary {
+    cursor: pointer; list-style: none; padding: 9px 12px; font-size: 11px; color: var(--muted);
+    display: flex; align-items: center; gap: 8px; user-select: none;
+  }
+  .trace summary::-webkit-details-marker { display: none; }
+  .trace summary:hover { color: var(--ink); }
+  .trace summary .chev { transition: .2s; color: var(--faint); }
+  .trace[open] summary .chev { transform: rotate(90deg); }
+  .trace-body { border-top: 1px solid var(--line); padding: 10px 12px 12px; }
+  .step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-bottom: 1px dashed rgba(150, 170, 210, .1); }
+  .step:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .step-icon {
+    width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 10px; color: var(--blue);
+    background: rgba(124, 156, 255, .08); border: 1px solid rgba(124, 156, 255, .18);
+  }
+  .step-head { display: flex; flex-wrap: wrap; gap: 7px; align-items: baseline; }
+  .step-head b { font-family: var(--mono); font-size: 10.5px; color: #c9d6ff; font-weight: 500; }
+  .step-head span { font-size: 10px; color: var(--faint); }
+  .step-thought { font-size: 10.5px; color: var(--muted); margin: 2px 0 4px; line-height: 1.5; }
+  .step-pre {
+    margin: 4px 0 0; font-family: var(--mono); font-size: 10px; color: #aab8d6;
+    white-space: pre-wrap; word-break: break-word; line-height: 1.55;
+    background: rgba(255, 255, 255, .02); border-radius: 6px; padding: 6px 8px;
+    max-height: 120px; overflow: auto;
+  }
+  .ok { color: var(--green); }
+  .fail { color: var(--red); }
+  .warn {
+    margin-top: 8px; font-size: 10.5px; color: var(--amber);
+    background: rgba(255, 204, 102, .06); border: 1px solid rgba(255, 204, 102, .16);
+    border-radius: 8px; padding: 7px 9px;
+  }
+  .typing { display: inline-flex; gap: 5px; align-items: center; padding: 4px 2px; }
+  .typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .composer { padding: 12px 20px 16px; border-top: 1px solid var(--line); background: rgba(10, 15, 29, .5); }
+  .composer-inner {
+    border: 1px solid var(--line); border-radius: 15px; background: rgba(255, 255, 255, .03);
+    padding: 10px 10px 8px 14px; transition: .18s;
+  }
+  .composer-inner:focus-within { border-color: rgba(124, 156, 255, .5); box-shadow: 0 0 0 3px rgba(124, 156, 255, .08); }
+  .composer textarea {
+    width: 100%; min-height: 42px; max-height: 160px; resize: none; border: 0; outline: 0;
+    background: transparent; color: var(--ink); font-size: 13.5px; line-height: 1.6;
+  }
+  .composer textarea::placeholder { color: var(--faint); }
+  .composer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .hint { font-size: 10px; color: var(--faint); }
+  .send {
+    width: 34px; height: 34px; border: 0; border-radius: 10px; color: #07101f;
+    background: linear-gradient(135deg, var(--blue), #92b0ff);
+    display: grid; place-items: center; transition: .18s; box-shadow: 0 6px 18px rgba(124, 156, 255, .25);
+  }
+  .send:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .send:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .send svg { width: 16px; height: 16px; }
+  .notice { font-size: 11px; color: var(--red); padding: 8px 20px 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; padding: 10px; gap: 10px; height: auto; }
+    .sidebar { border-radius: 18px; padding: 16px; max-height: none; }
+    .flow, .sidebar-footer { display: none; }
+    .main { height: calc(100vh - 330px); min-height: 520px; border-radius: 18px; }
+    .examples { grid-template-columns: 1fr 1fr; }
+    .bubble-wrap { max-width: 92%; }
+    .caps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">W9</div>
+      <div>
+        <h1>工具型 Agent</h1>
+        <p>model as a tool · week9</p>
+      </div>
+    </div>
+
+    <section>
+      <p class="section-label">Runtime</p>
+      <div class="status">
+        <div class="status-row">
+          <div class="status-title"><span class="dot" id="statusDot"></span><span id="statusTitle">检查中…</span></div>
+          <span class="tool-chip" id="plannerChip">rules</span>
+        </div>
+        <p class="status-sub" id="statusSub">正在读取本地模型与工具状态。</p>
+        <div class="model-stats">
+          <div class="stat"><b id="statParams">—</b><span>参数量</span></div>
+          <div class="stat"><b id="statVocab">—</b><span>字表</span></div>
+        </div>
+        <div class="tools" id="toolChips"></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Agent loop</p>
+      <div class="flow">
+        <div class="flow-step"><span class="flow-num">1</span><div><b>理解</b> · 识别计算 / 统计 / 知识 / 生成意图</div></div>
+        <div class="flow-step"><span class="flow-num">2</span><div><b>规划</b> · 选择工具，生成结构化参数</div></div>
+        <div class="flow-step"><span class="flow-num">3</span><div><b>观察</b> · 读取结果，检查是否足够</div></div>
+        <div class="flow-step"><span class="flow-num">4</span><div><b>作答</b> · 保留精确数字与知识库引用</div></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-label">Try these</p>
+      <div class="examples" id="examples">
+        <button class="example" data-q="计算 23、45、67、89、12 的平均数和标准差"><b>精确计算</b><span>calculator</span></button>
+        <button class="example" data-q="统计这段话有多少字：人工智能正在改变我们的工作方式。"><b>文本统计</b><span>text_stats</span></button>
+        <button class="example" data-q="介绍一下杭州"><b>知识库检索</b><span>knowledge_search</span></button>
+        <button class="example" data-q="请解释一下什么是 NLP"><b>模型问答</b><span>local_lm</span></button>
+        <button class="example" data-q="计算 200 打 8 折后的价格，并用一句话说明"><b>组合任务</b><span>calculator → local_lm</span></button>
+      </div>
+    </section>
+
+    <div class="sidebar-footer">
+      第 5 周训练的字符级 SFT 模型，在第 9 周成为一个可被调用的工具。<br>
+      模型推理在本机完成，默认只监听 127.0.0.1。
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2>Agent Console</h2>
+        <p>规划 → 工具 → 观察 → 回答，每一步都可检查</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="healthBtn">健康检查</button>
+        <button class="ghost-btn" id="clearBtn">清空</button>
+      </div>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="msg assistant">
+        <div class="avatar">AI</div>
+        <div class="bubble-wrap welcome">
+          <div class="meta-line"><span>week9 agent</span><span>·</span><span>ready</span></div>
+          <div class="bubble">
+            <h3>把模型放进工具箱，而不是让它包办一切。</h3>
+            <p class="lead">我会先判断问题需要什么：精确计算交给计算器，字数统计交给统计工具，事实性内容先查本地知识库，开放语言任务再调用第 5 周训练的 SFT 小模型。你可以展开每条回答下的轨迹，看到我实际调用了什么。</p>
+            <div class="caps">
+              <div class="cap"><b>∑ calculator</b><span>四则运算、平均数、标准差、折扣、百分比</span></div>
+              <div class="cap"><b>字 text_stats</b><span>字符、中文、英文词、句子、高频字</span></div>
+              <div class="cap"><b>⌕ knowledge_search</b><span>BM25 检索 14 条本地资料，带引用</span></div>
+              <div class="cap"><b>◈ local_lm</b><span>week5 · 284 万参数 Transformer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice" id="notice" hidden></div>
+    <div class="composer">
+      <div class="composer-inner">
+        <label class="sr" for="input">输入问题</label>
+        <textarea id="input" rows="1" maxlength="2000" placeholder="问点什么，例如：计算 12 和 35 的平均数"></textarea>
+        <div class="composer-bar">
+          <span class="hint">Enter 发送 · Shift + Enter 换行 · 轨迹可展开</span>
+          <button class="send" id="sendBtn" aria-label="发送">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const chat = $('chat');
+const input = $('input');
+const sendBtn = $('sendBtn');
+let busy = false;
+let health = null;
+
+const TOOL_ICON = { calculator: '∑', text_stats: '字', knowledge_search: '⌕', local_lm: '◈' };
+const TOOL_NAME = { calculator: '计算器', text_stats: '文本统计', knowledge_search: '知识库', local_lm: 'SFT 小模型' };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function md(text) {
+  let s = esc(text || '');
+  s = s.replace(/^### (.+)$/gm, '<strong>$1</strong>');
+  s = s.replace(/^## (.+)$/gm, '<strong>$1</strong>');
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  const lines = s.split(/\n/);
+  let html = '', list = false, quote = false;
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t) {
+      if (list) { html += '</ul>'; list = false; }
+      if (quote) { html += '</blockquote>'; quote = false; }
+      continue;
+    }
+    if (t.startsWith('- ')) {
+      if (!list) { html += '<ul>'; list = true; }
+      html += '<li>' + t.slice(2) + '</li>';
+      continue;
+    }
+    if (list) { html += '</ul>'; list = false; }
+    if (t.startsWith('&gt; ')) {
+      if (!quote) { html += '<blockquote>'; quote = true; }
+      html += t.slice(5) + '<br>';
+      continue;
+    }
+    if (quote) { html += '</blockquote>'; quote = false; }
+    html += '<p>' + t + '</p>';
+  }
+  if (list) html += '</ul>';
+  if (quote) html += '</blockquote>';
+  return html;
+}
+
+function addMsg(role, html, meta) {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + role;
+  wrap.innerHTML = `
+    <div class="avatar">${role === 'user' ? '你' : 'AI'}</div>
+    <div class="bubble-wrap">
+      <div class="meta-line">${meta || (role === 'user' ? '<span>you</span>' : '<span>agent</span>')}</div>
+      <div class="bubble">${html}</div>
+    </div>`;
+  chat.appendChild(wrap);
+  scrollBottom();
+  return wrap;
+}
+
+function scrollBottom() { chat.scrollTop = chat.scrollHeight; }
+
+function renderTrace(result, parent) {
+  const steps = result.steps || [];
+  if (!steps.length) return;
+  const details = document.createElement('details');
+  details.className = 'trace';
+  const tools = steps.map(s => s.action).join(' → ');
+  details.innerHTML = `<summary><span class="chev">›</span><span>${steps.length} 步 · ${result.elapsed_ms} ms · ${esc(result.planner)}</span><span style="margin-left:auto;color:var(--faint)">${esc(tools)}</span></summary><div class="trace-body"></div>`;
+  const body = details.querySelector('.trace-body');
+  for (const step of steps) {
+    const el = document.createElement('div');
+    el.className = 'step';
+    const status = step.ok ? '<span class="ok">ok</span>' : '<span class="fail">fail</span>';
+    const args = JSON.stringify(step.arguments || {});
+    const obs = (step.observation || step.error || '').trim();
+    const shortObs = obs.length > 420 ? obs.slice(0, 420) + '…' : obs;
+    el.innerHTML = `
+      <div class="step-icon">${TOOL_ICON[step.action] || '·'}</div>
+      <div>
+        <div class="step-head"><b>${esc(step.action)}</b><span>${esc(TOOL_NAME[step.action] || '')}</span><span>${step.latency_ms} ms</span>${status}</div>
+        <div class="step-thought">${esc(step.thought || '')}</div>
+        <pre class="step-pre">${esc(args)}</pre>
+        <pre class="step-pre">${esc(shortObs)}</pre>
+      </div>`;
+    body.appendChild(el);
+  }
+  if (result.warnings && result.warnings.length) {
+    const w = document.createElement('div');
+    w.className = 'warn';
+    w.textContent = result.warnings.join(' · ');
+    body.appendChild(w);
+  }
+  parent.querySelector('.bubble').appendChild(details);
+}
+
+async function loadHealth(showNotice = false) {
+  try {
+    const res = await fetch('/api/health');
+    health = await res.json();
+    $('plannerChip').textContent = health.planner;
+    const model = health.model || {};
+    if (health.status === 'ready') {
+      $('statusDot').className = 'dot ok';
+      $('statusTitle').textContent = model.loaded ? '模型已加载' : '本地模型就绪';
+      $('statusSub').textContent = model.loaded
+        ? `设备 ${model.device} · 已加载 ${model.load_ms} ms`
+        : '按需加载 · 首次调用会稍慢';
+    } else {
+      $('statusDot').className = 'dot bad';
+      $('statusTitle').textContent = '模型不可用';
+      $('statusSub').textContent = '检查 PyTorch 与 agent/model/sft_best.pt；其它工具仍可用。';
+    }
+    $('statParams').textContent = model.params ? (model.params / 1e6).toFixed(2) + 'M' : '—';
+    $('statVocab').textContent = model.vocab_size ? model.vocab_size.toLocaleString() : '—';
+    $('toolChips').innerHTML = (health.tools || []).map(t => `<span class="tool-chip">${esc(t.name)}</span>`).join('');
+    if (showNotice) {
+      const n = $('notice');
+      n.hidden = false;
+      n.textContent = `健康检查：${health.status} · planner=${health.planner} · 工具 ${health.tools.length} 个`;
+      setTimeout(() => { n.hidden = true; }, 5000);
+    }
+  } catch (e) {
+    $('statusDot').className = 'dot bad';
+    $('statusTitle').textContent = '服务连接失败';
+    $('statusSub').textContent = String(e);
+  }
+}
+
+async function send(text) {
+  text = (text || '').trim();
+  if (!text || busy) return;
+  busy = true;
+  sendBtn.disabled = true;
+  input.value = '';
+  autoGrow();
+  $('notice').hidden = true;
+  addMsg('user', `<p>${esc(text)}</p>`);
+
+  const holder = addMsg('assistant', `<div class="typing"><i></i><i></i><i></i><span style="font-size:11px;color:var(--muted);margin-left:4px">${health && health.model && health.model.loaded ? '调用工具中' : '首次加载模型，请稍候'}</span></div>`, '<span>agent</span><span>·</span><span>working</span>');
+  const bubble = holder.querySelector('.bubble');
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    const r = data.result;
+    bubble.innerHTML = md(r.answer);
+    const meta = holder.querySelector('.meta-line');
+    meta.innerHTML = `<span>agent</span><span>·</span><span>${r.elapsed_ms} ms</span><span>·</span><span>${esc(r.planner)}</span>`;
+    renderTrace(r, holder);
+    if (!(health && health.model && health.model.loaded)) loadHealth();
+  } catch (e) {
+    bubble.innerHTML = `<p class="fail">请求失败：${esc(String(e.message || e))}</p>`;
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+    scrollBottom();
+    input.focus();
+  }
+}
+
+function autoGrow() {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+}
+
+sendBtn.addEventListener('click', () => send(input.value));
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    send(input.value);
+  }
+});
+input.addEventListener('input', autoGrow);
+
+document.querySelectorAll('.example').forEach(btn => {
+  btn.addEventListener('click', () => send(btn.dataset.q));
+});
+
+$('clearBtn').addEventListener('click', () => {
+  chat.innerHTML = '';
+  addMsg('assistant', '<p>对话已清空。你可以继续问一个计算、统计、知识库或开放问答问题。</p>');
+  input.focus();
+});
+
+$('healthBtn').addEventListener('click', () => loadHealth(true));
+
+loadHealth();
+input.focus();
+</script>
+</body>
+</html>
