@@ -1,0 +1,33 @@
+{
+  "question": "帮我算一下 (12.5 + 3) * 4 等于多少？",
+  "backend": "offline",
+  "model": "offline-scripted",
+  "started_at": "2026-12-10T19:58:28",
+  "stopped_reason": "final",
+  "duration_ms": 0,
+  "usage": {
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  },
+  "steps": [
+    {
+      "index": 1,
+      "thought": "这个计算交给 calculator。",
+      "tool": "calculator",
+      "args": {
+        "expression": "(12.5+3)*4"
+      },
+      "observation": "计算结果：(12.5+3)*4 = 62",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      }
+    }
+  ],
+  "final_answer": "计算结果：(12.5+3)*4 = 62"
+}

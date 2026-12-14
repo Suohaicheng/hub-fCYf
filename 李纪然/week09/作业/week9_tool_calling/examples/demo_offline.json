@@ -1,0 +1,275 @@
+{
+  "generated_at": "2026-12-10T19:58:28",
+  "backend": "离线演示（脚本化规划器，不是大模型）",
+  "questions": [
+    {
+      "question": "帮我算一下 (12.5 + 3) * 4 等于多少？",
+      "backend": "offline",
+      "model": "offline-scripted",
+      "started_at": "2026-12-10T19:58:28",
+      "stopped_reason": "final",
+      "duration_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "thought": "这个计算交给 calculator。",
+          "tool": "calculator",
+          "args": {
+            "expression": "(12.5+3)*4"
+          },
+          "observation": "计算结果：(12.5+3)*4 = 62",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        }
+      ],
+      "final_answer": "计算结果：(12.5+3)*4 = 62"
+    },
+    {
+      "question": "2 的 10 次方加上 sqrt(144) 是多少？",
+      "backend": "offline",
+      "model": "offline-scripted",
+      "started_at": "2026-12-10T19:58:28",
+      "stopped_reason": "final",
+      "duration_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "thought": "这个计算交给 calculator。",
+          "tool": "calculator",
+          "args": {
+            "expression": "(2**10)+sqrt(144)"
+          },
+          "observation": "计算结果：(2**10)+sqrt(144) = 1036",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        }
+      ],
+      "final_answer": "计算结果：(2**10)+sqrt(144) = 1036"
+    },
+    {
+      "question": "现在纽约几点？",
+      "backend": "offline",
+      "model": "offline-scripted",
+      "started_at": "2026-12-10T19:58:28",
+      "stopped_reason": "final",
+      "duration_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "thought": "先查一下当前时间。",
+          "tool": "get_current_time",
+          "args": {
+            "timezone": "America/New_York"
+          },
+          "observation": "当前时间：2026-12-10 06:58:28（星期四）\n时区：America/New_York（UTC-05:00）\n来源：运行本程序的服务器系统时钟。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        }
+      ],
+      "final_answer": "当前时间：2026-12-10 06:58:28（星期四）\n时区：America/New_York（UTC-05:00）\n来源：运行本程序的服务器系统时钟。"
+    },
+    {
+      "question": "30 摄氏度等于多少华氏度？",
+      "backend": "offline",
+      "model": "offline-scripted",
+      "started_at": "2026-12-10T19:58:28",
+      "stopped_reason": "final",
+      "duration_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "thought": "这个单位换算交给工具，避免手算错。",
+          "tool": "unit_convert",
+          "args": {
+            "value": 30,
+            "from_unit": "摄氏度",
+            "to_unit": "华氏度"
+          },
+          "observation": "换算结果：30 摄氏度 = 86 华氏度（温度；温度按 °F = °C × 9/5 + 32、K = °C + 273.15 换算）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        }
+      ],
+      "final_answer": "换算结果：30 摄氏度 = 86 华氏度（温度；温度按 °F = °C × 9/5 + 32、K = °C + 273.15 换算）"
+    },
+    {
+      "question": "5 公里等于多少英里？再乘以 2 是多少？",
+      "backend": "offline",
+      "model": "offline-scripted",
+      "started_at": "2026-12-10T19:58:28",
+      "stopped_reason": "final",
+      "duration_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "thought": "这个单位换算交给工具，避免手算错。",
+          "tool": "unit_convert",
+          "args": {
+            "value": 5,
+            "from_unit": "公里",
+            "to_unit": "英里"
+          },
+          "observation": "换算结果：5 公里 = 3.106855961 英里（长度；1 公里 = 0.6213711922 英里）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        },
+        {
+          "index": 2,
+          "thought": "用上一步的换算结果继续计算。",
+          "tool": "calculator",
+          "args": {
+            "expression": "3.106855961*2"
+          },
+          "observation": "计算结果：3.106855961*2 = 6.213711922（浮点计算，保留 12 位有效数字）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        }
+      ],
+      "final_answer": "换算结果：5 公里 = 3.106855961 英里（长度；1 公里 = 0.6213711922 英里）；计算结果：3.106855961*2 = 6.213711922（浮点计算，保留 12 位有效数字）\n最终结果：6.213711922 英里。"
+    },
+    {
+      "question": "100 除以 7，保留两位小数。",
+      "backend": "offline",
+      "model": "offline-scripted",
+      "started_at": "2026-12-10T19:58:28",
+      "stopped_reason": "final",
+      "duration_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "thought": "这个计算交给 calculator。",
+          "tool": "calculator",
+          "args": {
+            "expression": "100/7"
+          },
+          "observation": "计算结果：100/7 = 14.2857142857（浮点计算，保留 12 位有效数字）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        },
+        {
+          "index": 2,
+          "thought": "按用户要求保留小数位。",
+          "tool": "calculator",
+          "args": {
+            "expression": "round(14.2857142857, 2)"
+          },
+          "observation": "计算结果：round(14.2857142857,2) = 14.29（浮点计算，保留 12 位有效数字）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        }
+      ],
+      "final_answer": "计算结果：100/7 = 14.2857142857（浮点计算，保留 12 位有效数字）；计算结果：round(14.2857142857,2) = 14.29（浮点计算，保留 12 位有效数字）\n最终结果：14.29。"
+    },
+    {
+      "question": "1 除以 0 等于多少？",
+      "backend": "offline",
+      "model": "offline-scripted",
+      "started_at": "2026-12-10T19:58:28",
+      "stopped_reason": "final",
+      "duration_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "steps": [
+        {
+          "index": 1,
+          "thought": "这个计算交给 calculator。",
+          "tool": "calculator",
+          "args": {
+            "expression": "1/0"
+          },
+          "observation": "工具调用失败：除数不能为 0。",
+          "ok": false,
+          "error_type": "tool_error",
+          "latency_ms": 0,
+          "usage": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        }
+      ],
+      "final_answer": "工具执行失败，我没有得到可靠结果。\n工具调用失败：除数不能为 0。\n请检查输入后重试。"
+    }
+  ]
+}

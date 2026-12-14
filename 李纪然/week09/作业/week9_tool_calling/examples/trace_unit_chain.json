@@ -1,0 +1,52 @@
+{
+  "question": "5 公里等于多少英里？再乘以 2 是多少？",
+  "backend": "offline",
+  "model": "offline-scripted",
+  "started_at": "2026-12-10T19:58:28",
+  "stopped_reason": "final",
+  "duration_ms": 0,
+  "usage": {
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  },
+  "steps": [
+    {
+      "index": 1,
+      "thought": "这个单位换算交给工具，避免手算错。",
+      "tool": "unit_convert",
+      "args": {
+        "value": 5,
+        "from_unit": "公里",
+        "to_unit": "英里"
+      },
+      "observation": "换算结果：5 公里 = 3.106855961 英里（长度；1 公里 = 0.6213711922 英里）",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      }
+    },
+    {
+      "index": 2,
+      "thought": "用上一步的换算结果继续计算。",
+      "tool": "calculator",
+      "args": {
+        "expression": "3.106855961*2"
+      },
+      "observation": "计算结果：3.106855961*2 = 6.213711922（浮点计算，保留 12 位有效数字）",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      }
+    }
+  ],
+  "final_answer": "换算结果：5 公里 = 3.106855961 英里（长度；1 公里 = 0.6213711922 英里）；计算结果：3.106855961*2 = 6.213711922（浮点计算，保留 12 位有效数字）\n最终结果：6.213711922 英里。"
+}

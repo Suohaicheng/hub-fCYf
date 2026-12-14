@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-12-10T19:58:34",
+  "backend": "offline-scripted",
+  "model": "offline-scripted",
+  "total": 12,
+  "success": 12,
+  "tool_exact": 12,
+  "tool_subset": 12,
+  "answer_hit": 12,
+  "avg_steps": 1.08,
+  "rows": [
+    {
+      "question": "(12.5+3)*4 等于多少？",
+      "expected_tools": [
+        "calculator"
+      ],
+      "actual_tools": [
+        "calculator"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "62"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "计算结果：(12.5+3)*4 = 62",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "2 的 10 次方加上 sqrt(144) 是多少？",
+      "expected_tools": [
+        "calculator"
+      ],
+      "actual_tools": [
+        "calculator"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "1036"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "计算结果：(2**10)+sqrt(144) = 1036",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "0.1+0.2 等于多少？",
+      "expected_tools": [
+        "calculator"
+      ],
+      "actual_tools": [
+        "calculator"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "0.3"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "计算结果：0.1+0.2 = 0.3（浮点计算，保留 12 位有效数字）",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "现在纽约几点？",
+      "expected_tools": [
+        "get_current_time"
+      ],
+      "actual_tools": [
+        "get_current_time"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "当前时间"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "当前时间：2026-12-10 06:58:34（星期四）\n时区：America/New_York（UTC-05:00）\n来源：运行本程序的服务器系统时钟。",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "现在北京时间几点？",
+      "expected_tools": [
+        "get_current_time"
+      ],
+      "actual_tools": [
+        "get_current_time"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "当前时间"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "当前时间：2026-12-10 19:58:34（星期四）\n时区：Asia/Shanghai（UTC+08:00）\n来源：运行本程序的服务器系统时钟。",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "30 摄氏度等于多少华氏度？",
+      "expected_tools": [
+        "unit_convert"
+      ],
+      "actual_tools": [
+        "unit_convert"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "86"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "换算结果：30 摄氏度 = 86 华氏度（温度；温度按 °F = °C × 9/5 + 32、K = °C + 273.15 换算）",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "5 公里等于多少英里？",
+      "expected_tools": [
+        "unit_convert"
+      ],
+      "actual_tools": [
+        "unit_convert"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "3.106"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "换算结果：5 公里 = 3.106855961 英里（长度；1 公里 = 0.6213711922 英里）",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "1 GB 等于多少 MB？",
+      "expected_tools": [
+        "unit_convert"
+      ],
+      "actual_tools": [
+        "unit_convert"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "1024"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "换算结果：1 吉字节 = 1024 兆字节（数据量；1 吉字节 = 1024 兆字节）",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "5 公里等于多少英里？再乘以 2 是多少？",
+      "expected_tools": [
+        "unit_convert",
+        "calculator"
+      ],
+      "actual_tools": [
+        "unit_convert",
+        "calculator"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "6.213"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 2,
+      "duration_ms": 0,
+      "final_answer": "换算结果：5 公里 = 3.106855961 英里（长度；1 公里 = 0.6213711922 英里）；计算结果：3.106855961*2 = 6.213711922（浮点计算，保留 12 位有效数字）\n最终结果：6.213711922 英里。",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "100 除以 7，保留两位小数。",
+      "expected_tools": [
+        "calculator",
+        "calculator"
+      ],
+      "actual_tools": [
+        "calculator",
+        "calculator"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "14.29"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 2,
+      "duration_ms": 0,
+      "final_answer": "计算结果：100/7 = 14.2857142857（浮点计算，保留 12 位有效数字）；计算结果：round(14.2857142857,2) = 14.29（浮点计算，保留 12 位有效数字）\n最终结果：14.29。",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "1 除以 0 等于多少？",
+      "expected_tools": [
+        "calculator"
+      ],
+      "actual_tools": [
+        "calculator"
+      ],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [
+        "不能"
+      ],
+      "answer_match": true,
+      "success": true,
+      "steps": 1,
+      "duration_ms": 0,
+      "final_answer": "工具执行失败，我没有得到可靠结果。\n工具调用失败：除数不能为 0。\n请检查输入后重试。",
+      "stopped_reason": "final"
+    },
+    {
+      "question": "帮我写一首关于秋天的诗。",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_match": true,
+      "tool_subset": true,
+      "keywords": [],
+      "answer_match": true,
+      "success": true,
+      "steps": 0,
+      "duration_ms": 0,
+      "final_answer": "当前是离线演示模式，没有接入大模型。我能演示三类工具：\n- calculator：(12.5+3)*4、2的10次方、100/7 保留两位小数\n- get_current_time：现在纽约几点？今天几号？\n- unit_convert：5 公里等于多少英里？30 摄氏度等于多少华氏度？\n配置 LLM_API_KEY（或 DEEPSEEK_API_KEY）后去掉 --offline，就能让真实模型自主决定调用工具。",
+      "stopped_reason": "final"
+    }
+  ]
+}
