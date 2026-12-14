@@ -1,0 +1,164 @@
+{
+  "algorithm": "biencoder",
+  "model_path": "C:\\models\\macbert",
+  "base_model": "hfl/chinese-macbert-base",
+  "monitor": "accuracy",
+  "patience": 3,
+  "best_epoch": 9,
+  "best_val_monitor": 0.8754828448079982,
+  "test_loss": 0.9262092636871337,
+  "test": {
+    "accuracy": 0.84352,
+    "macro_precision": 0.861667003571188,
+    "macro_recall": 0.84352,
+    "macro_f1": 0.8415321796616761,
+    "class_0": {
+      "precision": 0.942680412371134,
+      "recall": 0.73152,
+      "f1": 0.8237837837837838
+    },
+    "class_1": {
+      "precision": 0.7806535947712419,
+      "recall": 0.95552,
+      "f1": 0.8592805755395684
+    },
+    "confusion_matrix": [
+      [
+        4572,
+        1678
+      ],
+      [
+        278,
+        5972
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3663075149685134,
+      "val_loss": 0.4668518773156712,
+      "val_acc": 0.8275391956373551,
+      "val_f1": 0.8242061114439785,
+      "monitor": "accuracy",
+      "val_monitor": 0.8275391956373551,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.19670478607573494,
+      "val_loss": 0.44857932173157516,
+      "val_acc": 0.8389002499431947,
+      "val_f1": 0.8364838688445417,
+      "monitor": "accuracy",
+      "val_monitor": 0.8389002499431947,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1501793864886564,
+      "val_loss": 0.42363302651060575,
+      "val_acc": 0.8676437173369689,
+      "val_f1": 0.8669291558374895,
+      "monitor": "accuracy",
+      "val_monitor": 0.8676437173369689,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11700033867789435,
+      "val_loss": 0.4542836870992219,
+      "val_acc": 0.8715064758009543,
+      "val_f1": 0.8708342236806972,
+      "monitor": "accuracy",
+      "val_monitor": 0.8715064758009543,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.09238023732691354,
+      "val_loss": 0.5422544383753486,
+      "val_acc": 0.8686662122244945,
+      "val_f1": 0.8677005371234057,
+      "monitor": "accuracy",
+      "val_monitor": 0.8686662122244945,
+      "best": false,
+      "patience_counter": 1
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.07016865984567733,
+      "val_loss": 0.5732265215547375,
+      "val_acc": 0.8736650761190639,
+      "val_f1": 0.872972348900306,
+      "monitor": "accuracy",
+      "val_monitor": 0.8736650761190639,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.053446206733222375,
+      "val_loss": 0.6233832792405837,
+      "val_acc": 0.8748011815496478,
+      "val_f1": 0.8742959914903146,
+      "monitor": "accuracy",
+      "val_monitor": 0.8748011815496478,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.03941450443056419,
+      "val_loss": 0.6645448446355064,
+      "val_acc": 0.8752556237218814,
+      "val_f1": 0.8747702167414535,
+      "monitor": "accuracy",
+      "val_monitor": 0.8752556237218814,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.029944909149822136,
+      "val_loss": 0.6820953004578519,
+      "val_acc": 0.8754828448079982,
+      "val_f1": 0.8750399802447203,
+      "monitor": "accuracy",
+      "val_monitor": 0.8754828448079982,
+      "best": true,
+      "patience_counter": 0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.024899922268743022,
+      "val_loss": 0.691616163365382,
+      "val_acc": 0.8749147920927062,
+      "val_f1": 0.8744613455603545,
+      "monitor": "accuracy",
+      "val_monitor": 0.8749147920927062,
+      "best": false,
+      "patience_counter": 1
+    }
+  ],
+  "config": {
+    "model_dir": "C:\\task\\bert-cl\\models",
+    "model_path": "C:\\models\\macbert",
+    "data_dir": "C:\\task\\week08\\data",
+    "output_dir": "C:\\task\\week08\\output",
+    "epochs": 10,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "max_length": 64,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "patience": 3,
+    "monitor": "accuracy",
+    "fp16": true
+  }
+}
