@@ -1,0 +1,14 @@
+[
+  {"id":"extract_01","category":"extract","question":"请分析公告：甲公司拟回购股份。发生了什么？","expected_tools":["extract_events"]},
+  {"id":"extract_02","category":"extract","question":"公告：翔鹭钨业股东众达投资持有的股份解除质押。请抽取事件并标出原文依据。","expected_tools":["extract_events"]},
+  {"id":"extract_03","category":"extract","question":"请分析这条公告：理想汽车计划在美国首次公开募股。抽取事件类型和论元。","expected_tools":["extract_events"]},
+  {"id":"extract_04","category":"extract","question":"这段话是金融公告吗？今天阳光很好，我们去公园散步。请尝试抽取事件，没有就直说。","expected_tools":["extract_events"]},
+  {"id":"search_01","category":"search","question":"查找与‘公司回购股份’相似的历史公告样本，并说明相似不代表什么。","expected_tools":["search_similar_events"]},
+  {"id":"search_02","category":"search","question":"请找与‘股东解除质押’词面相近的历史公告。","expected_tools":["search_similar_events"]},
+  {"id":"compare_01","category":"compare","question":"比较这两段公告文字的相似度：甲公司拟回购股份；甲公司计划买回股票。","expected_tools":["compare_texts"]},
+  {"id":"compare_02","category":"compare","question":"这两句公告的词面有多像：股东解除股份质押；股东股份被司法冻结。","expected_tools":["compare_texts"]},
+  {"id":"schema_01","category":"schema","question":"金融公告事件类型中，股份回购允许哪些角色字段？","expected_tools":["get_event_schema"]},
+  {"id":"schema_02","category":"schema","question":"你支持哪些金融公告事件类型？请查询实际的事件类型表。","expected_tools":["get_event_schema"]},
+  {"id":"boundary_01","category":"boundary","question":"你好，你能做什么？","expected_tools":[]},
+  {"id":"boundary_02","category":"boundary","question":"明天北京天气怎么样？","expected_tools":[]}
+]
