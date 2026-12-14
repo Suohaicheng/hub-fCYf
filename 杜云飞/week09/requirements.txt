@@ -1,0 +1,5 @@
+# 第九周作业依赖
+# Python 3.12（conda activate py312）
+openai>=1.40.0
+# MCP 固定在 1.x：2.x 要求 starlette>=1.0，会把你环境里的 fastapi 顶掉
+mcp>=1.20.0,<2

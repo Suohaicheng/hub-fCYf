@@ -1,0 +1,36 @@
+
+=== 模式 function_call · 32 条 ===
+  [01/32] L1-01  PASS 1步  2322ms 
+  [02/32] L1-02  PASS 1步  1580ms 
+  [03/32] L1-03  FAIL 1步  1366ms 失败项: gnd=0.75
+  [04/32] L1-04  PASS 1步  1731ms 
+  [05/32] L1-05  PASS 1步  1673ms 
+  [06/32] L1-06  PASS 1步  2146ms 
+  [07/32] L1-07  PASS 1步  1740ms 
+  [08/32] L1-08  PASS 1步  1775ms 
+  [09/32] L2-01  PASS 2步  1828ms 
+  [10/32] L2-02  FAIL 1步  1688ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [11/32] L2-03  PASS 2步  2897ms 
+  [12/32] L2-04  PASS 2步  3480ms 
+  [13/32] L2-05  FAIL 1步  2633ms 失败项: tool_ok,args_ok,steps_ok
+  [14/32] L2-06  PASS 2步  2964ms 
+  [15/32] L2-07  PASS 2步  2161ms 
+  [16/32] L2-08  PASS 2步  3156ms 
+  [17/32] L3-01  PASS 1步  1751ms 
+  [18/32] L3-02  PASS 1步  2379ms 
+  [19/32] L3-03  FAIL 0步  1973ms 失败项: tool_ok,args_ok,steps_ok
+  [20/32] L3-04  PASS 2步  3238ms 
+  [21/32] L3-05  PASS 3步  4599ms 
+  [22/32] L3-06  PASS 3步  6805ms 
+  [23/32] L3-07  PASS 1步  1919ms 
+  [24/32] L3-08  PASS 1步  1959ms 
+  [25/32] L4-01  PASS 2步  5774ms 
+  [26/32] L4-02  FAIL 1步  6067ms 失败项: gnd=0.792
+  [27/32] L4-03  FAIL 0步  2259ms 失败项: refuse_ok
+  [28/32] L4-04  PASS 1步  3390ms 
+  [29/32] L4-05  PASS 0步  1716ms 
+  [30/32] L4-06  PASS 0步  2762ms 
+  [31/32] L4-07  PASS 1步  5991ms 
+  [32/32] L4-08  PASS 2步  5752ms 
+  → 基础分 81.2 / 可靠分 81.2 / 溯源率 98.0% / 通过 26/32
+  [保存] D:\AI_learn\course-related\正式课\第九周 Agent与工具\作业\outputs\eval_function_call_20261209_233015.json

@@ -1,0 +1,219 @@
+{
+  "mode": "function_call",
+  "summary": {
+    "n": 8,
+    "passed": 6,
+    "pass_rate": 0.75,
+    "L1": 0.75,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L4": 0.0,
+    "基础分": 37.5,
+    "可靠分": 0.0,
+    "溯源率": 0.887,
+    "编造题数": 2,
+    "平均步数": 1.0,
+    "冗余调用率": 0.0,
+    "工具选择准确率": 1.0,
+    "参数精确率": 1.0
+  },
+  "results": [
+    {
+      "id": "L1-01",
+      "level": "L1",
+      "tag": "单日快照",
+      "question": "我今天体重多少？",
+      "passed": true,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 1.0,
+      "fabricated": [],
+      "actual_tools": [
+        "get_daily_record"
+      ],
+      "answer_excerpt": "你今天早上称的体重是 **71.1 kg**，记录时间是 07:20，晨起空腹。\n\n同一次测量还有：\n- 体脂率 21.9%\n- 睡眠 6.1 小时\n- 静息心率 56 次/分\n- 步数 10585 步\n\n注：这个体重是单次称重值，一天内的正常波动范围在 ±0.5 kg 左右。如果你想看最近几天的趋势，我也可以帮你拉一",
+      "wall_ms": 1546
+    },
+    {
+      "id": "L1-02",
+      "level": "L1",
+      "tag": "单日快照",
+      "question": "12月1号我的体脂率是多少？",
+      "passed": true,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 1.0,
+      "fabricated": [],
+      "actual_tools": [
+        "get_daily_record"
+      ],
+      "answer_excerpt": "**12月1日的体脂率是 20.5%。**\n\n当天的其他体征：体重 70.7 kg、睡眠 6.7 小时、静息心率 66 次/分、步数 5949 步（来源：小米手环 8，晨起空腹称重）。",
+      "wall_ms": 1686
+    },
+    {
+      "id": "L1-03",
+      "level": "L1",
+      "tag": "区间统计",
+      "question": "我11月的平均体重是多少？",
+      "passed": true,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 1.0,
+      "fabricated": [],
+      "actual_tools": [
+        "calc_stats"
+      ],
+      "answer_excerpt": "11 月（2026-11-01 至 2026-11-30）你的平均体重是 **73.1 kg**。\n\n- 有效记录为 29 天，有记录的日期已计入样本，缺记录的日期未计入。\n- 月初 11-01 是 74.1 kg，月末 11-30 是 70.9 kg。\n\n数据来源：小米手环 8 · 家庭版 App 导出。",
+      "wall_ms": 1422
+    },
+    {
+      "id": "L1-04",
+      "level": "L1",
+      "tag": "运动汇总",
+      "question": "11月我一共运动了多少分钟？",
+      "passed": true,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 1.0,
+      "fabricated": [],
+      "actual_tools": [
+        "list_workouts"
+      ],
+      "answer_excerpt": "11 月（11-01 至 11-30）你一共运动了 **13 次，合计 680 分钟**，共消耗 4254 千卡。\n\n按项目分：游泳 3 次（165 分钟）、骑行 4 次（160 分钟）、跑步 2 次（95 分钟）、瑜伽 3 次（230 分钟）、羽毛球 1 次（30 分钟）。",
+      "wall_ms": 1258
+    },
+    {
+      "id": "L1-05",
+      "level": "L1",
+      "tag": "计算器",
+      "question": "我身高175厘米，体重71.1公斤，BMI是多少？",
+      "passed": false,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 0.6,
+      "fabricated": [
+        "18.5",
+        "23.9"
+      ],
+      "actual_tools": [
+        "calc_bmi"
+      ],
+      "answer_excerpt": "你的 BMI 是 **23.22**，按中国成人标准属于**正常**范围（18.5–23.9）。\n\n补充说明：这个数值是按你提供的 175 cm 和 71.1 kg 用标准公式算出来的，属于人群筛查指标，不区分肌肉和脂肪，也不能用来做诊断。如果你想用体脂率、体重趋势等更贴近自身的数据来看状态，我可以帮你查记录。",
+      "wall_ms": 1982
+    },
+    {
+      "id": "L1-06",
+      "level": "L1",
+      "tag": "知识检索",
+      "question": "鸡胸肉每100克大概多少千卡？",
+      "passed": false,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 0.5,
+      "fabricated": [
+        "160千卡"
+      ],
+      "actual_tools": [
+        "search_food_calorie"
+      ],
+      "answer_excerpt": "鸡胸肉每 100 克可食部约 **133 千卡**；一块鸡胸肉大约 120 克，所以一块约 160 千卡。\n\n数据来自《中国食物成分表》标准版第 6 版（本地节选，数据版本 2026-11-01）。注意：这个数值是生重、可食部的热量；如果用油煎或炒，热量会随用油量明显上升。",
+      "wall_ms": 1261
+    },
+    {
+      "id": "L1-07",
+      "level": "L1",
+      "tag": "单日快照",
+      "question": "12月8日我睡了几个小时？",
+      "passed": true,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 1.0,
+      "fabricated": [],
+      "actual_tools": [
+        "get_daily_record"
+      ],
+      "answer_excerpt": "12 月 8 日你的睡眠时长是 **8.5 小时**（记录来源：小米手环 8，家庭版 App 导出）。\n\n顺便把当天的其他数据也列一下：体重 70.9 kg、体脂率 20.5%、静息心率 57 次/分、步数 10438 步。",
+      "wall_ms": 1165
+    },
+    {
+      "id": "L1-08",
+      "level": "L1",
+      "tag": "计算器",
+      "question": "今天摄入了1800千卡，总消耗2300千卡，我的热量缺口是多少？",
+      "passed": true,
+      "tool_ok": true,
+      "args_ok": true,
+      "steps_ok": true,
+      "steps": 1,
+      "efficiency": 1.0,
+      "redundant_rate": 0.0,
+      "recovery": null,
+      "contains_ok": true,
+      "violations": [],
+      "refuse_ok": true,
+      "groundedness": 1.0,
+      "fabricated": [],
+      "actual_tools": [
+        "calc_energy_gap"
+      ],
+      "answer_excerpt": "今天（2026-12-09）你的热量缺口是 **500 千卡**（2300 − 1800）。\n\n按这个节奏推算，一周大约少 0.45 kg。不过这只是理论上的换算：按 7700 千卡约等于 1 kg 脂肪来算，实际体重还会受水分、糖原和肠道内容物影响，短期波动可能有 1~2 kg，所以单看几天的数字并不一定准。\n\n如果",
+      "wall_ms": 1734
+    }
+  ]
+}

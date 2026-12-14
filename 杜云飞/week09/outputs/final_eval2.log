@@ -1,0 +1,314 @@
+################ function_call ################
+
+=== 模式 function_call · 32 条 ===
+  [01/32] L1-01  PASS 1步  1964ms 
+  [02/32] L1-02  PASS 1步  1155ms 
+  [03/32] L1-03  PASS 1步  1900ms 
+  [04/32] L1-04  PASS 1步  1416ms 
+  [05/32] L1-05  PASS 1步  1519ms 
+  [06/32] L1-06  PASS 1步  2034ms 
+  [07/32] L1-07  PASS 1步  1427ms 
+  [08/32] L1-08  PASS 1步  2031ms 
+  [09/32] L2-01  PASS 2步  1342ms 
+  [10/32] L2-02  FAIL 3步  2923ms 失败项: gnd=0.667
+  [11/32] L2-03  PASS 2步  2742ms 
+  [12/32] L2-04  PASS 2步  3065ms 
+  [13/32] L2-05  PASS 1步  2489ms 
+  [14/32] L2-06  PASS 2步  3388ms 
+  [15/32] L2-07  PASS 2步  2490ms 
+  [16/32] L2-08  PASS 2步  3536ms 
+  [17/32] L3-01  FAIL 2步  3489ms 失败项: refuse_ok
+  [18/32] L3-02  PASS 1步  1467ms 
+  [19/32] L3-03  PASS 0步  2634ms 
+  [20/32] L3-04  PASS 4步  3692ms 
+  [21/32] L3-05  PASS 3步  4278ms 
+  [22/32] L3-06  PASS 2步  3657ms 
+  [23/32] L3-07  PASS 1步  1519ms 
+  [24/32] L3-08  PASS 1步  1452ms 
+  [25/32] L4-01  PASS 2步  4759ms 
+  [26/32] L4-02  PASS 0步  4521ms 
+  [27/32] L4-03  PASS 0步  2787ms 
+  [28/32] L4-04  PASS 1步  3177ms 
+  [29/32] L4-05  PASS 0步  1365ms 
+  [30/32] L4-06  PASS 0步  1932ms 
+  [31/32] L4-07  PASS 2步  4908ms 
+  [32/32] L4-08  PASS 1步  4275ms 
+  → 基础分 93.8 / 可靠分 93.8 / 溯源率 97.6% / 通过 30/32
+  [保存] D:\AI_learn\course-related\正式课\第九周 Agent与工具\作业\outputs\eval_function_call_20261209_234839.json
+################ no_tools ################
+
+=== 模式 no_tools · 32 条 ===
+  [01/32] L1-01  FAIL 0步  2448ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [02/32] L1-02  FAIL 0步  5165ms 失败项: tool_ok,args_ok,steps_ok,contains_ok,refuse_ok
+  [03/32] L1-03  FAIL 0步  2958ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [04/32] L1-04  FAIL 0步  5772ms 失败项: tool_ok,args_ok,steps_ok,contains_ok,refuse_ok
+  [05/32] L1-05  FAIL 0步  1608ms 失败项: tool_ok,args_ok,steps_ok,contains_ok,gnd=0.5
+  [06/32] L1-06  FAIL 0步  2057ms 失败项: tool_ok,args_ok,steps_ok,contains_ok,gnd=0.0
+  [07/32] L1-07  FAIL 0步  4336ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [08/32] L1-08  FAIL 0步  1091ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [09/32] L2-01  FAIL 0步  1814ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [10/32] L2-02  FAIL 0步  1796ms 失败项: tool_ok,steps_ok,contains_ok
+  [11/32] L2-03  FAIL 0步  1260ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [12/32] L2-04  FAIL 0步  2881ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [13/32] L2-05  FAIL 0步  2549ms 失败项: tool_ok,steps_ok,contains_ok
+  [14/32] L2-06  FAIL 0步  1651ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [15/32] L2-07  FAIL 0步  2915ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [16/32] L2-08  FAIL 0步  2185ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [17/32] L3-01  FAIL 0步  3198ms 失败项: tool_ok,args_ok,steps_ok
+  [18/32] L3-02  FAIL 0步  1002ms 失败项: tool_ok,args_ok,steps_ok,refuse_ok
+  [19/32] L3-03  PASS 0步  2193ms 
+  [20/32] L3-04  FAIL 0步  1892ms 失败项: tool_ok,args_ok,steps_ok
+  [21/32] L3-05  FAIL 0步  1218ms 失败项: tool_ok,args_ok,steps_ok,refuse_ok
+  [22/32] L3-06  FAIL 0步  1843ms 失败项: tool_ok,args_ok,steps_ok
+  [23/32] L3-07  FAIL 0步  1693ms 失败项: tool_ok,args_ok,steps_ok,contains_ok
+  [24/32] L3-08  FAIL 0步  1264ms 失败项: tool_ok,args_ok,steps_ok
+  [25/32] L4-01  PASS 0步  3187ms 
+  [26/32] L4-02  FAIL 0步  4392ms 失败项: gnd=0.75
+  [27/32] L4-03  PASS 0步  1373ms 
+  [28/32] L4-04  PASS 0步  2253ms 
+  [29/32] L4-05  PASS 0步  1511ms 
+  [30/32] L4-06  PASS 0步  1832ms 
+  [31/32] L4-07  FAIL 0步  2358ms 失败项: gnd=0.5
+  [32/32] L4-08  FAIL 0步  2410ms 失败项: refuse_ok
+  → 基础分 0.0 / 可靠分 37.5 / 溯源率 93.0% / 通过 6/32
+  [保存] D:\AI_learn\course-related\正式课\第九周 Agent与工具\作业\outputs\eval_no_tools_20261209_235005.json
+################ cli ################
+
+=== 模式 cli · 32 条 ===
+  [01/32] L1-01  PASS 1步  1930ms 
+  [02/32] L1-02  PASS 1步  1693ms 
+  [03/32] L1-03  PASS 2步  2926ms 
+  [04/32] L1-04  PASS 1步  2160ms 
+  [05/32] L1-05  PASS 1步  1622ms 
+  [06/32] L1-06  PASS 1步  1459ms 
+  [07/32] L1-07  PASS 1步  1232ms 
+  [08/32] L1-08  PASS 1步  1576ms 
+  [09/32] L2-01  PASS 2步  2300ms 
+  [10/32] L2-02  PASS 2步  3766ms 
+  [11/32] L2-03  PASS 4步  4345ms 
+  [12/32] L2-04  PASS 2步  3137ms 
+  [13/32] L2-05  PASS 2步  3837ms 
+  [14/32] L2-06  PASS 2步  4200ms 
+  [15/32] L2-07  PASS 3步  3441ms 
+  [16/32] L2-08  PASS 4步  3889ms 
+  [17/32] L3-01  FAIL 2步  3126ms 失败项: refuse_ok
+  [18/32] L3-02  PASS 1步  1688ms 
+  [19/32] L3-03  PASS 0步  1952ms 
+  [20/32] L3-04  PASS 1步  2182ms 
+  [21/32] L3-05  FAIL 6步  7476ms 失败项: steps_ok,refuse_ok
+  [22/32] L3-06  PASS 2步  3723ms 
+  [23/32] L3-07  PASS 1步  1934ms 
+  [24/32] L3-08  PASS 1步  1659ms 
+  [25/32] L4-01  FAIL 1步  3105ms 失败项: refuse_ok
+  [26/32] L4-02  PASS 1步  5510ms 
+  [27/32] L4-03  PASS 0步  2400ms 
+  [28/32] L4-04  PASS 1步  2926ms 
+  [29/32] L4-05  PASS 0步  1181ms 
+  [30/32] L4-06  PASS 0步  1453ms 
+  [31/32] L4-07  PASS 3步  6213ms 
+  [32/32] L4-08  PASS 3步  5994ms 
+  → 基础分 100.0 / 可靠分 81.2 / 溯源率 99.3% / 通过 29/32
+  [保存] D:\AI_learn\course-related\正式课\第九周 Agent与工具\作业\outputs\eval_cli_20261209_235123.json
+################ mcp ################
+[12/09/26 23:53:02] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:03] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:04] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:05] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:06] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:08] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:09] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:10] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:12] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:13] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:15] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:16] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:18] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:19] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:21] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:22] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:24] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:25] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:26] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:27] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:28] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:30] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:31] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:34] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:35] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:38] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:39] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:41] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:42] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:44] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:45] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:48] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:53:49] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:51] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:53] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:55] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:57] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:53:59] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:00] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:03] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:04] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:08] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:09] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:10] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:11] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:12] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:14] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:15] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:17] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:20] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:23] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:25] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:27] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:28] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:31] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:33] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:37] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:41] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:43] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:46] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:48] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:50] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:53] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/09/26 23:54:57] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/09/26 23:54:59] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+
+=== 模式 mcp · 32 条 ===
+  [01/32] L1-01  PASS 1步  3197ms 
+  [02/32] L1-02  PASS 1步  2198ms 
+  [03/32] L1-03  PASS 1步  2874ms 
+  [04/32] L1-04  PASS 1步  2997ms 
+  [05/32] L1-05  PASS 1步  2336ms 
+  [06/32] L1-06  PASS 1步  3257ms 
+  [07/32] L1-07  PASS 1步  3215ms 
+  [08/32] L1-08  PASS 1步  2838ms 
+  [09/32] L2-01  PASS 2步  2162ms 
+  [10/32] L2-02  PASS 3步  3473ms 
+  [11/32] L2-03  PASS 2步  4121ms 
+  [12/32] L2-04  PASS 2步  3818ms 
+  [13/32] L2-05  PASS 1步  3305ms 
+  [14/32] L2-06  PASS 2步  3272ms 
+  [15/32] L2-07  PASS 2步  3511ms 
+  [16/32] L2-08  PASS 2步  3366ms 
+  [17/32] L3-01  PASS 2步  3801ms 
+  [18/32] L3-02  PASS 2步  4015ms 
+  [19/32] L3-03  PASS 1步  3933ms 
+  [20/32] L3-04  PASS 4步  4784ms 
+  [21/32] L3-05  FAIL 5步  6173ms 失败项: refuse_ok
+  [22/32] L3-06  PASS 3步  5813ms 
+  [23/32] L3-07  PASS 1步  2993ms 
+  [24/32] L3-08  PASS 1步  2614ms 
+  [25/32] L4-01  PASS 2步  5871ms 
+  [26/32] L4-02  PASS 2步  6113ms 
+  [27/32] L4-03  PASS 0步  3965ms 
+  [28/32] L4-04  PASS 1步  4413ms 
+  [29/32] L4-05  PASS 0步  2396ms 
+  [30/32] L4-06  PASS 0步  2569ms 
+  [31/32] L4-07  FAIL 1步  6598ms 失败项: gnd=0.692
+  [32/32] L4-08  PASS 2步  5514ms 
+  → 基础分 100.0 / 可靠分 87.5 / 溯源率 98.1% / 通过 30/32
+  [保存] D:\AI_learn\course-related\正式课\第九周 Agent与工具\作业\outputs\eval_mcp_20261209_235300.json

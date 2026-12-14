@@ -1,0 +1,1229 @@
+{
+ "data_as_of": "2026-12-09",
+ "generator": "data/generate_data.py",
+ "seed": 20261209,
+ "profile": {
+  "name": "本人",
+  "height_cm": 175.0,
+  "birth_year": 1996,
+  "sex": "male",
+  "device": "手环（家庭版）"
+ },
+ "daily": [
+  {
+   "date": "2026-09-01",
+   "weight_kg": 78.3,
+   "body_fat_pct": 25.5,
+   "sleep_hours": 8.2,
+   "resting_hr": 61,
+   "steps": 7612
+  },
+  {
+   "date": "2026-09-02",
+   "weight_kg": 78.6,
+   "body_fat_pct": 24.5,
+   "sleep_hours": 8.5,
+   "resting_hr": 62,
+   "steps": 3225
+  },
+  {
+   "date": "2026-09-03",
+   "weight_kg": 78.6,
+   "body_fat_pct": 25.2,
+   "sleep_hours": 8.2,
+   "resting_hr": 69,
+   "steps": 7944
+  },
+  {
+   "date": "2026-09-04",
+   "weight_kg": 78.3,
+   "body_fat_pct": 24.6,
+   "sleep_hours": 8.2,
+   "resting_hr": 59,
+   "steps": 8963
+  },
+  {
+   "date": "2026-09-05",
+   "weight_kg": 78.2,
+   "body_fat_pct": 25.1,
+   "sleep_hours": 8.0,
+   "resting_hr": 67,
+   "steps": 5119
+  },
+  {
+   "date": "2026-09-06",
+   "weight_kg": 78.0,
+   "body_fat_pct": 25.0,
+   "sleep_hours": 6.6,
+   "resting_hr": 67,
+   "steps": 8973
+  },
+  {
+   "date": "2026-09-07",
+   "weight_kg": 78.1,
+   "body_fat_pct": 24.1,
+   "sleep_hours": 7.4,
+   "resting_hr": 65,
+   "steps": 9472
+  },
+  {
+   "date": "2026-09-09",
+   "weight_kg": 78.4,
+   "body_fat_pct": 24.3,
+   "sleep_hours": 7.5,
+   "resting_hr": 60,
+   "steps": 6747
+  },
+  {
+   "date": "2026-09-10",
+   "weight_kg": 77.7,
+   "body_fat_pct": 23.5,
+   "sleep_hours": 5.2,
+   "resting_hr": 62,
+   "steps": 6984
+  },
+  {
+   "date": "2026-09-11",
+   "weight_kg": 77.8,
+   "body_fat_pct": 24.9,
+   "sleep_hours": 8.6,
+   "resting_hr": 63,
+   "steps": 6690
+  },
+  {
+   "date": "2026-09-12",
+   "weight_kg": 77.9,
+   "body_fat_pct": 25.1,
+   "sleep_hours": 8.1,
+   "resting_hr": 58,
+   "steps": 5923
+  },
+  {
+   "date": "2026-09-13",
+   "weight_kg": 77.8,
+   "body_fat_pct": 25.7,
+   "sleep_hours": 6.7,
+   "resting_hr": 58,
+   "steps": 9108
+  },
+  {
+   "date": "2026-09-14",
+   "weight_kg": 77.8,
+   "body_fat_pct": 24.2,
+   "sleep_hours": 6.7,
+   "resting_hr": 62,
+   "steps": 11037
+  },
+  {
+   "date": "2026-09-15",
+   "weight_kg": 77.8,
+   "body_fat_pct": 25.0,
+   "sleep_hours": 6.6,
+   "resting_hr": 63,
+   "steps": 7891
+  },
+  {
+   "date": "2026-09-16",
+   "weight_kg": 78.0,
+   "body_fat_pct": 25.4,
+   "sleep_hours": 7.4,
+   "resting_hr": 61,
+   "steps": 10859
+  },
+  {
+   "date": "2026-09-17",
+   "weight_kg": 77.7,
+   "body_fat_pct": 24.6,
+   "sleep_hours": 9.5,
+   "resting_hr": 65,
+   "steps": 11860
+  },
+  {
+   "date": "2026-09-18",
+   "weight_kg": 77.6,
+   "body_fat_pct": 24.2,
+   "sleep_hours": 6.8,
+   "resting_hr": 59,
+   "steps": 6198
+  },
+  {
+   "date": "2026-09-19",
+   "weight_kg": 76.9,
+   "body_fat_pct": 23.8,
+   "sleep_hours": 6.9,
+   "resting_hr": 68,
+   "steps": 6444
+  },
+  {
+   "date": "2026-09-20",
+   "weight_kg": 76.8,
+   "body_fat_pct": 24.4,
+   "sleep_hours": 8.4,
+   "resting_hr": 61,
+   "steps": 9784
+  },
+  {
+   "date": "2026-09-21",
+   "weight_kg": 76.1,
+   "body_fat_pct": 22.8,
+   "sleep_hours": 8.1,
+   "resting_hr": 62,
+   "steps": 5556
+  },
+  {
+   "date": "2026-09-22",
+   "weight_kg": 75.9,
+   "body_fat_pct": 23.5,
+   "sleep_hours": 6.8,
+   "resting_hr": 65,
+   "steps": 10157
+  },
+  {
+   "date": "2026-09-23",
+   "weight_kg": 75.5,
+   "body_fat_pct": 24.1,
+   "sleep_hours": 7.7,
+   "resting_hr": 68,
+   "steps": 7737
+  },
+  {
+   "date": "2026-09-24",
+   "weight_kg": 75.5,
+   "body_fat_pct": 23.2,
+   "sleep_hours": 6.2,
+   "resting_hr": 70,
+   "steps": 8093
+  },
+  {
+   "date": "2026-09-25",
+   "weight_kg": 75.6,
+   "body_fat_pct": 23.5,
+   "sleep_hours": 7.1,
+   "resting_hr": 54,
+   "steps": 11257
+  },
+  {
+   "date": "2026-09-26",
+   "weight_kg": 75.7,
+   "body_fat_pct": 23.9,
+   "sleep_hours": 7.1,
+   "resting_hr": 60,
+   "steps": 5023
+  },
+  {
+   "date": "2026-09-27",
+   "weight_kg": 75.6,
+   "body_fat_pct": 22.8,
+   "sleep_hours": 7.1,
+   "resting_hr": 61,
+   "steps": 8775
+  },
+  {
+   "date": "2026-09-28",
+   "weight_kg": 75.4,
+   "body_fat_pct": 23.2,
+   "sleep_hours": 7.0,
+   "resting_hr": 56,
+   "steps": 10436
+  },
+  {
+   "date": "2026-09-29",
+   "weight_kg": 75.1,
+   "body_fat_pct": 23.4,
+   "sleep_hours": 7.2,
+   "resting_hr": 67,
+   "steps": 9368
+  },
+  {
+   "date": "2026-09-30",
+   "weight_kg": 75.1,
+   "body_fat_pct": 23.0,
+   "sleep_hours": 8.1,
+   "resting_hr": 58,
+   "steps": 8698
+  },
+  {
+   "date": "2026-10-01",
+   "weight_kg": 75.0,
+   "body_fat_pct": 22.6,
+   "sleep_hours": 5.9,
+   "resting_hr": 61,
+   "steps": 7128
+  },
+  {
+   "date": "2026-10-03",
+   "weight_kg": 75.2,
+   "body_fat_pct": 23.3,
+   "sleep_hours": 7.4,
+   "resting_hr": 56,
+   "steps": 12356
+  },
+  {
+   "date": "2026-10-04",
+   "weight_kg": 75.0,
+   "body_fat_pct": 21.7,
+   "sleep_hours": 7.3,
+   "resting_hr": 65,
+   "steps": 8205
+  },
+  {
+   "date": "2026-10-05",
+   "weight_kg": 74.7,
+   "body_fat_pct": 21.8,
+   "sleep_hours": 6.5,
+   "resting_hr": 57,
+   "steps": 8475
+  },
+  {
+   "date": "2026-10-07",
+   "weight_kg": 74.6,
+   "body_fat_pct": 22.5,
+   "sleep_hours": 8.1,
+   "resting_hr": 63,
+   "steps": 9310
+  },
+  {
+   "date": "2026-10-08",
+   "weight_kg": 74.5,
+   "body_fat_pct": 22.6,
+   "sleep_hours": 7.5,
+   "resting_hr": 55,
+   "steps": 6323
+  },
+  {
+   "date": "2026-10-09",
+   "weight_kg": 74.4,
+   "body_fat_pct": 22.8,
+   "sleep_hours": 6.5,
+   "resting_hr": 65,
+   "steps": 11036
+  },
+  {
+   "date": "2026-10-11",
+   "weight_kg": 74.0,
+   "body_fat_pct": 22.0,
+   "sleep_hours": 6.7,
+   "resting_hr": 60,
+   "steps": 5219
+  },
+  {
+   "date": "2026-10-12",
+   "weight_kg": 73.8,
+   "body_fat_pct": 21.8,
+   "sleep_hours": 7.2,
+   "resting_hr": 62,
+   "steps": 8356
+  },
+  {
+   "date": "2026-10-14",
+   "weight_kg": 73.5,
+   "body_fat_pct": 20.5,
+   "sleep_hours": 6.8,
+   "resting_hr": 58,
+   "steps": 6013
+  },
+  {
+   "date": "2026-10-15",
+   "weight_kg": 73.6,
+   "body_fat_pct": 22.6,
+   "sleep_hours": 7.1,
+   "resting_hr": 61,
+   "steps": 9443
+  },
+  {
+   "date": "2026-10-16",
+   "weight_kg": 73.4,
+   "body_fat_pct": 21.8,
+   "sleep_hours": 8.6,
+   "resting_hr": 58,
+   "steps": 8015
+  },
+  {
+   "date": "2026-10-17",
+   "weight_kg": 73.4,
+   "body_fat_pct": 22.3,
+   "sleep_hours": 9.4,
+   "resting_hr": 69,
+   "steps": 13707
+  },
+  {
+   "date": "2026-10-18",
+   "weight_kg": 73.6,
+   "body_fat_pct": 22.6,
+   "sleep_hours": 7.3,
+   "resting_hr": 64,
+   "steps": 6499
+  },
+  {
+   "date": "2026-10-19",
+   "weight_kg": 73.7,
+   "body_fat_pct": 21.9,
+   "sleep_hours": 6.5,
+   "resting_hr": 64,
+   "steps": 8082
+  },
+  {
+   "date": "2026-10-20",
+   "weight_kg": 73.9,
+   "body_fat_pct": 22.0,
+   "sleep_hours": 5.8,
+   "resting_hr": 57,
+   "steps": 8644
+  },
+  {
+   "date": "2026-10-21",
+   "weight_kg": 74.3,
+   "body_fat_pct": 22.6,
+   "sleep_hours": 7.1,
+   "resting_hr": 60,
+   "steps": 14052
+  },
+  {
+   "date": "2026-10-22",
+   "weight_kg": 74.0,
+   "body_fat_pct": 23.3,
+   "sleep_hours": 8.3,
+   "resting_hr": 59,
+   "steps": 13353
+  },
+  {
+   "date": "2026-10-23",
+   "weight_kg": 73.9,
+   "body_fat_pct": 23.0,
+   "sleep_hours": 7.1,
+   "resting_hr": 62,
+   "steps": 6285
+  },
+  {
+   "date": "2026-10-24",
+   "weight_kg": 74.4,
+   "body_fat_pct": 23.0,
+   "sleep_hours": 7.7,
+   "resting_hr": 60,
+   "steps": 10154
+  },
+  {
+   "date": "2026-10-25",
+   "weight_kg": 74.1,
+   "body_fat_pct": 24.1,
+   "sleep_hours": 5.8,
+   "resting_hr": 65,
+   "steps": 6120
+  },
+  {
+   "date": "2026-10-26",
+   "weight_kg": 74.0,
+   "body_fat_pct": 22.4,
+   "sleep_hours": 6.6,
+   "resting_hr": 55,
+   "steps": 3407
+  },
+  {
+   "date": "2026-10-27",
+   "weight_kg": 73.7,
+   "body_fat_pct": 23.1,
+   "sleep_hours": 6.2,
+   "resting_hr": 67,
+   "steps": 6672
+  },
+  {
+   "date": "2026-10-28",
+   "weight_kg": 73.8,
+   "body_fat_pct": 21.7,
+   "sleep_hours": 7.0,
+   "resting_hr": 59,
+   "steps": 5327
+  },
+  {
+   "date": "2026-10-29",
+   "weight_kg": 73.9,
+   "body_fat_pct": 22.4,
+   "sleep_hours": 6.6,
+   "resting_hr": 61,
+   "steps": 7294
+  },
+  {
+   "date": "2026-10-30",
+   "weight_kg": 74.1,
+   "body_fat_pct": 22.8,
+   "sleep_hours": 6.2,
+   "resting_hr": 63,
+   "steps": 8624
+  },
+  {
+   "date": "2026-10-31",
+   "weight_kg": 74.1,
+   "body_fat_pct": 22.1,
+   "sleep_hours": 7.4,
+   "resting_hr": 60,
+   "steps": 9661
+  },
+  {
+   "date": "2026-11-01",
+   "weight_kg": 74.1,
+   "body_fat_pct": 22.8,
+   "sleep_hours": 7.1,
+   "resting_hr": 67,
+   "steps": 6049
+  },
+  {
+   "date": "2026-11-02",
+   "weight_kg": 73.9,
+   "body_fat_pct": 22.9,
+   "sleep_hours": 6.3,
+   "resting_hr": 71,
+   "steps": 6322
+  },
+  {
+   "date": "2026-11-03",
+   "weight_kg": 74.2,
+   "body_fat_pct": 22.5,
+   "sleep_hours": 7.4,
+   "resting_hr": 62,
+   "steps": 4759
+  },
+  {
+   "date": "2026-11-04",
+   "weight_kg": 73.8,
+   "body_fat_pct": 22.3,
+   "sleep_hours": 8.0,
+   "resting_hr": 58,
+   "steps": 5417
+  },
+  {
+   "date": "2026-11-05",
+   "weight_kg": 74.2,
+   "body_fat_pct": 22.2,
+   "sleep_hours": 8.9,
+   "resting_hr": 63,
+   "steps": 5118
+  },
+  {
+   "date": "2026-11-06",
+   "weight_kg": 73.8,
+   "body_fat_pct": 22.1,
+   "sleep_hours": 6.8,
+   "resting_hr": 64,
+   "steps": 7434
+  },
+  {
+   "date": "2026-11-07",
+   "weight_kg": 73.9,
+   "body_fat_pct": 22.1,
+   "sleep_hours": 7.5,
+   "resting_hr": 65,
+   "steps": 9422
+  },
+  {
+   "date": "2026-11-08",
+   "weight_kg": 73.8,
+   "body_fat_pct": 22.3,
+   "sleep_hours": 7.9,
+   "resting_hr": 70,
+   "steps": 10550
+  },
+  {
+   "date": "2026-11-09",
+   "weight_kg": 73.7,
+   "body_fat_pct": 21.9,
+   "sleep_hours": 7.7,
+   "resting_hr": 66,
+   "steps": 9322
+  },
+  {
+   "date": "2026-11-10",
+   "weight_kg": 73.9,
+   "body_fat_pct": 22.2,
+   "sleep_hours": 7.2,
+   "resting_hr": 64,
+   "steps": 7470
+  },
+  {
+   "date": "2026-11-11",
+   "weight_kg": 74.0,
+   "body_fat_pct": 22.8,
+   "sleep_hours": 6.9,
+   "resting_hr": 63,
+   "steps": 8785
+  },
+  {
+   "date": "2026-11-12",
+   "weight_kg": 73.5,
+   "body_fat_pct": 21.6,
+   "sleep_hours": 7.3,
+   "resting_hr": 58,
+   "steps": 4885
+  },
+  {
+   "date": "2026-11-13",
+   "weight_kg": 73.7,
+   "body_fat_pct": 22.6,
+   "sleep_hours": 7.2,
+   "resting_hr": 63,
+   "steps": 4613
+  },
+  {
+   "date": "2026-11-14",
+   "weight_kg": 73.7,
+   "body_fat_pct": 22.3,
+   "sleep_hours": 6.0,
+   "resting_hr": 63,
+   "steps": 5133
+  },
+  {
+   "date": "2026-11-15",
+   "weight_kg": 73.8,
+   "body_fat_pct": 22.0,
+   "sleep_hours": 6.7,
+   "resting_hr": 57,
+   "steps": 6771
+  },
+  {
+   "date": "2026-11-16",
+   "weight_kg": 74.1,
+   "body_fat_pct": 22.7,
+   "sleep_hours": 7.1,
+   "resting_hr": 61,
+   "steps": 7133
+  },
+  {
+   "date": "2026-11-17",
+   "weight_kg": 73.5,
+   "body_fat_pct": 21.9,
+   "sleep_hours": 7.4,
+   "resting_hr": 58,
+   "steps": 8965
+  },
+  {
+   "date": "2026-11-18",
+   "weight_kg": 73.4,
+   "body_fat_pct": 21.0,
+   "sleep_hours": 6.3,
+   "resting_hr": 55,
+   "steps": 8051
+  },
+  {
+   "date": "2026-11-19",
+   "weight_kg": 73.3,
+   "body_fat_pct": 22.8,
+   "sleep_hours": 8.0,
+   "resting_hr": 55,
+   "steps": 2779
+  },
+  {
+   "date": "2026-11-20",
+   "weight_kg": 73.2,
+   "body_fat_pct": 22.5,
+   "sleep_hours": 7.0,
+   "resting_hr": 63,
+   "steps": 11171
+  },
+  {
+   "date": "2026-11-21",
+   "weight_kg": 72.7,
+   "body_fat_pct": 21.9,
+   "sleep_hours": 5.9,
+   "resting_hr": 53,
+   "steps": 5360
+  },
+  {
+   "date": "2026-11-22",
+   "weight_kg": 72.4,
+   "body_fat_pct": 21.4,
+   "sleep_hours": 8.4,
+   "resting_hr": 60,
+   "steps": 6274
+  },
+  {
+   "date": "2026-11-23",
+   "weight_kg": 72.0,
+   "body_fat_pct": 21.1,
+   "sleep_hours": 7.0,
+   "resting_hr": 67,
+   "steps": 9152
+  },
+  {
+   "date": "2026-11-24",
+   "weight_kg": 71.3,
+   "body_fat_pct": 21.2,
+   "sleep_hours": 8.8,
+   "resting_hr": 63,
+   "steps": 8950
+  },
+  {
+   "date": "2026-11-26",
+   "weight_kg": 71.3,
+   "body_fat_pct": 20.6,
+   "sleep_hours": 7.3,
+   "resting_hr": 64,
+   "steps": 11127
+  },
+  {
+   "date": "2026-11-27",
+   "weight_kg": 71.0,
+   "body_fat_pct": 20.6,
+   "sleep_hours": 6.2,
+   "resting_hr": 68,
+   "steps": 8086
+  },
+  {
+   "date": "2026-11-28",
+   "weight_kg": 70.9,
+   "body_fat_pct": 20.6,
+   "sleep_hours": 6.9,
+   "resting_hr": 63,
+   "steps": 7319
+  },
+  {
+   "date": "2026-11-29",
+   "weight_kg": 71.0,
+   "body_fat_pct": 20.8,
+   "sleep_hours": 7.6,
+   "resting_hr": 54,
+   "steps": 6688
+  },
+  {
+   "date": "2026-11-30",
+   "weight_kg": 70.9,
+   "body_fat_pct": 20.6,
+   "sleep_hours": 7.0,
+   "resting_hr": 63,
+   "steps": 6320
+  },
+  {
+   "date": "2026-12-01",
+   "weight_kg": 70.7,
+   "body_fat_pct": 20.5,
+   "sleep_hours": 6.7,
+   "resting_hr": 66,
+   "steps": 5949
+  },
+  {
+   "date": "2026-12-02",
+   "weight_kg": 71.2,
+   "body_fat_pct": 21.6,
+   "sleep_hours": 8.1,
+   "resting_hr": 62,
+   "steps": 8857
+  },
+  {
+   "date": "2026-12-03",
+   "weight_kg": 70.5,
+   "body_fat_pct": 20.4,
+   "sleep_hours": 6.3,
+   "resting_hr": 54,
+   "steps": 5688
+  },
+  {
+   "date": "2026-12-04",
+   "weight_kg": 70.4,
+   "body_fat_pct": 20.1,
+   "sleep_hours": 7.1,
+   "resting_hr": 69,
+   "steps": 10105
+  },
+  {
+   "date": "2026-12-05",
+   "weight_kg": 70.8,
+   "body_fat_pct": 20.6,
+   "sleep_hours": 6.8,
+   "resting_hr": 64,
+   "steps": 6266
+  },
+  {
+   "date": "2026-12-06",
+   "weight_kg": 70.5,
+   "body_fat_pct": 20.1,
+   "sleep_hours": 7.0,
+   "resting_hr": 59,
+   "steps": 5083
+  },
+  {
+   "date": "2026-12-07",
+   "weight_kg": 70.7,
+   "body_fat_pct": 20.9,
+   "sleep_hours": 7.1,
+   "resting_hr": 60,
+   "steps": 9087
+  },
+  {
+   "date": "2026-12-08",
+   "weight_kg": 70.9,
+   "body_fat_pct": 20.5,
+   "sleep_hours": 8.5,
+   "resting_hr": 57,
+   "steps": 10438
+  },
+  {
+   "date": "2026-12-09",
+   "weight_kg": 71.1,
+   "body_fat_pct": 21.9,
+   "sleep_hours": 6.1,
+   "resting_hr": 56,
+   "steps": 10585
+  }
+ ],
+ "workouts": [
+  {
+   "date": "2026-09-03",
+   "type": "瑜伽",
+   "duration_min": 30,
+   "kcal": 82,
+   "avg_hr": 93
+  },
+  {
+   "date": "2026-09-04",
+   "type": "力量训练",
+   "duration_min": 30,
+   "kcal": 191,
+   "avg_hr": 134
+  },
+  {
+   "date": "2026-09-09",
+   "type": "力量训练",
+   "duration_min": 20,
+   "kcal": 100,
+   "avg_hr": 136
+  },
+  {
+   "date": "2026-09-11",
+   "type": "瑜伽",
+   "duration_min": 40,
+   "kcal": 118,
+   "avg_hr": 94
+  },
+  {
+   "date": "2026-09-12",
+   "type": "瑜伽",
+   "duration_min": 50,
+   "kcal": 142,
+   "avg_hr": 87
+  },
+  {
+   "date": "2026-09-13",
+   "type": "跑步",
+   "duration_min": 75,
+   "kcal": 700,
+   "avg_hr": 126
+  },
+  {
+   "date": "2026-09-16",
+   "type": "跑步",
+   "duration_min": 60,
+   "kcal": 491,
+   "avg_hr": 146
+  },
+  {
+   "date": "2026-09-20",
+   "type": "跑步",
+   "duration_min": 30,
+   "kcal": 194,
+   "avg_hr": 129
+  },
+  {
+   "date": "2026-09-23",
+   "type": "跑步",
+   "duration_min": 60,
+   "kcal": 377,
+   "avg_hr": 132
+  },
+  {
+   "date": "2026-09-26",
+   "type": "瑜伽",
+   "duration_min": 40,
+   "kcal": 102,
+   "avg_hr": 94
+  },
+  {
+   "date": "2026-09-28",
+   "type": "羽毛球",
+   "duration_min": 20,
+   "kcal": 112,
+   "avg_hr": 137
+  },
+  {
+   "date": "2026-09-29",
+   "type": "骑行",
+   "duration_min": 20,
+   "kcal": 108,
+   "avg_hr": 132
+  },
+  {
+   "date": "2026-10-03",
+   "type": "力量训练",
+   "duration_min": 60,
+   "kcal": 348,
+   "avg_hr": 128
+  },
+  {
+   "date": "2026-10-05",
+   "type": "游泳",
+   "duration_min": 30,
+   "kcal": 261,
+   "avg_hr": 116
+  },
+  {
+   "date": "2026-10-06",
+   "type": "游泳",
+   "duration_min": 60,
+   "kcal": 422,
+   "avg_hr": 136
+  },
+  {
+   "date": "2026-10-09",
+   "type": "跑步",
+   "duration_min": 30,
+   "kcal": 249,
+   "avg_hr": 139
+  },
+  {
+   "date": "2026-10-13",
+   "type": "瑜伽",
+   "duration_min": 20,
+   "kcal": 50,
+   "avg_hr": 108
+  },
+  {
+   "date": "2026-10-16",
+   "type": "跑步",
+   "duration_min": 60,
+   "kcal": 537,
+   "avg_hr": 129
+  },
+  {
+   "date": "2026-10-17",
+   "type": "跑步",
+   "duration_min": 45,
+   "kcal": 305,
+   "avg_hr": 135
+  },
+  {
+   "date": "2026-10-21",
+   "type": "游泳",
+   "duration_min": 45,
+   "kcal": 402,
+   "avg_hr": 128
+  },
+  {
+   "date": "2026-10-22",
+   "type": "骑行",
+   "duration_min": 60,
+   "kcal": 431,
+   "avg_hr": 131
+  },
+  {
+   "date": "2026-10-23",
+   "type": "羽毛球",
+   "duration_min": 45,
+   "kcal": 343,
+   "avg_hr": 120
+  },
+  {
+   "date": "2026-10-25",
+   "type": "跑步",
+   "duration_min": 60,
+   "kcal": 417,
+   "avg_hr": 137
+  },
+  {
+   "date": "2026-10-26",
+   "type": "瑜伽",
+   "duration_min": 75,
+   "kcal": 244,
+   "avg_hr": 101
+  },
+  {
+   "date": "2026-11-02",
+   "type": "游泳",
+   "duration_min": 45,
+   "kcal": 388,
+   "avg_hr": 133
+  },
+  {
+   "date": "2026-11-05",
+   "type": "游泳",
+   "duration_min": 75,
+   "kcal": 683,
+   "avg_hr": 141
+  },
+  {
+   "date": "2026-11-09",
+   "type": "骑行",
+   "duration_min": 50,
+   "kcal": 302,
+   "avg_hr": 134
+  },
+  {
+   "date": "2026-11-10",
+   "type": "骑行",
+   "duration_min": 20,
+   "kcal": 148,
+   "avg_hr": 116
+  },
+  {
+   "date": "2026-11-12",
+   "type": "跑步",
+   "duration_min": 45,
+   "kcal": 398,
+   "avg_hr": 124
+  },
+  {
+   "date": "2026-11-13",
+   "type": "跑步",
+   "duration_min": 50,
+   "kcal": 449,
+   "avg_hr": 134
+  },
+  {
+   "date": "2026-11-14",
+   "type": "骑行",
+   "duration_min": 40,
+   "kcal": 308,
+   "avg_hr": 136
+  },
+  {
+   "date": "2026-11-16",
+   "type": "瑜伽",
+   "duration_min": 90,
+   "kcal": 266,
+   "avg_hr": 90
+  },
+  {
+   "date": "2026-11-19",
+   "type": "瑜伽",
+   "duration_min": 50,
+   "kcal": 188,
+   "avg_hr": 107
+  },
+  {
+   "date": "2026-11-20",
+   "type": "骑行",
+   "duration_min": 50,
+   "kcal": 300,
+   "avg_hr": 141
+  },
+  {
+   "date": "2026-11-21",
+   "type": "游泳",
+   "duration_min": 45,
+   "kcal": 383,
+   "avg_hr": 124
+  },
+  {
+   "date": "2026-11-23",
+   "type": "瑜伽",
+   "duration_min": 90,
+   "kcal": 226,
+   "avg_hr": 100
+  },
+  {
+   "date": "2026-11-24",
+   "type": "羽毛球",
+   "duration_min": 30,
+   "kcal": 215,
+   "avg_hr": 134
+  }
+ ],
+ "foods": [
+  {
+   "name": "米饭",
+   "kcal_per_100g": 116,
+   "portion": "1 碗约 150 克"
+  },
+  {
+   "name": "馒头",
+   "kcal_per_100g": 223,
+   "portion": "1 个约 100 克"
+  },
+  {
+   "name": "全麦面包",
+   "kcal_per_100g": 246,
+   "portion": "1 片约 35 克"
+  },
+  {
+   "name": "燕麦片",
+   "kcal_per_100g": 389,
+   "portion": "1 份约 40 克"
+  },
+  {
+   "name": "鸡胸肉",
+   "kcal_per_100g": 133,
+   "portion": "1 块约 120 克"
+  },
+  {
+   "name": "鸡腿肉",
+   "kcal_per_100g": 181,
+   "portion": "1 只约 100 克"
+  },
+  {
+   "name": "牛里脊",
+   "kcal_per_100g": 107,
+   "portion": "1 份约 100 克"
+  },
+  {
+   "name": "猪五花肉",
+   "kcal_per_100g": 518,
+   "portion": "1 份约 100 克"
+  },
+  {
+   "name": "三文鱼",
+   "kcal_per_100g": 139,
+   "portion": "1 份约 100 克"
+  },
+  {
+   "name": "鸡蛋",
+   "kcal_per_100g": 144,
+   "portion": "1 个约 50 克"
+  },
+  {
+   "name": "牛奶",
+   "kcal_per_100g": 54,
+   "portion": "1 盒约 250 克"
+  },
+  {
+   "name": "无糖酸奶",
+   "kcal_per_100g": 72,
+   "portion": "1 杯约 150 克"
+  },
+  {
+   "name": "豆浆",
+   "kcal_per_100g": 31,
+   "portion": "1 杯约 250 克"
+  },
+  {
+   "name": "西兰花",
+   "kcal_per_100g": 33,
+   "portion": "1 份约 100 克"
+  },
+  {
+   "name": "生菜",
+   "kcal_per_100g": 13,
+   "portion": "1 份约 100 克"
+  },
+  {
+   "name": "番茄",
+   "kcal_per_100g": 15,
+   "portion": "1 个约 150 克"
+  },
+  {
+   "name": "黄瓜",
+   "kcal_per_100g": 16,
+   "portion": "1 根约 200 克"
+  },
+  {
+   "name": "土豆",
+   "kcal_per_100g": 81,
+   "portion": "1 个约 150 克"
+  },
+  {
+   "name": "红薯",
+   "kcal_per_100g": 106,
+   "portion": "1 个约 200 克"
+  },
+  {
+   "name": "玉米",
+   "kcal_per_100g": 112,
+   "portion": "1 根约 150 克"
+  },
+  {
+   "name": "香蕉",
+   "kcal_per_100g": 93,
+   "portion": "1 根约 120 克"
+  },
+  {
+   "name": "苹果",
+   "kcal_per_100g": 53,
+   "portion": "1 个约 200 克"
+  },
+  {
+   "name": "橙子",
+   "kcal_per_100g": 48,
+   "portion": "1 个约 200 克"
+  },
+  {
+   "name": "蓝莓",
+   "kcal_per_100g": 57,
+   "portion": "1 盒约 125 克"
+  },
+  {
+   "name": "坚果混合",
+   "kcal_per_100g": 607,
+   "portion": "1 小把约 25 克"
+  },
+  {
+   "name": "花生酱",
+   "kcal_per_100g": 600,
+   "portion": "1 勺约 15 克"
+  },
+  {
+   "name": "橄榄油",
+   "kcal_per_100g": 899,
+   "portion": "1 勺约 10 克"
+  },
+  {
+   "name": "可乐",
+   "kcal_per_100g": 43,
+   "portion": "1 罐约 330 克"
+  },
+  {
+   "name": "黑咖啡",
+   "kcal_per_100g": 2,
+   "portion": "1 杯约 240 克"
+  },
+  {
+   "name": "奶茶",
+   "kcal_per_100g": 78,
+   "portion": "1 杯约 500 克"
+  },
+  {
+   "name": "火锅底料",
+   "kcal_per_100g": 520,
+   "portion": "1 份约 50 克"
+  },
+  {
+   "name": "薯片",
+   "kcal_per_100g": 536,
+   "portion": "1 包约 70 克"
+  },
+  {
+   "name": "巧克力",
+   "kcal_per_100g": 546,
+   "portion": "1 板约 50 克"
+  },
+  {
+   "name": "冰淇淋",
+   "kcal_per_100g": 207,
+   "portion": "1 支约 100 克"
+  },
+  {
+   "name": "白粥",
+   "kcal_per_100g": 46,
+   "portion": "1 碗约 250 克"
+  },
+  {
+   "name": "炒饭",
+   "kcal_per_100g": 188,
+   "portion": "1 份约 250 克"
+  },
+  {
+   "name": "兰州拉面",
+   "kcal_per_100g": 130,
+   "portion": "1 碗约 400 克"
+  },
+  {
+   "name": "汉堡",
+   "kcal_per_100g": 249,
+   "portion": "1 个约 200 克"
+  },
+  {
+   "name": "炸鸡",
+   "kcal_per_100g": 279,
+   "portion": "1 份约 150 克"
+  },
+  {
+   "name": "沙拉（油醋汁）",
+   "kcal_per_100g": 85,
+   "portion": "1 份约 200 克"
+  }
+ ]
+}
